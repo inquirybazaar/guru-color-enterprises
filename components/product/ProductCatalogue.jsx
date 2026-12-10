@@ -300,7 +300,7 @@ export default function ProductCatalogue() {
           </button>
         </div>
       ) : (
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 [&>*]:min-w-0">
           {shown.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
