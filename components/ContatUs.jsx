@@ -15,9 +15,9 @@ import {
 import { categories } from "@/lib/products";
 
 const CONTACT = {
-  phone: "+91 00000 00000",
-  email: "info@yourcompany.com",
-  address: "Your street address, City, State, PIN",
+  phone: "+91 82873 26940",
+  email: "gurujicoloursenterprises@gmail.com",
+  address: "Guruji Colours Enterprises, Motilal Road, Block B, Adarsh Nagar, New Delhi, Delhi 110033, India",
   hours: "Mon – Sat, 9:30 AM – 6:30 PM",
 };
 
