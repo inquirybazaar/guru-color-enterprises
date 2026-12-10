@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import ProductMedia from "./ProductMedia";
 import ProductCard from "./ProductCard";
+import QuoteModal from "@/components/ui/QuoteModal";
 import { formatPrice } from "@/lib/products";
 import { company, whatsappLink } from "@/lib/company";
 
@@ -45,7 +46,7 @@ const trust = [
   { icon: BadgeCheck, text: "Industrial-grade supply" },
   { icon: Headphones, text: "Responsive support" },
 ];
-/* Used when a product has no features of its own */
+
 /* Used when a product has no features of its own */
 const defaultFeatures = [
   { icon: ShieldCheck, text: "Consistent quality, batch after batch" },
@@ -74,6 +75,7 @@ function pickFeatureIcon(text) {
   const rule = featureIconRules.find(([re]) => re.test(text));
   return rule ? rule[1] : CheckCircle2;
 }
+
 const steps = [
   {
     icon: Send,
@@ -146,13 +148,18 @@ export default function ProductDetail({ product, related = [] }) {
   const [open, setOpen] = useState(0);
   const [activeImage, setActiveImage] = useState(0);
   const [activeSection, setActiveSection] = useState(sections[0].id);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const tabsRef = useRef(null);
   const overviewRef = useRef(null);
   const featuresRef = useRef(null);
   const [shorterColumn, setShorterColumn] = useState(null);
-const features = (product.features?.length ? product.features : defaultFeatures).map(
-  (f) => (typeof f === "string" ? { text: f, icon: pickFeatureIcon(f) } : f)
-);
+
+  const features = (product.features?.length ? product.features : defaultFeatures).map(
+    (f) => (typeof f === "string" ? { text: f, icon: pickFeatureIcon(f) } : f)
+  );
+
+  const openQuote = () => setQuoteOpen(true);
+
   // Overview vs key features: the shorter column sticks, the taller one scrolls
   useEffect(() => {
     const overview = overviewRef.current;
@@ -209,8 +216,8 @@ const features = (product.features?.length ? product.features : defaultFeatures)
       behavior: "smooth",
     });
   }, [activeSection]);
+
   const hasPrice = typeof product.price === "number";
-  const quoteHref = `/contact?product=${product.slug}`;
 
   const images = (product.images?.length ? product.images : [product.image]).filter(Boolean);
 
@@ -268,10 +275,7 @@ const features = (product.features?.length ? product.features : defaultFeatures)
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="lg:sticky lg:top-[110px] lg:self-start">
             <div className="aspect-square overflow-hidden rounded-[22px] border border-[#dce6f2] bg-white shadow-[0_18px_40px_rgba(20,75,150,0.08)]">
-              <ProductMedia
-                product={product}
-                image={images[activeImage]}
-              />
+              <ProductMedia product={product} image={images[activeImage]} />
             </div>
 
             {images.length > 1 && (
@@ -288,11 +292,7 @@ const features = (product.features?.length ? product.features : defaultFeatures)
                         : "border-[#dce6f2] hover:border-[#154f7b]/50"
                     }`}
                   >
-                    <img
-                      src={img}
-                      alt=""
-                      className="h-full w-full object-contain"
-                    />
+                    <img src={img} alt="" className="h-full w-full object-contain" />
                   </button>
                 ))}
               </div>
@@ -323,7 +323,7 @@ const features = (product.features?.length ? product.features : defaultFeatures)
             )}
 
             <p className="mt-3 text-[15.5px] leading-[1.8] text-[#52627e]">
-              { product.overview}
+              {product.overview}
             </p>
 
             <p className="mt-5 text-[30px] font-extrabold text-[#0c2452]">
@@ -347,40 +347,25 @@ const features = (product.features?.length ? product.features : defaultFeatures)
               </p>
             )}
 
-            {/* <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {(product.uses || []).map((u) => (
-                <li
-                  key={u}
-                  className="flex items-center gap-2 text-[14.5px] font-semibold text-[#18315b]"
-                >
-                  <span className="grid h-5.5 w-5.5 place-items-center rounded-full bg-[#eaf2ff] text-[#154f7b]">
-                    <Check size={13} />
-                  </span>
-                  {u}
-                </li>
-              ))}
-            </ul> */}
-
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href={quoteHref}
+              <button
+                type="button"
+                onClick={openQuote}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0a2e6e] px-6 text-[14.5px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
               >
                 Get a Quote <ArrowRight size={16} />
-              </Link>
+              </button>
               <a
-                href={whatsappLink(
-                  `Hello, I would like a quote for ${product.name}.`
-                )}
+                href={whatsappLink(`Hello, I would like a quote for ${product.name}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-[14.5px] font-bold text-white transition-colors bg-[#25D366] hover:bg-[#1EBE5D]"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] px-5 text-[14.5px] font-bold text-white transition-colors hover:bg-[#1EBE5D]"
               >
                 <MessageCircle size={16} /> WhatsApp
               </a>
               <a
                 href={`tel:${company.phoneHref}`}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-[14.5px] font-bold text-white transition-colors bg-[#DC2626] hover:bg-[#B91C1C]"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[14.5px] font-bold text-white transition-colors hover:bg-[#B91C1C]"
               >
                 <Phone size={16} /> {company.phone}
               </a>
@@ -433,7 +418,8 @@ const features = (product.features?.length ? product.features : defaultFeatures)
         {/* in-page navigation */}
         <div
           ref={tabsRef}
-          className="sticky top-[82px] z-30 -mx-5 mt-12 overflow-x-auto border-y border-[#dce6f2] bg-[#f8faff]/90 px-5 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
+          className="sticky top-[82px] z-30 -mx-5 mt-12 overflow-x-auto border-y border-[#dce6f2] bg-[#f8faff]/90 px-5 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
+        >
           <div className="flex gap-1 whitespace-nowrap py-2.5">
             {sections.map((s) => (
               <a
@@ -466,61 +452,57 @@ const features = (product.features?.length ? product.features : defaultFeatures)
               <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
                 {overviewNote}
               </p>
-              {/* {product.about && (
-                <p className="mt-4 text-[15.5px] leading-[1.9] text-[#52627e]">
-                  {product.about}
-                </p>
-              )} */}
             </div>
 
-  <div
-  ref={featuresRef}
-  className={`overflow-hidden rounded-[20px] border border-[#dce6f2] bg-white shadow-[0_18px_40px_rgba(20,75,150,0.06)] ${
-    shorterColumn === "features" ? stickyColumn : ""
-  }`}
->
-  <div className="flex items-center justify-between gap-3 border-b border-[#e8f0f9] px-6 py-5">
-    <div>
-      <h3 className="text-[19px] font-extrabold tracking-tight text-[#102044]">
-        Key features
-      </h3>
-      <p className="mt-0.5 text-[13px] text-[#687792]">
-        Why customers choose this product
-      </p>
-    </div>
-    <span className="rounded-full bg-[#eaf2ff] px-3 py-1 text-[12px] font-bold text-[#154f7b]">
-      {features.length} highlights
-    </span>
-  </div>
+            <div
+              ref={featuresRef}
+              className={`overflow-hidden rounded-[20px] border border-[#dce6f2] bg-white shadow-[0_18px_40px_rgba(20,75,150,0.06)] ${
+                shorterColumn === "features" ? stickyColumn : ""
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-[#e8f0f9] px-6 py-5">
+                <div>
+                  <h3 className="text-[19px] font-extrabold tracking-tight text-[#102044]">
+                    Key features
+                  </h3>
+                  <p className="mt-0.5 text-[13px] text-[#687792]">
+                    Why customers choose this product
+                  </p>
+                </div>
+                <span className="rounded-full bg-[#eaf2ff] px-3 py-1 text-[12px] font-bold text-[#154f7b]">
+                  {features.length} highlights
+                </span>
+              </div>
 
-  <ul className="divide-y divide-[#eef3fa]">
-    {features.map(({ icon: Icon, text }) => (
-      <li
-        key={text}
-        className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-[#f8fbff]"
-      >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b] transition-colors group-hover:bg-[#154f7b] group-hover:text-white">
-          <Icon size={20} strokeWidth={2} />
-        </span>
-        <span className="text-[15px] font-semibold leading-snug text-[#18315b]">
-          {text}
-        </span>
-      </li>
-    ))}
-  </ul>
+              <ul className="divide-y divide-[#eef3fa]">
+                {features.map(({ icon: Icon, text }) => (
+                  <li
+                    key={text}
+                    className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-[#f8fbff]"
+                  >
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b] transition-colors group-hover:bg-[#154f7b] group-hover:text-white">
+                      <Icon size={20} strokeWidth={2} />
+                    </span>
+                    <span className="text-[15px] font-semibold leading-snug text-[#18315b]">
+                      {text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-  <div className="flex items-center justify-between gap-3 border-t border-[#e8f0f9] bg-[#fafcff] px-6 py-4">
-    <span className="text-[13px] font-semibold text-[#687792]">
-      Need grade or packaging details?
-    </span>
-    <Link
-      href={quoteHref}
-      className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#154f7b] transition-colors hover:text-[#0a2e6e]"
-    >
-      Get a quote <ArrowRight size={15} />
-    </Link>
-  </div>
-</div>
+              <div className="flex items-center justify-between gap-3 border-t border-[#e8f0f9] bg-[#fafcff] px-6 py-4">
+                <span className="text-[13px] font-semibold text-[#687792]">
+                  Need grade or packaging details?
+                </span>
+                <button
+                  type="button"
+                  onClick={openQuote}
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#154f7b] transition-colors hover:text-[#0a2e6e]"
+                >
+                  Get a quote <ArrowRight size={15} />
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -569,8 +551,7 @@ const features = (product.features?.length ? product.features : defaultFeatures)
 
             <div className={supplySticky}>
               <h2 className={`${sectionTitle} flex items-center gap-2`}>
-                <Package className="text-[#154f7b]" size={24} /> Supply &amp;
-                packaging
+                <Package className="text-[#154f7b]" size={24} /> Supply &amp; packaging
               </h2>
               <dl className="mt-4 overflow-hidden rounded-[16px] border border-[#dce6f2] bg-white">
                 {(product.supply || []).map((row, i) => (
@@ -706,9 +687,7 @@ const features = (product.features?.length ? product.features : defaultFeatures)
                     <Phone size={16} /> {company.phone}
                   </a>
                   <a
-                    href={whatsappLink(
-                      `Hello, I have a question about ${product.name}.`
-                    )}
+                    href={whatsappLink(`Hello, I have a question about ${product.name}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#1EBE5D]"
@@ -732,12 +711,13 @@ const features = (product.features?.length ? product.features : defaultFeatures)
               Send us your quantity and location for a quick quote.
             </p>
           </div>
-          <Link
-            href={quoteHref}
+          <button
+            type="button"
+            onClick={openQuote}
             className="relative inline-flex min-h-[50px] shrink-0 items-center gap-2 rounded-full bg-[#0a2e6e] px-7 text-[15px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
           >
             Get a Quote <ArrowRight size={17} />
-          </Link>
+          </button>
         </section>
 
         {/* related */}
@@ -752,6 +732,8 @@ const features = (product.features?.length ? product.features : defaultFeatures)
           </section>
         )}
       </div>
+
+      <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </div>
   );
 }
