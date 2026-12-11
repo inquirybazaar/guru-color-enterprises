@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import QuoteModal from "@/components/ui/QuoteModal"; // adjust path if needed
+import QuoteModal from "@/components/ui/QuoteModal";
 
 export default function Hero() {
   const [quoteOpen, setQuoteOpen] = useState(false);

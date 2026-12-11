@@ -1,9 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
@@ -19,15 +16,10 @@ import {
 } from "lucide-react";
 import Img from "@/components/ui/Img";
 import { categoryById, categoryCoverImages } from "@/lib/products";
+import { motion, useReducedMotion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, FreeMode, Pagination } from "swiper/modules";
 
-/*
-  Card background images
-  ----------------------
-  Each industry can set its own `image` (e.g. "/industries/paints-coatings.jpg",
-  placed in /public/industries/). If `image` is left null, the card falls back to
-  a product photo from the industry's first category, so every card has a
-  background out of the box.
-*/
 const industries = [
   {
     slug: "paints-coatings",
@@ -176,15 +168,16 @@ function IndustryCard({ item, index }) {
   );
 }
 
-/* Mobile slider — cards swipe horizontally */
+/* Mobile slider: cards auto-advance and can also be swiped by hand */
 function IndustrySlider() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.55 }}
-      // bleed to the screen edges so the next card peeks in
       className="-mx-4 sm:hidden"
       style={{
         "--swiper-pagination-color": "#0a2e6e",
@@ -194,16 +187,26 @@ function IndustrySlider() {
       }}
     >
       <Swiper
-        modules={[FreeMode, Pagination]}
+        modules={[Autoplay, FreeMode, Pagination]}
         slidesPerView={1.15}
         spaceBetween={14}
         slidesOffsetBefore={16}
         slidesOffsetAfter={16}
+        speed={700}
+        rewind // after the last card, glide back to the first
+        autoplay={
+          reduceMotion
+            ? false
+            : {
+                delay: 3200,
+                disableOnInteraction: false, // resume after the user swipes
+                pauseOnMouseEnter: true,
+              }
+        }
         freeMode={{ enabled: true, sticky: true, momentumRatio: 0.6 }}
         grabCursor
         pagination={{ el: ".industries-pagination", clickable: true }}
         breakpoints={{ 480: { slidesPerView: 1.4 } }}
-        // room for card shadows, which Swiper's overflow would otherwise clip
         className="!pb-6 !pt-1"
       >
         {industries.map((item, i) => (

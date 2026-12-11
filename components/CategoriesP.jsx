@@ -123,7 +123,7 @@ function ViewAllCard({ index }) {
           <div className="mt-4 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-300 group-hover:w-16" />
 
           <p className="mt-3 font-serif text-[24px] font-semibold leading-[1.1] text-white sm:text-[30px] lg:text-[clamp(24px,2vw,34px)]">
-            View All <span className="italic text-[#e6c778]">Products</span>
+            View All <span className="italic text-[#e6c778]">Categories</span>
           </p>
           <p className="mt-2 text-[12.5px] leading-snug text-blue-100/80 sm:text-[14px]">
             Browse the complete catalogue of pigments, dyes &amp; chemicals.
