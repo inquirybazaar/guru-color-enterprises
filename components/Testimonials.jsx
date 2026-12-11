@@ -27,6 +27,13 @@ const average = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
 const AUTOPLAY_MS = 2500;
 const RESUME_AFTER_MS = 3000;
 
+/* How far from the track's left edge a card should sit when "active":
+   centered on mobile (snap-center), flush left from sm up (snap-start). */
+function alignInset(track, card) {
+  const align = window.getComputedStyle(card).scrollSnapAlign || "";
+  return align.includes("center") ? (track.clientWidth - card.offsetWidth) / 2 : 0;
+}
+
 function Stars({ value, className = "h-4 w-4" }) {
   return (
     <span className="flex gap-0.5" role="img" aria-label={`${value} out of 5 stars`}>
@@ -129,7 +136,8 @@ export default function Testimonials() {
     let best = 0;
     let bestD = Infinity;
     Array.from(el.children).forEach((child, i) => {
-      const d = Math.abs(child.offsetLeft - el.offsetLeft - el.scrollLeft);
+      const target = child.offsetLeft - el.offsetLeft - alignInset(el, child);
+      const d = Math.abs(target - el.scrollLeft);
       if (d < bestD) {
         bestD = d;
         best = i;
@@ -144,7 +152,10 @@ export default function Testimonials() {
       const el = trackRef.current;
       const child = el?.children[Math.max(0, Math.min(total - 1, i))];
       if (!el || !child) return;
-      el.scrollTo({ left: child.offsetLeft - el.offsetLeft, behavior: "smooth" });
+      el.scrollTo({
+        left: child.offsetLeft - el.offsetLeft - alignInset(el, child),
+        behavior: "smooth",
+      });
     },
     [total]
   );
@@ -285,7 +296,7 @@ export default function Testimonials() {
           onPointerLeave={(e) => e.pointerType === "mouse" && setHovering(false)}
           aria-roledescription="carousel"
           aria-label="Customer reviews"
-          className="-mx-4 -my-4 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth px-4 py-10 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-[4%] sm:px-[4%] lg:-mx-0 lg:gap-6 lg:px-0 [&::-webkit-scrollbar]:hidden"
+          className="-mx-4 -my-4 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth px-[max(6vw,calc((100vw-440px)/2))] py-10 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-[4%] sm:px-[4%] lg:-mx-0 lg:gap-6 lg:px-0 [&::-webkit-scrollbar]:hidden"
           style={{ WebkitOverflowScrolling: "touch", overscrollBehaviorX: "contain" }}
         >
           {reviews.map((r, i) => (
@@ -295,7 +306,7 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
-              className="w-[88vw] max-w-[440px] shrink-0 snap-start sm:w-[52%] sm:max-w-none lg:w-[calc((100%-3rem)/3)]"
+              className="w-[88vw] max-w-[440px] shrink-0 snap-center sm:w-[52%] sm:max-w-none sm:snap-start lg:w-[calc((100%-3rem)/3)]"
             >
               <ReviewCard r={r} />
             </motion.div>
