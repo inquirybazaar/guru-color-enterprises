@@ -73,7 +73,7 @@ export default function PageHero({
   </h1>
 
   {description && (
-    <p className="mt-5 text-[17px] leading-[1.75] text-[#52627e] sm:text-[19px] lg:text-[20px]">
+    <p className="mt-5 text-[17px] leading-[1.75] text-[#52627e] sm:text-[19px] lg:text-[20px] font-bold">
       {description}
     </p>
   )}
