@@ -347,29 +347,34 @@ export default function ProductDetail({ product, related = [] }) {
               </p>
             )}
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={openQuote}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#0a2e6e] px-6 text-[14.5px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
-              >
-                Get a Quote <ArrowRight size={16} />
-              </button>
-              <a
-                href={whatsappLink(`Hello, I would like a quote for ${product.name}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] px-5 text-[14.5px] font-bold text-white transition-colors hover:bg-[#1EBE5D]"
-              >
-                <MessageCircle size={16} /> WhatsApp
-              </a>
-              <a
-                href={`tel:${company.phoneHref}`}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[14.5px] font-bold text-white transition-colors hover:bg-[#B91C1C]"
-              >
-                <Phone size={16} /> {company.phone}
-              </a>
-            </div>
+{/* Mobile: 2-column grid (quote spans both columns). sm+: original wrapped row */}
+<div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+  <button
+    type="button"
+    onClick={openQuote}
+    className="col-span-2 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0a2e6e] px-6 text-[14.5px] font-bold text-white shadow-soft transition-colors hover:bg-[#123f91]"
+  >
+    Get a Quote <ArrowRight size={16} />
+  </button>
+  <a
+    href={whatsappLink(`Hello, I would like a quote for ${product.name}.`)}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#1EBE5D] sm:px-5"
+  >
+    <MessageCircle size={16} className="shrink-0" /> WhatsApp
+  </a>
+  <a
+    href={`tel:${company.phoneHref}`}
+    aria-label={`Call ${company.phone}`}
+    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#DC2626] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#B91C1C] sm:px-5"
+  >
+    <Phone size={16} className="shrink-0" />
+    <span className="sm:hidden">Call</span>
+    <span className="hidden sm:inline">{company.phone}</span>
+  </a>
+</div>
 
             {/* trust strip */}
             <div className="mt-7 grid gap-3 rounded-[16px] border border-[#dce6f2] bg-white p-4 sm:grid-cols-3">
@@ -415,11 +420,11 @@ export default function ProductDetail({ product, related = [] }) {
           </div>
         </div>
 
-        {/* in-page navigation */}
-        <div
-          ref={tabsRef}
-          className="sticky top-[82px] z-30 -mx-5 mt-12 overflow-x-auto border-y border-[#dce6f2] bg-[#f8faff]/90 px-5 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
-        >
+{/* in-page navigation */}
+<div
+  ref={tabsRef}
+  className="sticky top-[72px] z-30 -mx-5 mt-12 overflow-x-auto border-y border-[#dce6f2] bg-[#f8faff]/90 px-5 backdrop-blur [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden"
+>
           <div className="flex gap-1 whitespace-nowrap py-2.5">
             {sections.map((s) => (
               <a

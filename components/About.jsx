@@ -61,7 +61,7 @@ const float = (distance, duration, delay = 0, rotate) => ({
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-white py-14 lg:py-16 bg-[#ecf7fc] ">
+    <section id="about" className="relative bg-white py-10 lg:py-10 bg-[#ecf7fc] ">
             <Molecule className="-left-8 -top-6 w-[120px] sm:w-[230px] lg:w-[300px]" delay={0} rotate={8} />
       <Molecule className="-bottom-8 -right-6 hidden w-[200px] lg:block" delay={2} rotate={160} blur={1} opacity={0.8} />
 

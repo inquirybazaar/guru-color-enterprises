@@ -89,7 +89,7 @@ export default function HowWeWork() {
         style={{ background: "radial-gradient(circle, #e1effb 0%, rgba(225,239,251,0) 70%)" }}
       />
 
-      <div className="relative mx-auto max-w-[1760px] px-4 py-12 sm:px-[5%] sm:py-16 lg:px-[5.5%] lg:py-20">
+      <div className="relative mx-auto max-w-[1760px] px-4 py-10 sm:px-[5%] sm:py-10 lg:px-[5.5%] lg:py-16">
         {/* ---------- heading ---------- */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}
