@@ -144,7 +144,7 @@ export default function QuoteModal({ open, onClose, product }) {
               </div>
 
               {/* FORM COLUMN */}
-              <div className="relative z-10 m-4 max-h-[calc(90vh-2rem)] overflow-y-auto rounded-2xl bg-white/90 p-5 backdrop-blur-md sm:p-6 lg:m-0 lg:max-h-[90vh] lg:rounded-none lg:bg-white lg:p-10 lg:backdrop-blur-none">
+              <div className="relative z-10 m-4 max-h-[calc(90vh-2rem)] overflow-y-auto rounded-2xl bg-transparent p-5 sm:p-6 lg:m-0 lg:max-h-[90vh] lg:rounded-none lg:bg-white lg:p-10 lg:backdrop-blur-none">
                 {sent ? (
                   <div className="flex h-full flex-col items-center justify-center py-10 text-center">
                     <CheckCircle2 size={56} className="text-brand" />
@@ -167,7 +167,7 @@ export default function QuoteModal({ open, onClose, product }) {
                     >
                       Get a Quote
                     </h3>
-                    <p className="mt-1 text-sm text-ink/70">
+                    <p className="mt-1 text-sm text-ink/70 font-bold">
                       Share your requirements and our team will send you a
                       tailored quote.
                     </p>
