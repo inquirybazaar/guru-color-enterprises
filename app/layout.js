@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Barlow, Lora } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
+import Providers from "@/components/Providers";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import TopBar from "@/components/TopBar";
@@ -45,13 +46,15 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${barlow.variable} ${lora.variable}`}>
       <body>
-        <SmoothScroll>
-          <TopBar />
-          <Navbar />
-          <main id="main">{children}</main>
-          <Footer />
-        </SmoothScroll>
-        <FloatingContact />
+        <Providers>
+          <SmoothScroll>
+            <TopBar />
+            <Navbar />
+            <main id="main">{children}</main>
+            <Footer />
+          </SmoothScroll>
+          <FloatingContact />
+        </Providers>
       </body>
     </html>
   );

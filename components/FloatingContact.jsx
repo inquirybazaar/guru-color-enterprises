@@ -1,7 +1,6 @@
-
 "use client"
 
-import { motion, MotionConfig } from "framer-motion"
+import { motion } from "framer-motion"
 import { company, whatsappLink } from "@/lib/company"
 
 const WhatsApp = () => (
@@ -45,7 +44,7 @@ const wa = whatsappLink()
 
 export default function FloatingContact() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <div className="fixed bottom-10 right-11 z-40 flex flex-col items-end gap-3.5 max-[720px]:bottom-4 max-[720px]:right-3.5 max-[720px]:gap-3">
 
         {/* WhatsApp Button */}
@@ -103,6 +102,6 @@ export default function FloatingContact() {
         </motion.div>
 
       </div>
-    </MotionConfig>
+    </>
   )
 }
