@@ -167,7 +167,7 @@ export default function QuoteModal({ open, onClose, product }) {
                     >
                       Get a Quote
                     </h3>
-                    <p className="mt-1 text-sm text-ink/70 font-bold">
+                    <p className="mt-1 text-sm text-white/70 font-bold">
                       Share your requirements and our team will send you a
                       tailored quote.
                     </p>
