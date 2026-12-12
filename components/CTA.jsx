@@ -1,4 +1,7 @@
-import Link from "next/link";
+"use client";
+
+import { useState } from "react";
+import QuoteModal from "@/components/ui/QuoteModal";
 
 export default function CTA({
   eyebrow = "Get a quote",
@@ -6,8 +9,8 @@ export default function CTA({
   text = "Tell us the grade and quantity you need. We'll reply with availability and the best price, usually the same day.",
   phone = "+918287326940",
   whatsapp = "+918287326940",
-  contactHref = "/contact",
 }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   // wa.me links only accept digits (no "+", spaces or dashes)
   const waNumber = whatsapp.replace(/\D/g, "");
 
@@ -33,12 +36,13 @@ export default function CTA({
 
           {/* Mobile: 2-column grid (quote spans both columns). sm+: single centered row */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:items-center sm:justify-center">
-            <Link
-              href={contactHref}
+            <button
+              type="button"
+              onClick={() => setQuoteOpen(true)}
               className="col-span-2 inline-flex w-full items-center justify-center rounded-full bg-amber-500 px-7 py-3 text-sm font-semibold text-white shadow-md shadow-amber-900/20 transition hover:-translate-y-0.5 hover:bg-amber-600 sm:w-auto"
             >
               Request a quote
-            </Link>
+            </button>
 
             <a
               href={`https://wa.me/${waNumber}`}
@@ -68,6 +72,8 @@ export default function CTA({
           </div>
         </div>
       </div>
+
+      <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
     </section>
   );
 }
