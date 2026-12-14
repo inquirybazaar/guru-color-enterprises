@@ -103,7 +103,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-[30px] font-extrabold leading-[1.1] tracking-[-0.035em] text-[#102044] sm:text-[38px]">
               Chemical solutions,{" "}
-              <span className="text-[#154f7b]">backed by people who care</span>
+              <span className="text-[#0040a1]">backed by people who care</span>
             </h2>
             <div className="mt-5 space-y-4 text-[16px] leading-[1.8] text-[#52627e] sm:text-[17px]">
               <p className="font-medium leading-[1.7]">
@@ -122,13 +122,13 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/products"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#154f7b] px-5 text-[12px] font-bold text-white transition-colors hover:bg-[#0754d2]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[#0040a1] px-5 text-[12px] font-bold text-white transition-colors hover:bg-[#0754d2]"
               >
                 Explore Products <ArrowRight size={15} />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#b9cbe4] bg-white px-5 text-[12px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:bg-[#f2f7ff]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#b9cbe4] bg-white px-5 text-[12px] font-bold text-[#18315b] transition-all hover:border-[#0040a1] hover:bg-[#f2f7ff]"
               >
                 Talk to Our Team
               </Link>
@@ -145,7 +145,7 @@ export default function AboutPage() {
               key={label}
               className="rounded-[15px] border border-[#dce6f2] bg-white p-5 text-center shadow-[0_5px_20px_rgba(20,55,100,0.035)]"
             >
-              <Icon size={22} className="mx-auto text-[#154f7b]" />
+              <Icon size={22} className="mx-auto text-[#0040a1]" />
               <dd className="mt-3 text-[30px] font-extrabold tracking-[-0.03em] text-[#0c2452]">{value}</dd>
               <dt className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8794aa]">{label}</dt>
             </div>
@@ -156,7 +156,7 @@ export default function AboutPage() {
       {/* Values */}
       <section className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
         <div className="mb-8 max-w-xl">
-          <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#154f7b]">
+          <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0040a1]">
             <ShieldCheck size={14} /> Why customers choose us
           </div>
           <h2 className="text-[28px] font-extrabold tracking-[-0.035em] text-[#102044] sm:text-[34px]">
@@ -169,7 +169,7 @@ export default function AboutPage() {
               key={title}
               className="rounded-[18px] border border-[#e0e9f5] bg-white p-6 shadow-[0_5px_18px_rgba(18,55,105,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b8d2f7] hover:shadow-[0_18px_38px_rgba(20,75,150,0.11)]"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b]">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#eaf2ff] text-[#0040a1]">
                 <Icon size={21} />
               </span>
               <h3 className="mt-4 text-[16px] font-extrabold tracking-[-0.02em] text-[#101d3d] ">{title}</h3>
@@ -194,8 +194,8 @@ export default function AboutPage() {
 
   <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
     <div>
-      <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#154f7b]">
-        <span className="h-px w-8 bg-[#154f7b]" /> Our range
+      <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0040a1]">
+        <span className="h-px w-8 bg-[#0040a1]" /> Our range
       </div>
       <h2 className="text-[26px] font-extrabold tracking-[-0.035em] text-[#102044] sm:text-[32px]">
         What we offer
@@ -306,7 +306,7 @@ const grow = isLonelyLast
 
           {/* top row */}
           <div className="relative z-10 flex items-start justify-between">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#2f86ff,#154f7b)] text-white shadow-[0_6px_14px_rgba(8,102,245,0.3)] transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-white/15 group-hover:shadow-none">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#2f86ff,#0040a1)] text-white shadow-[0_6px_14px_rgba(8,102,245,0.3)] transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-white/15 group-hover:shadow-none">
               <Icon size={20} />
             </span>
             <span className="rounded-full border border-[#cfd5de] bg-white/80 px-2 py-0.5 text-[11px] font-bold tabular-nums tracking-[0.08em] text-[#6b7587] transition-all duration-500 group-hover:border-white/30 group-hover:bg-white/10 group-hover:text-white/80">
@@ -324,7 +324,7 @@ const grow = isLonelyLast
                 Explore range
               </span>
             </div>
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#154f7b] text-white shadow-[0_4px_10px_rgba(8,102,245,0.3)] transition-all duration-500 group-hover:translate-x-1 group-hover:bg-white group-hover:text-[#0b1730]">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#0040a1] text-white shadow-[0_4px_10px_rgba(8,102,245,0.3)] transition-all duration-500 group-hover:translate-x-1 group-hover:bg-white group-hover:text-[#0b1730]">
               <ArrowRight size={14} className="transition-transform duration-500 group-hover:-rotate-45" />
             </span>
           </div>

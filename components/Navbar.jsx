@@ -186,7 +186,7 @@ export default function Navbar() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="pointer-events-none absolute inset-x-0 top-full hidden lg:block"
           >
-            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-white/15 bg-brand-800 p-6 shadow-[0_24px_60px_rgba(21,79,123,0.22)]">
+            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-white/15 bg-brand-800 p-6 shadow-[0_24px_60px_rgba(0,64,161,0.22)]">
               <div className="grid h-full grid-cols-[300px_minmax(0,1fr)] gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
                 {/* Categories */}
                 <div className="min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-white/20 bg-white/10 p-4 [scrollbar-color:#9cc4e4_transparent] [scrollbar-width:thin]">
@@ -212,11 +212,11 @@ export default function Navbar() {
                             onFocus={() => setActiveCat(category.slug)}
                             className={`flex items-center gap-3 rounded-xl p-2.5 transition ${
                               active
-                                ? "bg-white text-[#154f7b] shadow-md ring-2 ring-[#8fd0f7]"
-                                : "bg-white text-[#154f7b] hover:bg-[#e8f2fb]"
+                                ? "bg-white text-[#0040a1] shadow-md ring-2 ring-[#8fd0f7]"
+                                : "bg-white text-[#0040a1] hover:bg-[#e8f2fb]"
                             }`}
                           >
-                            <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-white text-[16px] font-extrabold text-[#154f7b]/40">
+                            <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-white text-[16px] font-extrabold text-[#0040a1]/40">
                               {category.image ? (
                                 <img
                                   src={category.image}
@@ -233,14 +233,14 @@ export default function Navbar() {
                               <span className="block text-[14.5px] font-bold leading-snug">
                                 {category.name}
                               </span>
-                              <span className="block text-[12px] text-[#154f7b]/55">
+                              <span className="block text-[12px] text-[#0040a1]/55">
                                 {category.count} Products
                               </span>
                             </span>
 
                             <ArrowRight
                               className={`h-4 w-4 shrink-0 ${
-                                active ? "text-[#0866f5]" : "text-[#154f7b]/40"
+                                active ? "text-[#0866f5]" : "text-[#0040a1]/40"
                               }`}
                             />
                           </Link>
@@ -288,7 +288,7 @@ export default function Navbar() {
                           onClick={() => setMega(false)}
                           className="group flex h-full items-center gap-3 rounded-2xl border border-[#dce6f2] bg-white p-3 transition hover:border-[#8fd0f7] hover:shadow-md"
                         >
-                          <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#e8f0f9] bg-white text-[20px] font-extrabold text-[#154f7b]/30">
+                          <span className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-xl border border-[#e8f0f9] bg-white text-[20px] font-extrabold text-[#0040a1]/30">
                             {product.image ? (
                               <img
                                 src={product.image}
@@ -305,10 +305,10 @@ export default function Navbar() {
                             <span className="block text-[11px] font-extrabold tracking-wider text-[#0866f5]">
                               {String(index + 1).padStart(2, "0")}
                             </span>
-                            <span className="block text-[14px] font-semibold leading-snug text-[#154f7b]">
+                            <span className="block text-[14px] font-semibold leading-snug text-[#0040a1]">
                               {product.title}
                             </span>
-                            <span className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-[#154f7b]/60 group-hover:text-[#0866f5]">
+                            <span className="mt-1 inline-flex items-center gap-1 text-[12px] font-semibold text-[#0040a1]/60 group-hover:text-[#0866f5]">
                               View Product
                               <ArrowRight className="h-3 w-3" />
                             </span>

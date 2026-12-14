@@ -253,17 +253,17 @@ export default function ProductDetail({ product, related = [] }) {
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-[#687792]"
         >
-          <Link href="/" className="hover:text-[#154f7b]">
+          <Link href="/" className="hover:text-[#0040a1]">
             Home
           </Link>
           <ChevronRight size={14} />
-          <Link href="/products" className="hover:text-[#154f7b]">
+          <Link href="/products" className="hover:text-[#0040a1]">
             Products
           </Link>
           <ChevronRight size={14} />
           <Link
             href={`/products?category=${product.category}`}
-            className="hover:text-[#154f7b]"
+            className="hover:text-[#0040a1]"
           >
             {product.categoryLabel}
           </Link>
@@ -288,8 +288,8 @@ export default function ProductDetail({ product, related = [] }) {
                     aria-label={`View image ${i + 1}`}
                     className={`aspect-square overflow-hidden rounded-xl border bg-white p-2 transition-all ${
                       activeImage === i
-                        ? "border-[#154f7b] ring-2 ring-[#154f7b]/25"
-                        : "border-[#dce6f2] hover:border-[#154f7b]/50"
+                        ? "border-[#0040a1] ring-2 ring-[#0040a1]/25"
+                        : "border-[#dce6f2] hover:border-[#0040a1]/50"
                     }`}
                   >
                     <img src={img} alt="" className="h-full w-full object-contain" />
@@ -300,7 +300,7 @@ export default function ProductDetail({ product, related = [] }) {
           </div>
 
           <div>
-            <span className="inline-block rounded-full border border-[#cfe0fa] bg-white px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#154f7b]">
+            <span className="inline-block rounded-full border border-[#cfe0fa] bg-white px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0040a1]">
               {product.categoryLabel}
             </span>
             <h1 className="mt-3 text-[32px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#102044] sm:text-[40px]">
@@ -383,7 +383,7 @@ export default function ProductDetail({ product, related = [] }) {
                   key={text}
                   className="flex items-center gap-2.5 text-[13.5px] font-bold text-[#18315b]"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#0040a1]">
                     <Icon size={19} />
                   </span>
                   {text}
@@ -404,9 +404,9 @@ export default function ProductDetail({ product, related = [] }) {
                   {product.uses.map((u, i) => (
                     <li
                       key={u}
-                      className="group flex items-center gap-3 rounded-[14px] border border-[#dce6f2] bg-white px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-[#154f7b]/40 hover:shadow-[0_12px_24px_rgba(20,75,150,0.1)]"
+                      className="group flex items-center gap-3 rounded-[14px] border border-[#dce6f2] bg-white px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-[#0040a1]/40 hover:shadow-[0_12px_24px_rgba(20,75,150,0.1)]"
                     >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#eaf2ff] text-[13px] font-extrabold text-[#154f7b] transition-colors group-hover:bg-[#154f7b] group-hover:text-white">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#eaf2ff] text-[13px] font-extrabold text-[#0040a1] transition-colors group-hover:bg-[#0040a1] group-hover:text-white">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="min-w-0 text-[14.5px] font-bold leading-snug text-[#18315b]">
@@ -433,8 +433,8 @@ export default function ProductDetail({ product, related = [] }) {
                 aria-current={activeSection === s.id ? "location" : undefined}
                 className={`rounded-full px-4 py-2 text-[14px] font-bold transition-colors ${
                   activeSection === s.id
-                    ? "bg-[#154f7b] text-white"
-                    : "text-[#52627e] hover:bg-white hover:text-[#154f7b]"
+                    ? "bg-[#0040a1] text-white"
+                    : "text-[#52627e] hover:bg-white hover:text-[#0040a1]"
                 }`}
               >
                 {s.label}
@@ -474,7 +474,7 @@ export default function ProductDetail({ product, related = [] }) {
                     Why customers choose this product
                   </p>
                 </div>
-                <span className="rounded-full bg-[#eaf2ff] px-3 py-1 text-[12px] font-bold text-[#154f7b]">
+                <span className="rounded-full bg-[#eaf2ff] px-3 py-1 text-[12px] font-bold text-[#0040a1]">
                   {features.length} highlights
                 </span>
               </div>
@@ -485,7 +485,7 @@ export default function ProductDetail({ product, related = [] }) {
                     key={text}
                     className="group flex items-center gap-4 px-6 py-4 transition-colors hover:bg-[#f8fbff]"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b] transition-colors group-hover:bg-[#154f7b] group-hover:text-white">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#0040a1] transition-colors group-hover:bg-[#0040a1] group-hover:text-white">
                       <Icon size={20} strokeWidth={2} />
                     </span>
                     <span className="text-[15px] font-semibold leading-snug text-[#18315b]">
@@ -502,7 +502,7 @@ export default function ProductDetail({ product, related = [] }) {
                 <button
                   type="button"
                   onClick={openQuote}
-                  className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#154f7b] transition-colors hover:text-[#0a2e6e]"
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-extrabold text-[#0040a1] transition-colors hover:text-[#0a2e6e]"
                 >
                   Get a quote <ArrowRight size={15} />
                 </button>
@@ -521,9 +521,9 @@ export default function ProductDetail({ product, related = [] }) {
             {(product.uses || []).map((u, i) => (
               <div
                 key={u}
-                className="group relative overflow-hidden rounded-[18px] border border-[#dce6f2] bg-white p-5 transition-all hover:-translate-y-1 hover:border-[#154f7b]/40 hover:shadow-[0_18px_36px_rgba(20,75,150,0.12)]"
+                className="group relative overflow-hidden rounded-[18px] border border-[#dce6f2] bg-white p-5 transition-all hover:-translate-y-1 hover:border-[#0040a1]/40 hover:shadow-[0_18px_36px_rgba(20,75,150,0.12)]"
               >
-                <span className="text-[36px] font-black leading-none text-[#154f7b]/15 transition-colors group-hover:text-[#154f7b]/30">
+                <span className="text-[36px] font-black leading-none text-[#0040a1]/15 transition-colors group-hover:text-[#0040a1]/30">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <p className="mt-3 text-[16px] font-extrabold leading-snug text-[#102044]">
@@ -556,7 +556,7 @@ export default function ProductDetail({ product, related = [] }) {
 
             <div className={supplySticky}>
               <h2 className={`${sectionTitle} flex items-center gap-2`}>
-                <Package className="text-[#154f7b]" size={24} /> Supply &amp; packaging
+                <Package className="text-[#0040a1]" size={24} /> Supply &amp; packaging
               </h2>
               <dl className="mt-4 overflow-hidden rounded-[16px] border border-[#dce6f2] bg-white">
                 {(product.supply || []).map((row, i) => (
@@ -584,10 +584,10 @@ export default function ProductDetail({ product, related = [] }) {
                 key={title}
                 className="relative rounded-[18px] border border-[#dce6f2] bg-white p-5"
               >
-                <span className="absolute right-4 top-3 text-[32px] font-black text-[#154f7b]/10">
+                <span className="absolute right-4 top-3 text-[32px] font-black text-[#0040a1]/10">
                   {i + 1}
                 </span>
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b]">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#eaf2ff] text-[#0040a1]">
                   <Icon size={24} />
                 </span>
                 <h3 className="mt-4 text-[16.5px] font-extrabold text-[#102044]">

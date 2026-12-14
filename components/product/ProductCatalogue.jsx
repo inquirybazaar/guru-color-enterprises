@@ -84,7 +84,7 @@ function CategorySheet({ open, onClose, value, onSelect, options }) {
                   onClick={onClose}
                   onPointerDown={(e) => e.stopPropagation()}
                   aria-label="Close"
-                  className="grid h-9 w-9 place-items-center rounded-full bg-[#eaf2ff] text-[#154f7b] transition hover:bg-[#dbe8fb]"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-[#eaf2ff] text-[#0040a1] transition hover:bg-[#dbe8fb]"
                 >
                   <X size={16} />
                 </button>
@@ -108,11 +108,11 @@ function CategorySheet({ open, onClose, value, onSelect, options }) {
                         on ? "bg-[#0a2e6e] text-white" : "text-[#18315b] active:bg-[#f0f6fe]"
                       }`}
                     >
-                      <Icon size={17} className={on ? "text-white" : "text-[#154f7b]"} />
+                      <Icon size={17} className={on ? "text-white" : "text-[#0040a1]"} />
                       <span className="flex-1 text-[15px] font-bold">{c.label}</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${
-                          on ? "bg-white/20 text-white" : "bg-[#eaf2ff] text-[#154f7b]"
+                          on ? "bg-white/20 text-white" : "bg-[#eaf2ff] text-[#0040a1]"
                         }`}
                       >
                         {c.count}
@@ -204,14 +204,14 @@ export default function ProductCatalogue() {
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-bold transition-all ${
                 isActive
                   ? "border-[#0a2e6e] bg-[#0a2e6e] text-white shadow-[0_10px_24px_rgba(10,46,110,0.25)]"
-                  : "border-[#cfdcee] bg-white text-[#18315b] hover:border-[#154f7b] hover:text-[#154f7b]"
+                  : "border-[#cfdcee] bg-white text-[#18315b] hover:border-[#0040a1] hover:text-[#0040a1]"
               }`}
             >
               <Icon size={15} />
               {c.label}
               <span
                 className={`rounded-full px-2 py-0.5 text-[11px] ${
-                  isActive ? "bg-white/20 text-white" : "bg-[#eaf2ff] text-[#154f7b]"
+                  isActive ? "bg-white/20 text-white" : "bg-[#eaf2ff] text-[#0040a1]"
                 }`}
               >
                 {c.count}
@@ -265,7 +265,7 @@ export default function ProductCatalogue() {
                 setLimit(PAGE_SIZE);
               }}
               placeholder="Search products…"
-              className="h-11 w-full rounded-[12px] border border-[#cfdcee] bg-white pl-10 pr-10 text-[14px] text-[#101d3d] outline-none transition focus:border-[#154f7b] focus:ring-4 focus:ring-[#154f7b]/10"
+              className="h-11 w-full rounded-[12px] border border-[#cfdcee] bg-white pl-10 pr-10 text-[14px] text-[#101d3d] outline-none transition focus:border-[#0040a1] focus:ring-4 focus:ring-[#0040a1]/10"
             />
             {query && (
               <button
@@ -312,7 +312,7 @@ export default function ProductCatalogue() {
           <button
             type="button"
             onClick={() => setLimit((n) => n + PAGE_SIZE)}
-            className="rounded-full border border-[#b9cbe4] bg-brand-600 px-7 py-3 text-[13px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:text-[#154f7b]"
+            className="rounded-full border border-[#b9cbe4] bg-brand-600 px-7 py-3 text-[13px] font-bold text-[#18315b] transition-all hover:border-[#0040a1] hover:text-[#0040a1]"
           >
             Show more products
           </button>

@@ -72,7 +72,7 @@ function CategoryCard({ c, index }) {
         {/* Caption: grows to fill so every card in a row is the same height */}
         <div className="flex flex-1 flex-col justify-center bg-[#fff] px-3.5 py-4 sm:px-4">
           <div className="mb-2 h-[2px] w-8 rounded-full bg-[#d6b86b]/70 transition-colors group-hover:bg-[#e6c778]" />
-          <p className="line-clamp-2 font-serif text-[16px] font-semibold leading-[1.15] text-[#0e3a5d] sm:text-[18px]">
+          <p className="line-clamp-2 font-serif text-[16px] font-semibold leading-[1.15] text-[#0040a1] sm:text-[18px]">
             {c.name}
           </p>
           <p className="mt-1.5 line-clamp-2 text-[12px] leading-snug text-[#52667d] sm:text-[13px]">

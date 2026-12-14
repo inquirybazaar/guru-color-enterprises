@@ -7,7 +7,7 @@ import { company } from "@/lib/company";
 import { getProductBySlug } from "@/lib/products";
 
 const field =
-  "w-full rounded-[12px] border border-[#cfdcee] bg-white px-4 py-3 text-[14px] text-[#101d3d] outline-none transition focus:border-[#154f7b] focus:ring-4 focus:ring-[#154f7b]/10";
+  "w-full rounded-[12px] border border-[#cfdcee] bg-white px-4 py-3 text-[14px] text-[#101d3d] outline-none transition focus:border-[#0040a1] focus:ring-4 focus:ring-[#0040a1]/10";
 
 
 export default function ContactForm() {

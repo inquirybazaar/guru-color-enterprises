@@ -148,7 +148,7 @@ export default function ContactPage() {
                   }`}
                 >
                   <Icon
-                    className="h-8 w-8 text-[#154f7b] sm:h-10 sm:w-10"
+                    className="h-8 w-8 text-[#0040a1] sm:h-10 sm:w-10"
                     strokeWidth={1.6}
                   />
                   <span className="max-w-[120px] text-[13px] font-semibold leading-tight text-[#0b2a5b] sm:text-[15px]">
@@ -167,7 +167,7 @@ export default function ContactPage() {
             {channels.map(({ icon: Icon, label, value, href, external }) => {
               const body = (
                 <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#154f7b]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#0040a1]">
                     <Icon size={20} />
                   </span>
                   <span className="min-w-0">
@@ -201,7 +201,7 @@ export default function ContactPage() {
             })}
 
             <div className="flex items-start gap-3 rounded-[15px] border border-[#dce9fb] bg-[linear-gradient(145deg,#f1f7ff,#e5efff)] p-5">
-              <Clock size={20} className="mt-0.5 shrink-0 text-[#154f7b]" />
+              <Clock size={20} className="mt-0.5 shrink-0 text-[#0040a1]" />
               <p className="text-[12px] leading-[1.7] text-[#52627e]">
                 Need a quick answer? WhatsApp is the fastest way to reach us.
                 Include the grade, quantity and delivery location in your enquiry.

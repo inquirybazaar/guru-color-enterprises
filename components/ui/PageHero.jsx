@@ -50,7 +50,7 @@ export default function PageHero({
             <span key={`${crumb.label}-${i}`} className="inline-flex items-center gap-2">
               {i > 0 && <ChevronRight size={16} />}
               {crumb.href ? (
-                <Link href={crumb.href} className="hover:text-[#154f7b]">
+                <Link href={crumb.href} className="hover:text-[#0040a1]">
                   {crumb.label}
                 </Link>
               ) : (
@@ -61,7 +61,7 @@ export default function PageHero({
         </nav>
 
         {eyebrow && (
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#cfe0fa] bg-white/80 px-4 py-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#154f7b] sm:text-[14px]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#cfe0fa] bg-white/80 px-4 py-2 text-[13px] font-extrabold uppercase tracking-[0.16em] text-[#0040a1] sm:text-[14px]">
             <Sparkles size={16} /> {eyebrow}
           </div>
         )}
@@ -69,7 +69,7 @@ export default function PageHero({
       <div className="max-w-[680px]">
   <h1 className="text-balance text-[52px] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#102044] sm:text-[68px] lg:text-[76px]">
     {title}{" "}
-    {highlight && <span className="text-[#154f7b]">{highlight}</span>}
+    {highlight && <span className="text-[#0040a1]">{highlight}</span>}
   </h1>
 
   {description && (
