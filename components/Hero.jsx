@@ -9,7 +9,7 @@ import QuoteModal from "@/components/ui/QuoteModal";
 const SLIDES = [
   {
     title: "Titanium Dioxide Supplier in India",
-    subtitle: "Powering a Cleaner Tomorrow",
+    subtitle: "",
     text: "Rutile and anatase TiO₂ for businesses across India.",
   },
   {

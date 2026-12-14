@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Globe,
   Handshake,
-  Leaf,
   Lightbulb,
   ShieldCheck,
   Award,
@@ -17,7 +16,7 @@ import Reveal from "@/components/ui/Reveal";
 import Molecule from "@/components/ui/Molecule";
 import Link from "next/link";
 import { yearsInBusiness, industries } from "@/lib/company";
-import { productCount, categories } from "@/lib/products";
+import {  categories } from "@/lib/products";
 
 const features = [
   {
@@ -71,7 +70,7 @@ const cardVariants = {
     x: 0,
     transition: {
       duration: 0.65,
-      ease: "easeOut" ,
+      ease: "easeOut",
     },
   },
 };
@@ -86,7 +85,7 @@ export default function WhyChoose() {
     >
       <div
         className="pointer-events-none absolute inset-0 -z-10"
-        
+
       />
       <div className="pointer-events-none absolute -left-48 -top-52 -z-10 h-[480px] w-[480px] rounded-full border-[65px] border-[#e6eef9]/70" />
 
@@ -146,16 +145,16 @@ export default function WhyChoose() {
 
               <div className="mt-8 flex items-center gap-5">
                 <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-                <Link
-                  href="/products"
-                  className="group inline-flex items-center gap-5 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-2 pl-6 pr-2 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91]"
-                >
-                  Explore Our Products
+                  <Link
+                    href="/products"
+                    className="group inline-flex items-center gap-5 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-2 pl-6 pr-2 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91]"
+                  >
+                    Explore Our Products
 
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition-transform group-hover:translate-x-1">
-                    <ArrowRight size={19} />
-                  </span>
-                </Link>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition-transform group-hover:translate-x-1">
+                      <ArrowRight size={19} />
+                    </span>
+                  </Link>
                 </motion.div>
               </div>
 
@@ -255,11 +254,10 @@ export default function WhyChoose() {
                     stiffness: 220,
                     damping: 22,
                   }}
-                  className={`group relative flex min-h-[100px] cursor-pointer items-center gap-4 overflow-hidden rounded-[23px] border p-4 sm:gap-5 sm:px-5 sm:py-4 ${
-                    isActive
+                  className={`group relative flex min-h-[100px] cursor-pointer items-center gap-4 overflow-hidden rounded-[23px] border p-4 sm:gap-5 sm:px-5 sm:py-4 ${isActive
                       ? "border-[#d6b65f] bg-gradient-to-r from-[#0a2a63] via-[#0f3d92] to-[#1a56c2] text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
                       : "border-[#dbe6f5] bg-white text-[#12295a] shadow-[0_8px_24px_rgba(40,90,180,0.14)] hover:border-[#aac3e6] hover:shadow-[0_12px_28px_rgba(40,90,180,0.22)]"
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <motion.div
@@ -272,11 +270,10 @@ export default function WhyChoose() {
                   )}
 
                   <div
-                    className={`relative z-10 flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full transition-colors ${
-                      isActive
+                    className={`relative z-10 flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full transition-colors ${isActive
                         ? "border border-white/20 bg-white/10 text-white"
                         : "bg-[#e3ecf9] text-[#1b4fb0]"
-                    }`}
+                      }`}
                   >
                     <Icon size={34} strokeWidth={1.6} />
                   </div>
@@ -287,26 +284,23 @@ export default function WhyChoose() {
                     </h3>
 
                     <div
-                      className={`mt-2 h-px w-10 ${
-                        isActive ? "bg-[#d7bd73]" : "bg-[#d0b875]"
-                      }`}
+                      className={`mt-2 h-px w-10 ${isActive ? "bg-[#d7bd73]" : "bg-[#d0b875]"
+                        }`}
                     />
 
                     <p
-                      className={`mt-2 max-w-[240px] text-[12px] leading-[1.45] sm:text-[13px] ${
-                        isActive ? "text-white/85" : "text-[#5b6b85]"
-                      }`}
+                      className={`mt-2 max-w-[240px] text-[12px] leading-[1.45] sm:text-[13px] ${isActive ? "text-white/85" : "text-[#5b6b85]"
+                        }`}
                     >
                       {item.description}
                     </p>
                   </div>
 
                   <div
-                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isActive
+                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isActive
                         ? "border-white/70 bg-white text-[#0a2e6e]"
                         : "border-[#bcd0ec] bg-white text-[#1b4fb0] group-hover:border-[#1b4fb0] group-hover:bg-[#1b4fb0] group-hover:text-white"
-                    }`}
+                      }`}
                   >
                     <ArrowRight
                       size={18}
@@ -319,52 +313,51 @@ export default function WhyChoose() {
           </motion.div>
         </div>
 
-{/* BOTTOM: Statistics bar */}
-<Reveal direction="up" delay={0.2} className="mt-14 lg:mt-16">
-  <div className="relative overflow-hidden rounded-[30px] border border-[#dbe6f5] bg-white px-4 py-7 shadow-[0_15px_45px_rgba(40,90,180,0.16)] sm:px-7 lg:py-8">
-    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f1f6fd]/70 via-white to-[#eef4fc]/70" />
+        {/* BOTTOM: Statistics bar */}
+        <Reveal direction="up" delay={0.2} className="mt-14 lg:mt-16">
+          <div className="relative overflow-hidden rounded-[30px] border border-[#dbe6f5] bg-white px-4 py-7 shadow-[0_15px_45px_rgba(40,90,180,0.16)] sm:px-7 lg:py-8">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#f1f6fd]/70 via-white to-[#eef4fc]/70" />
 
-    <div className="relative grid grid-cols-2 gap-y-8 gap-x-2 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0">
-      {stats.map((stat, i) => {
-        const Icon = stat.icon;
-        const isLast = i === stats.length - 1;
+            <div className="relative grid grid-cols-2 gap-y-8 gap-x-2 sm:grid-cols-3 lg:grid-cols-5 lg:gap-0">
+              {stats.map((stat, i) => {
+                const Icon = stat.icon;
+                const isLast = i === stats.length - 1;
 
-        return (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.5,
-              delay: i * 0.1,
-            }}
-            className={`flex items-center justify-center gap-3 px-2 sm:gap-4 lg:px-4 ${
-              i !== 0 ? "lg:border-l lg:border-[#d6e2f4]" : ""
-            } ${
-              // Center the last item when it sits alone on mobile
-              isLast ? "col-span-2 justify-self-center sm:col-span-1 sm:justify-self-auto" : ""
-            }`}
-          >
-            <Icon
-              className="h-9 w-9 shrink-0 text-[#0a3d99] sm:h-11 sm:w-11"
-              strokeWidth={1.6}
-            />
+                return (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.5,
+                      delay: i * 0.1,
+                    }}
+                    className={`flex items-center justify-center gap-3 px-2 sm:gap-4 lg:px-4 ${i !== 0 ? "lg:border-l lg:border-[#d6e2f4]" : ""
+                      } ${
+                      // Center the last item when it sits alone on mobile
+                      isLast ? "col-span-2 justify-self-center sm:col-span-1 sm:justify-self-auto" : ""
+                      }`}
+                  >
+                    <Icon
+                      className="h-9 w-9 shrink-0 text-[#0a3d99] sm:h-11 sm:w-11"
+                      strokeWidth={1.6}
+                    />
 
-            <div>
-              <div className="font-serif text-[29px] font-bold leading-none tracking-tight text-[#0a3d99] sm:text-[35px]">
-                {stat.value}
-              </div>
-              <p className="mt-1 max-w-[115px] text-[11px] leading-snug text-[#5b6b85] sm:text-[13px]">
-                {stat.label}
-              </p>
+                    <div>
+                      <div className="font-serif text-[29px] font-bold leading-none tracking-tight text-[#0a3d99] sm:text-[35px]">
+                        {stat.value}
+                      </div>
+                      <p className="mt-1 max-w-[115px] text-[11px] leading-snug text-[#5b6b85] sm:text-[13px]">
+                        {stat.label}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
-          </motion.div>
-        );
-      })}
-    </div>
-  </div>
-</Reveal>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
