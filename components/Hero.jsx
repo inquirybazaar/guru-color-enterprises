@@ -8,13 +8,13 @@ import QuoteModal from "@/components/ui/QuoteModal";
 
 const SLIDES = [
   {
-    title: "Titanium Dioxide Supplier in India",
+    title: "Your Trusted Titanium Dioxide Supplier in India",
     subtitle: "",
     text: "Rutile and anatase TiO₂ for businesses across India.",
   },
   {
-    title: "TiO₂ for Manufacturing",
-    subtitle: "From Trusted Global Producers",
+    title: "Leading Source for Premium Rutile & Anatase Titanium Dioxide Grades",
+    subtitle: "",
     text: "Rutile and anatase grades for makers of paints, coatings, plastics, inks and paper.",
   },
   // {
