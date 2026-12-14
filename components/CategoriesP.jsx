@@ -85,63 +85,63 @@ function CategoryCard({ c, index }) {
 }
 
 /* Last card: bold navy call-to-action that stands out from the image cards */
-function ViewAllCard({ index }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: (index % 5) * 0.06 }}
-      whileHover={{ y: -6 }}
-      className="h-full"
-    >
-      <Link
-        href="/products"
-        className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#d6b65f]/60 bg-gradient-to-br from-[#0a2e6e] via-[#0e3a8a] to-[#06204d] p-5 text-left shadow-[0_16px_32px_-18px_rgba(30,80,180,0.7)] transition-shadow duration-300 hover:shadow-[0_26px_50px_-14px_rgba(214,182,95,0.55)] hover:ring-2 hover:ring-[#d6b65f] sm:p-6 lg:rounded-[24px]"
-      >
-        {/* faint molecule watermark */}
-        <img
-          src={MOLECULE_IMAGE}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          className="pointer-events-none absolute -bottom-6 -right-6 w-[160px] rotate-12 select-none object-contain opacity-20 transition duration-700 group-hover:rotate-[20deg] group-hover:scale-110 group-hover:opacity-30 sm:w-[200px]"
-        />
+// function ViewAllCard({ index }) {
+//   return (
+//     <motion.div
+//       initial={{ opacity: 0, y: 24 }}
+//       whileInView={{ opacity: 1, y: 0 }}
+//       viewport={{ once: true, amount: 0.2 }}
+//       transition={{ duration: 0.5, delay: (index % 5) * 0.06 }}
+//       whileHover={{ y: -6 }}
+//       className="h-full"
+//     >
+//       <Link
+//         href="/products"
+//         className="group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#d6b65f]/60 bg-gradient-to-br from-[#0a2e6e] via-[#0e3a8a] to-[#06204d] p-5 text-left shadow-[0_16px_32px_-18px_rgba(30,80,180,0.7)] transition-shadow duration-300 hover:shadow-[0_26px_50px_-14px_rgba(214,182,95,0.55)] hover:ring-2 hover:ring-[#d6b65f] sm:p-6 lg:rounded-[24px]"
+//       >
+//         {/* faint molecule watermark */}
+//         <img
+//           src={MOLECULE_IMAGE}
+//           alt=""
+//           aria-hidden="true"
+//           draggable={false}
+//           className="pointer-events-none absolute -bottom-6 -right-6 w-[160px] rotate-12 select-none object-contain opacity-20 transition duration-700 group-hover:rotate-[20deg] group-hover:scale-110 group-hover:opacity-30 sm:w-[200px]"
+//         />
 
-        {/* gold glow */}
-        <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[#d6b65f]/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+//         {/* gold glow */}
+//         <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[#d6b65f]/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
-        {/* shine sweep on hover */}
-        <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/10 opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100" />
+//         {/* shine sweep on hover */}
+//         <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/10 opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100" />
 
-        <div className="relative">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b65f]/50 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#f0d48a] backdrop-blur-md sm:text-[11px]">
-            <FlaskConical className="h-3 w-3" />
-            {categories.length}+ Categories
-          </span>
+//         <div className="relative">
+//           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b65f]/50 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#f0d48a] backdrop-blur-md sm:text-[11px]">
+//             <FlaskConical className="h-3 w-3" />
+//             {categories.length}+ Categories
+//           </span>
 
-          <div className="mt-4 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-300 group-hover:w-16" />
+//           <div className="mt-4 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-300 group-hover:w-16" />
 
-          <p className="mt-3 font-serif text-[24px] font-semibold leading-[1.1] text-white sm:text-[30px] lg:text-[clamp(24px,2vw,34px)]">
-            View All <span className="italic text-[#e6c778]">Categories</span>
-          </p>
-          <p className="mt-2 text-[12.5px] leading-snug text-blue-100/80 sm:text-[14px]">
-            Browse the complete catalogue of pigments, dyes &amp; chemicals.
-          </p>
-        </div>
+//           <p className="mt-3 font-serif text-[24px] font-semibold leading-[1.1] text-white sm:text-[30px] lg:text-[clamp(24px,2vw,34px)]">
+//             View All <span className="italic text-[#e6c778]">Categories</span>
+//           </p>
+//           <p className="mt-2 text-[12.5px] leading-snug text-blue-100/80 sm:text-[14px]">
+//             Browse the complete catalogue of pigments, dyes &amp; chemicals.
+//           </p>
+//         </div>
 
-        <div className="relative mt-6 flex items-center justify-between">
-          <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#f0d48a] sm:text-[13px]">
-            Explore
-          </span>
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d6b65f] text-[#0a2e6e] shadow-[0_0_0_0_rgba(214,182,95,0.6)] transition duration-300 group-hover:translate-x-1 group-hover:bg-white group-hover:shadow-[0_0_0_8px_rgba(214,182,95,0.25)] sm:h-12 sm:w-12">
-            <ArrowRight className="h-5 w-5" />
-          </span>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
+//         <div className="relative mt-6 flex items-center justify-between">
+//           <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#f0d48a] sm:text-[13px]">
+//             Explore
+//           </span>
+//           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d6b65f] text-[#0a2e6e] shadow-[0_0_0_0_rgba(214,182,95,0.6)] transition duration-300 group-hover:translate-x-1 group-hover:bg-white group-hover:shadow-[0_0_0_8px_rgba(214,182,95,0.25)] sm:h-12 sm:w-12">
+//             <ArrowRight className="h-5 w-5" />
+//           </span>
+//         </div>
+//       </Link>
+//     </motion.div>
+//   );
+// }
 
 export default function CategoriesP() {
   if (featured.length === 0) return null;
@@ -198,7 +198,7 @@ export default function CategoriesP() {
           {featured.map((c, i) => (
             <CategoryCard key={c.slug} c={c} index={i} />
           ))}
-          <ViewAllCard index={featured.length} />
+          {/* <ViewAllCard index={featured.length} /> */}
         </div>
       </div>
     </section>

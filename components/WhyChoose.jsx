@@ -184,7 +184,7 @@ export default function WhyChoose() {
 
                 {/* Use your laboratory image here */}
                 <img
-                  src="/base_hero_banner_.webp"
+                  src="/base_hero_banner_bg_.png"
                   alt="Chemical laboratory glassware and research"
                   className="h-full w-full object-cover object-center"
                 />

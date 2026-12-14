@@ -11,6 +11,7 @@ import {
   Footprints,
   Factory,
   PaintBucket,
+  Pill,
   Printer,
   Shirt,
 } from "lucide-react";
@@ -69,26 +70,60 @@ const industries = [
     icon: Footprints,
     image: null,
   },
+  {
+    slug: "food-pharma",
+    name: "Food & Pharma",
+    desc: "Whiteness and opacity for tablet coatings, capsules and food applications.",
+    categories: ["anatase-titanium", "titanium-dioxide"],
+    icon: Pill,
+    image: null,
+    featured: true, // full-width card on tablet / desktop
+    // optional: up to 3 photos for the hexagons, e.g. ["/food.jpg", "/tablets.jpg", "/capsules.jpg"]
+    gallery: [],
+  },
 ].map((it) => {
   const valid = it.categories.filter((id) => categoryById[id]);
   // custom image first, otherwise the first category that has a product photo
   const fallback =
     valid.map((id) => categoryCoverImages(id)).find((imgs) => imgs && imgs.length) || [];
+  // every product photo from all the categories, used by the featured card
+  const covers = valid.flatMap((id) => categoryCoverImages(id) || []);
   return {
     ...it,
     // drop any id that is missing from lib/products so a rename never breaks the page
     chips: valid.map((id) => ({ id, label: categoryById[id].label })),
     bg: it.image ? [it.image, ...fallback] : fallback,
+    photos: [...new Set([...(it.gallery || []), ...covers])],
   };
 });
 
+const hrefFor = (item) =>
+  item.chips[0] ? `/products?category=${item.chips[0].id}` : "/products";
+
+function Chips({ chips }) {
+  return (
+    <div className="relative z-20 mt-4 flex flex-wrap gap-2">
+      {chips.map((chip) => (
+        <Link
+          key={chip.id}
+          href={`/products?category=${chip.id}`}
+          className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm transition hover:border-[#d6b65f] hover:bg-[#d6b65f] hover:text-[#0a2e6e]"
+        >
+          {chip.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+const cardShell =
+  "group relative isolate h-full overflow-hidden rounded-[24px] border border-[#dbe6f5] bg-[#0a2e6e] shadow-[0_16px_32px_-20px_rgba(30,80,180,0.5)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_26px_44px_-18px_rgba(30,80,180,0.6)]";
+
 function CardBody({ item, index }) {
   const Icon = item.icon;
-  const primary = item.chips[0]?.id;
-  const href = primary ? `/products?category=${primary}` : "/products";
 
   return (
-    <div className="group relative isolate flex h-full min-h-[340px] flex-col overflow-hidden rounded-[24px] border border-[#dbe6f5] bg-[#0a2e6e] p-5 shadow-[0_16px_32px_-20px_rgba(30,80,180,0.5)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_26px_44px_-18px_rgba(30,80,180,0.6)] sm:min-h-[380px] sm:p-6">
+    <div className={`${cardShell} flex min-h-[340px] flex-col p-5 sm:min-h-[380px] sm:p-6`}>
       {/* ---- background image + colour overlay (sit behind all content) ---- */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         {item.bg.length > 0 && (
@@ -120,7 +155,7 @@ function CardBody({ item, index }) {
           {/* stretched link: the whole card is clickable, chips sit above it.
               (h3 must NOT be `relative`, otherwise the ::after only covers the heading) */}
           <Link
-            href={href}
+            href={hrefFor(item)}
             className="after:absolute after:inset-0 after:z-10 after:content-['']"
           >
             {item.name}
@@ -130,17 +165,7 @@ function CardBody({ item, index }) {
 
         <p className="mt-3 text-[14.5px] leading-[1.6] text-white/85">{item.desc}</p>
 
-        <div className="relative z-20 mt-4 flex flex-wrap gap-2">
-          {item.chips.map((chip) => (
-            <Link
-              key={chip.id}
-              href={`/products?category=${chip.id}`}
-              className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm transition hover:border-[#d6b65f] hover:bg-[#d6b65f] hover:text-[#0a2e6e]"
-            >
-              {chip.label}
-            </Link>
-          ))}
-        </div>
+        <Chips chips={item.chips} />
 
         <div className="pointer-events-none flex items-center justify-between pt-6">
           <span className="text-[14px] font-semibold text-white">Explore products</span>
@@ -153,17 +178,124 @@ function CardBody({ item, index }) {
   );
 }
 
+const HEXAGON = "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)";
+
+// positions of the three hexagons inside the honeycomb box
+const HEX_SPOTS = [
+  "left-0 top-1/4",
+  "left-[42.86%] top-0",
+  "left-[42.86%] top-1/2",
+];
+
+function HexCluster({ photos }) {
+  return (
+    <div aria-hidden="true" className="relative mx-auto aspect-[101/100] w-full max-w-[270px]">
+      {HEX_SPOTS.map((spot, i) => (
+        <div key={spot} className={`absolute h-1/2 w-[57.14%] p-[5px] ${spot}`}>
+          {/* gold frame */}
+          <div
+            className="h-full w-full bg-gradient-to-br from-[#f0d995] via-[#d6b65f] to-[#8f7430] p-[3px]"
+            style={{ clipPath: HEXAGON }}
+          >
+            <div
+              className="relative h-full w-full overflow-hidden bg-[#123f91]"
+              style={{ clipPath: HEXAGON }}
+            >
+              {photos.length > 0 && (
+                <Img
+                  src={[photos[i % photos.length], ...photos]}
+                  alt=""
+                  draggable={false}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+
+      {/* small accent hexagons */}
+      <span
+        className="absolute left-[14%] top-[8%] h-[12%] w-[14%] bg-[#d6b65f]/30 transition duration-500 group-hover:bg-[#d6b65f]/60"
+        style={{ clipPath: HEXAGON }}
+      />
+      <span
+        className="absolute bottom-[7%] left-[22%] h-[17%] w-[19%] bg-white/10"
+        style={{ clipPath: HEXAGON }}
+      />
+    </div>
+  );
+}
+
+/* Full-width card: text on the left, hexagon images on the right */
+function FeaturedCard({ item, index }) {
+  const Icon = item.icon;
+
+  return (
+    <div className={`${cardShell} grid grid-cols-[1.4fr_1fr] items-center gap-6 px-6 py-4 lg:px-8`}>
+      {/* soft glow behind the hexagons */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(circle at 78% 50%, rgba(61,116,214,.55) 0%, rgba(10,46,110,0) 55%)",
+        }}
+      />
+
+      {/* no `relative` here, so the stretched link covers the whole card */}
+      <div>
+        {/* icon, title and number share one row to save height */}
+        <div className="flex items-center gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white transition duration-500 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
+            <Icon className="h-7 w-7" strokeWidth={1.5} />
+          </span>
+          <h3 className="font-serif text-[24px] font-semibold leading-[1.15] text-white lg:text-[30px]">
+            <Link
+              href={hrefFor(item)}
+              className="after:absolute after:inset-0 after:z-10 after:content-['']"
+            >
+              {item.name}
+            </Link>
+          </h3>
+          <span className="font-serif text-[30px] font-semibold leading-none text-white/30">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+        <div className="mt-3 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-500 group-hover:w-16" />
+
+        <p className="mt-3 max-w-[560px] text-[14.5px] leading-[1.6] text-white/85 lg:text-[16px]">
+          {item.desc}
+        </p>
+
+        <Chips chips={item.chips} />
+
+        <div className="pointer-events-none flex items-center gap-4 pt-4">
+          <span className="text-[14px] font-semibold text-white">Explore products</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition duration-300 group-hover:translate-x-1 group-hover:bg-[#d6b65f]">
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </div>
+      </div>
+
+      <HexCluster photos={item.photos} />
+    </div>
+  );
+}
+
 /* Grid card (tablet / desktop) — animates in on scroll */
 function IndustryCard({ item, index }) {
+  const Card = item.featured ? FeaturedCard : CardBody;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.55, delay: (index % 3) * 0.08 }}
-      className="h-full"
+      className={item.featured ? "col-span-2 h-full lg:col-span-3" : "h-full"}
     >
-      <CardBody item={item} index={index} />
+      <Card item={item} index={index} />
     </motion.div>
   );
 }
@@ -250,12 +382,11 @@ export default function Industries() {
             Industries We Serve
           </span>
 
-        <h2 className="mt-4 text-[24px] font-semibold leading-[1.2] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
-  <span className="block sm:whitespace-nowrap">
-    Trusted Colour &amp; Chemical Supply
-  </span>
-  
-</h2>
+          <h2 className="mt-4 text-[24px] font-semibold leading-[1.2] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+            <span className="block sm:whitespace-nowrap">
+              Trusted Colour &amp; Chemical Supply
+            </span>
+          </h2>
           <p className="mx-auto mt-4 max-w-[600px] text-[14.5px] leading-[1.65] text-[#52667d] sm:text-[16px]">
             From coatings and plastics to textiles and footwear, we supply the pigments, dyes and
             chemical powders that manufacturers rely on every day.
