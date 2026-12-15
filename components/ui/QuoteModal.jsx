@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2 } from "lucide-react";
+import { useClickTracking } from "@/lib/track";
 
 const products = [
   "Industrial Chemicals",
@@ -31,6 +32,10 @@ export default function QuoteModal({ open, onClose, product }) {
     product && !products.includes(product) ? [product, ...products] : products;
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  // Tracks clicks on any .track-call / .track-whatsapp element (modal is in a portal,
+  // but the listener is on document so it still works)
+  useClickTracking();
 
   useEffect(() => {
     if (!open) return;

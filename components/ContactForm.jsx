@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Send } from "lucide-react";
 import { company } from "@/lib/company";
 import { getProductBySlug } from "@/lib/products";
+import { useClickTracking } from "@/lib/track";
 
 const field =
   "w-full rounded-[12px] border border-[#cfdcee] bg-white px-4 py-3 text-[14px] text-[#101d3d] outline-none transition focus:border-[#0040a1] focus:ring-4 focus:ring-[#0040a1]/10";
@@ -13,6 +14,9 @@ const field =
 export default function ContactForm() {
   const params = useSearchParams();
   const [form, setForm] = useState({ name: "", phone: "", email: "", product: "", message: "" });
+
+  // Tracks clicks on any .track-call / .track-whatsapp element
+  useClickTracking();
 
   useEffect(() => {
     const p = getProductBySlug(params.get("product") || "");
