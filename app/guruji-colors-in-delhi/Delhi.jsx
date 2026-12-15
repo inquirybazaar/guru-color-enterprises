@@ -20,10 +20,10 @@ export default function Delhi() {
     <>
       <PageHero
            eyebrow="Delhi"
-           title="Our Products in Delhi"
-           highlight="Us"
+           title="Our Products"
+           highlight="in Delhi"
            description="Explore our wide range of retail display racks in Delhi, designed for shops, supermarkets, and commercial outlets. We provide durable product display racks and customized retail shelving solutions to meet your business needs."
-           bannerImage="/about_banner_t.webp"
+           bannerImage="/images/hero_1.webp"
          />
      <Products/>
     <HeroLeadForm/>
