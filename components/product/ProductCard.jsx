@@ -51,7 +51,7 @@ export default function ProductCard({ product }) {
           <div className="mt-auto flex flex-col gap-2 pt-4 sm:flex-row sm:items-center">
             <Link
               href={`/products/${product.slug}`}
-              className="inline-flex min-h-[40px] w-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#0a2e6e] px-3 text-[12px] font-bold text-white transition-colors hover:bg-[#123f91] sm:flex-1"
+              className="inline-flex min-h-[40px] w-full min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#0040a1] px-3 text-[12px] font-bold text-white transition-colors hover:bg-[#123f91] sm:flex-1"
             >
               View details <ArrowRight size={14} className="shrink-0" />
             </Link>

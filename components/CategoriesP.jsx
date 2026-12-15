@@ -170,7 +170,7 @@ export default function CategoriesP() {
               <span className="hidden h-px w-24 bg-brand-700 sm:block" />
             </div>
 
-            <h2 className="mt-5 font-serif text-[28px] font-semibold leading-[1.15] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[42px] sm:leading-[1.1] lg:text-[clamp(34px,3.4vw,56px)]">
+            <h2 className="mt-5 font-serif text-[28px] font-semibold leading-[1.15] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[42px] sm:leading-[1.1] lg:text-[clamp(34px,3.4vw,56px)]">
               <span className="block lg:whitespace-nowrap">Pigments, Dyes &amp; Chemical Powders</span>
               <em className="block font-medium italic text-[#c8921f] lg:whitespace-nowrap">for Every Industry</em>
             </h2>
