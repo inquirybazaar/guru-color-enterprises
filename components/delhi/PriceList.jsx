@@ -1,68 +1,72 @@
-const rows = [
-  ["Wall display rack, 5 shelves", "7 ft × 3 ft", "₹7,500"],
-  ["Wall channel bay with hanging rail", "7 ft × 4 ft", "₹8,000"],
-  ["Slatwall panel with hooks", "6 ft × 4 ft, 40 hooks", "₹6,000"],
-  ["Double sided gondola", "5 ft × 3 ft", "₹11,500"],
-  ["Round garment rack", "Adjustable height", "₹6,500"],
-  ["Glass-top display counter", "4 ft", "₹9,500"],
-  ["Grocery wall rack", "7 ft × 4 ft", "₹8,800"],
-  ["Vegetable rack", "3-tier, 4 ft", "₹8,100"],
-  ["Checkout counter with rack", "4 ft", "₹23,500"],
-];
+import Link from "next/link";
+import SectionHeader from "./SectionHeader";
+import { categories, getProductsByCategory, formatPrice, SHOW_PRICES } from "@/lib/products";
 
-const shops = [
-  ["Kirana / grocery store", "100–200 sq ft", "3–4 grocery wall racks + counter", "₹36,000–₹45,000 · fitted in 1 day"],
-  ["Footwear store", "250–500 sq ft", "8–12 wall bays with shoe shelves + counter", "₹74,000–₹1,06,000 · fitted in 1–2 days"],
-  ["Garment showroom", "400–1,000 sq ft", "10–18 wall channel bays + 2–4 garment racks + counter", "₹1,03,000–₹1,80,000 · fitted in 2–3 days"],
-  ["Multi-floor showroom", "1,500+ sq ft", "Full layout with wall bays, islands and window displays", "Custom quote after site visit"],
+// One representative priced product per category, taken from the live catalogue
+const rows = categories
+  .map((c) => {
+    const p = getProductsByCategory(c.id).find((x) => x.price);
+    return p ? { slug: p.slug, name: p.name, category: c.label, price: p.price, unit: p.priceUnit } : null;
+  })
+  .filter(Boolean);
+
+const needs = [
+  ["Paint & coating makers", "Rutile TiO₂ for exterior systems, anatase for interior paints, plus oxide and organic pigments for shades."],
+  ["Plastic compounders & masterbatch units", "Rutile TiO₂, pigment powders, carbon black and calcium carbonate filler masterbatch."],
+  ["Ink manufacturers", "Rutile and anatase TiO₂, organic pigment powders and carbon black for dispersion and colour strength."],
+  ["Rubber & footwear units", "Carbon black, zinc oxide and iron oxide, with anatase TiO₂ for white footwear compounds."],
+  ["Textile & fuel colouring", "Cationic dyes for acrylic fibres and solvent dyes for fuels, waxes and lubricants."],
 ];
 
 export default function PriceList() {
+  if (!SHOW_PRICES) return null;
   return (
-    <section id="delhi-prices" className="border-b border-gray-200 bg-white">
-      <div className="section-pad py-12 sm:py-[72px]">
-        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.4fr]">
-          <div className="flex flex-col items-start gap-4">
-            <span className="eyebrow">Delhi price list</span>
-            <h2 className="text-[clamp(28px,3vw,40px)] font-extrabold leading-tight text-navy">Retail Display Rack Price in Delhi</h2>
-            <p className="text-[17px] text-gray-600">
-              Starting prices for standard displays, including GST. Delivery and installation anywhere in Delhi are
-              included.
-            </p>
-            <a href="#delhi-quote" className="btn-orange">Get the Exact Price for My Shop</a>
+    <section id="delhi-prices" className="bg-[#f2f6ff] py-16 lg:py-20">
+      <div className="container-x">
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.5fr]">
+          <div>
+            <SectionHeader title="Indicative Price List for Delhi Buyers">
+              One popular grade from each category. Prices move with grade, quantity, packing and market conditions, so
+              treat these as a guide and ask for a confirmed quote.
+            </SectionHeader>
+            <a href="#delhi-quote" className="btn-primary mt-7">Get a confirmed quote</a>
           </div>
-          <div className="min-w-0 overflow-x-auto rounded-2xl border border-gray-200">
-            <table className="w-full min-w-[480px] text-left text-[15px]">
+
+          <div className="min-w-0 overflow-x-auto rounded-2xl border border-[#dbe6f5] bg-white">
+            <table className="w-full min-w-[560px] text-left text-[15px]">
               <thead>
-                <tr className="border-b-2 border-brand text-navy">
-                  <th scope="col" className="px-4 py-3">Display</th>
-                  <th scope="col" className="px-4 py-3">Size / detail</th>
-                  <th scope="col" className="px-4 py-3 text-right">Delhi price from</th>
+                <tr className="border-b-2 border-[#0040a1] text-[#0040a1]">
+                  <th scope="col" className="px-5 py-3.5 font-bold">Product</th>
+                  <th scope="col" className="px-5 py-3.5 font-bold">Category</th>
+                  <th scope="col" className="px-5 py-3.5 text-right font-bold">Price</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
-                {rows.map(([name, size, price]) => (
-                  <tr key={name}>
-                    <td className="px-4 py-3 font-semibold text-navy">{name}</td>
-                    <td className="px-4 py-3">{size}</td>
-                    <td className="px-4 py-3 text-right font-bold">{price}</td>
+              <tbody className="divide-y divide-[#e6eef9]">
+                {rows.map((r) => (
+                  <tr key={r.slug}>
+                    <td className="px-5 py-3.5 font-semibold text-[#102044]">
+                      <Link href={`/products/${r.slug}`} className="hover:text-[#0040a1] hover:underline">{r.name}</Link>
+                    </td>
+                    <td className="px-5 py-3.5 text-[#52627e]">{r.category}</td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-right font-bold text-[#102044]">
+                      {formatPrice(r.price)}{r.unit ? ` / ${r.unit}` : ""}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </div>
-        <h3 className="mt-9 text-2xl font-extrabold text-navy">What a Typical Delhi Shop Needs</h3>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {shops.map(([type, size, items, price]) => (
-            <article key={type} className="flex flex-col items-start gap-2 rounded-2xl border border-gray-200 p-5">
-              <span className="eyebrow">{type}</span>
-              <span className="text-xl font-extrabold text-navy">{size}</span>
-              <span className="text-[14.5px] text-gray-600">{items}</span>
-              <strong>{price}</strong>
-            </article>
+
+        <h3 className="mt-14 font-serif text-[26px] font-semibold text-[#102044]">What Different Delhi Buyers Usually Need</h3>
+        <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-5">
+          {needs.map(([who, what]) => (
+            <div key={who} className="border-l-[3px] border-[#c8921f] pl-4">
+              <dt className="text-[17px] font-bold text-[#102044]">{who}</dt>
+              <dd className="mt-1 text-[15px] leading-relaxed text-[#52627e]">{what}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
