@@ -7,12 +7,12 @@ export function FlaskMark({ className = "h-11 w-11" }) {
       <defs>
         <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#8fd0f7" />
-          <stop offset="1" stopColor="#1a68a0" />
+          <stop offset="1" stopColor="#0040a1" />
         </linearGradient>
       </defs>
       <path
         d="M19 5h10M21 5v14L9 38a4 4 0 003.5 6h23a4 4 0 003.5-6L27 19V5"
-        stroke="#154f7b"
+        stroke="#0040a1"
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"

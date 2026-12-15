@@ -49,7 +49,7 @@ function Content({ pathname, onNavigate }) {
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`${base} ${active ? "bg-brand-500 text-white shadow-[0_10px_24px_rgba(62,161,224,0.35)]" : idle}`}
+              className={`${base} ${active ? "bg-brand-500 text-white shadow-[0_10px_24px_rgba(0,64,161,0.35)]" : idle}`}
             >
               <Icon size={20} strokeWidth={2} />
               {label}
@@ -82,12 +82,12 @@ export default function AdminSidebar() {
   return (
     <>
       {/* desktop */}
-      <aside className="sticky top-0 hidden h-screen w-[290px] shrink-0 bg-[#0e3a5d] text-white lg:block">
+      <aside className="sticky top-0 hidden h-screen w-[290px] shrink-0 bg-[#0040a1] text-white lg:block">
         <Content pathname={pathname} />
       </aside>
 
       {/* mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between bg-[#0e3a5d] px-4 py-3 text-white lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between bg-[#0040a1] px-4 py-3 text-white lg:hidden">
         <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-300">Blog admin</span>
         <button type="button" aria-label="Open menu" onClick={() => setOpen(true)} className="rounded-lg p-2 hover:bg-white/10">
           <Menu size={22} />
@@ -98,7 +98,7 @@ export default function AdminSidebar() {
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} aria-hidden="true" />
-          <aside className="absolute inset-y-0 left-0 w-[290px] max-w-[85vw] bg-[#0e3a5d] text-white shadow-2xl">
+          <aside className="absolute inset-y-0 left-0 w-[290px] max-w-[85vw] bg-[#0040a1] text-white shadow-2xl">
             <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="absolute right-3 top-3 rounded-lg p-2 hover:bg-white/10">
               <X size={20} />
             </button>

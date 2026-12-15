@@ -7,6 +7,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+<<<<<<< ours
 brand: {
   DEFAULT: "#0040a1",
   50: "#f5faff",
@@ -20,6 +21,21 @@ brand: {
   800: "#0040a1",
   900: "#0040a1",
 },
+=======
+        brand: {
+          DEFAULT: "#0040a1",
+          50: "#f5faff",
+          100: "#e8f4fe",
+          200: "#cfe8fb",
+          300: "#a9d6f7",
+          400: "#72bdee",
+          500: "#0040a1",
+          600: "#0040a1",
+          700: "#0040a1",
+          800: "#0040a1",
+          900: "#0040a1",
+        },
+>>>>>>> theirs
         ice: "#f4faff",
         ink: "#10243b",
       },
@@ -29,8 +45,8 @@ brand: {
         heading: ["var(--font-lora)", "Georgia", "serif"],
       },
       boxShadow: {
-        glass: "0 10px 40px -12px rgba(33, 131, 199, 0.25)",
-        soft: "0 6px 24px -8px rgba(33, 131, 199, 0.18)",
+        glass: "0 10px 40px -12px rgba(0,64,161, 0.25)",
+        soft: "0 6px 24px -8px rgba(0,64,161, 0.18)",
       },
       keyframes: {
         floaty: {

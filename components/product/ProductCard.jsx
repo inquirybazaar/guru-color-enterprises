@@ -24,14 +24,14 @@ export default function ProductCard({ product }) {
             object="cover"
             className="transition duration-500 group-hover:scale-105"
           />
-          <span className="absolute right-3 top-3 rounded-full border border-[#cfe0fa] bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#154f7b] backdrop-blur">
+          <span className="absolute right-3 top-3 rounded-full border border-[#cfe0fa] bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#0040a1] backdrop-blur">
             {product.categoryLabel}
           </span>
         </Link>
 
         <div className="flex flex-1 flex-col border-t border-[#eef3fa] p-3 sm:p-5">
           <h3 className="line-clamp-2 min-h-[2.6em] text-[14px] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#101d3d] sm:text-[15px]">
-            <Link href={`/products/${product.slug}`} className="hover:text-[#154f7b]">
+            <Link href={`/products/${product.slug}`} className="hover:text-[#0040a1]">
               {product.name}
             </Link>
           </h3>
@@ -59,7 +59,7 @@ export default function ProductCard({ product }) {
               type="button"
               onClick={() => setQuoteOpen(true)}
               aria-label={`Get a quote for ${product.name}`}
-              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#b9cbe4] bg-white px-3 text-[12px] font-bold text-[#18315b] transition-all hover:border-[#154f7b] hover:bg-[#f2f7ff] sm:w-auto"
+              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-[#b9cbe4] bg-white px-3 text-[12px] font-bold text-[#18315b] transition-all hover:border-[#0040a1] hover:bg-[#f2f7ff] sm:w-auto"
             >
               <MessageCircle size={14} className="shrink-0" /> Quote
             </button>
