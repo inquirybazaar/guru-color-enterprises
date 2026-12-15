@@ -69,8 +69,8 @@ function MobileAccordion() {
             key={f.q}
             className={`overflow-hidden rounded-[22px] border bg-white transition-all duration-300 ${
               isOpen
-                ? "border-[#d6b65f] shadow-[0_18px_36px_-16px_rgba(30,80,180,0.4)]"
-                : "border-[#dbe6f5] shadow-[0_8px_24px_rgba(40,90,180,0.08)]"
+                ? "border-[#d6b65f] shadow-[0_18px_36px_-16px_rgba(0,64,161,0.4)]"
+                : "border-[#0040a1]/[0.15] shadow-[0_8px_24px_rgba(0,64,161,0.08)]"
             }`}
           >
             <button
@@ -82,19 +82,19 @@ function MobileAccordion() {
             >
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-[13px] font-semibold transition-colors ${
-                  isOpen ? "bg-[#0a2e6e] text-white" : "bg-[#e3ecf9] text-[#1b4fb0]"
+                  isOpen ? "bg-[#0040a1] text-white" : "bg-[#0040a1]/[0.10] text-[#0040a1]"
                 }`}
               >
                 {pad(i + 1)}
               </span>
-              <span className="flex-1 text-[14.5px] font-semibold leading-snug text-[#0f2a5c]">
+              <span className="flex-1 text-[14.5px] font-semibold leading-snug text-[#0040a1]">
                 {f.q}
               </span>
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                   isOpen
                     ? "rotate-45 border-[#d6b65f] bg-[#fbf5e4] text-[#c8921f]"
-                    : "border-[#dbe6f5] text-[#1b4fb0]"
+                    : "border-[#0040a1]/[0.15] text-[#0040a1]"
                 }`}
               >
                 <Plus className="h-4 w-4" />
@@ -127,7 +127,7 @@ function MobileAccordion() {
       })}
 
       {/* contact card */}
-      <div className="relative mt-4 overflow-hidden rounded-[26px] bg-[#0a2e6e] px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
+      <div className="relative mt-4 overflow-hidden rounded-[26px] bg-[#0040a1] px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-8">
         <div className="pointer-events-none absolute -right-14 -top-14 h-[140px] w-[140px] rounded-full border-[24px] border-white/[0.05]" />
         <div className="relative">
           <p className="font-serif text-[18px] font-semibold text-white">Still have questions?</p>
@@ -137,10 +137,10 @@ function MobileAccordion() {
         </div>
         <a
           href="/contact"
-          className="group relative mt-4 inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13.5px] font-semibold text-[#0a2e6e] sm:mt-0 sm:w-auto"
+          className="group relative mt-4 inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13.5px] font-semibold text-[#0040a1] sm:mt-0 sm:w-auto"
         >
           Contact Us
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition-transform group-hover:translate-x-1">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0040a1] text-white transition-transform group-hover:translate-x-1">
             <ArrowRight size={16} />
           </span>
         </a>
@@ -171,19 +171,19 @@ export default function Faq() {
   return (
     <section ref={sectionRef} id="faq" className="relative lg:h-[400vh]">
       <div className="relative isolate overflow-hidden bg-white py-12 sm:py-14 lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:py-4">
-        <div className="pointer-events-none absolute -left-44 -top-44 -z-10 h-[300px] w-[300px] rounded-full border-[44px] border-[#e6eef9]/70 sm:h-[440px] sm:w-[440px] sm:border-[60px]" />
-        <div className="pointer-events-none absolute -bottom-56 -right-44 -z-10 h-[360px] w-[360px] rounded-full border-[50px] border-[#e4edf8]/80 sm:h-[520px] sm:w-[520px] sm:border-[70px]" />
+        <div className="pointer-events-none absolute -left-44 -top-44 -z-10 h-[300px] w-[300px] rounded-full border-[44px] border-[#0040a1]/[0.07] sm:h-[440px] sm:w-[440px] sm:border-[60px]" />
+        <div className="pointer-events-none absolute -bottom-56 -right-44 -z-10 h-[360px] w-[360px] rounded-full border-[50px] border-[#0040a1]/[0.08] sm:h-[520px] sm:w-[520px] sm:border-[70px]" />
 
         <div className="mx-auto w-full max-w-[1680px] px-4 sm:px-[5%]">
           <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.15fr] lg:gap-12">
             <Reveal direction="left">
               <div className="text-center lg:text-left">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.17em] text-[#1b3f8b]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#0040a1]/[0.30] bg-[#0040a1]/[0.10] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.17em] text-[#0040a1]">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#d4a537]" />
                   FAQ
                 </span>
 
-                <h2 className="mt-4 font-serif text-[30px] font-semibold leading-[1.1] tracking-tight text-[#0f2a5c] sm:text-[38px]">
+                <h2 className="mt-4 font-serif text-[30px] font-semibold leading-[1.1] tracking-tight text-[#0040a1] sm:text-[38px]">
                   Got <em className="font-medium italic text-[#c8921f]">Questions?</em>
                 </h2>
 
@@ -205,13 +205,13 @@ export default function Faq() {
                       onClick={() => setIdx(i)}
                       className={`group relative flex items-center gap-4 overflow-hidden rounded-full border py-2 pl-2.5 pr-5 text-left transition-all duration-300 ${
                         isActive
-                          ? "translate-x-2 border-[#d6b65f] bg-[#0a2e6e] text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
-                          : "border-[#dbe6f5] bg-white text-[#0f2a5c] shadow-[0_8px_24px_rgba(40,90,180,0.10)] hover:border-[#aac3e6] hover:shadow-[0_12px_28px_rgba(40,90,180,0.18)]"
+                          ? "translate-x-2 border-[#d6b65f] bg-[#0040a1] text-white shadow-[0_15px_35px_rgba(0,64,161,0.3)]"
+                          : "border-[#0040a1]/[0.15] bg-white text-[#0040a1] shadow-[0_8px_24px_rgba(0,64,161,0.10)] hover:border-[#0040a1]/[0.35] hover:shadow-[0_12px_28px_rgba(0,64,161,0.18)]"
                       }`}
                     >
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-[13px] font-semibold transition-colors ${
-                          isActive ? "bg-white text-[#0a2e6e]" : "bg-[#e3ecf9] text-[#1b4fb0]"
+                          isActive ? "bg-white text-[#0040a1]" : "bg-[#0040a1]/[0.10] text-[#0040a1]"
                         }`}
                       >
                         {pad(i + 1)}
@@ -221,7 +221,7 @@ export default function Faq() {
                         className={`h-4 w-4 shrink-0 transition-all ${
                           isActive
                             ? "text-[#e6c778]"
-                            : "text-[#1b4fb0] opacity-0 group-hover:translate-x-1 group-hover:opacity-100"
+                            : "text-[#0040a1] opacity-0 group-hover:translate-x-1 group-hover:opacity-100"
                         }`}
                       />
                     </button>
@@ -233,12 +233,12 @@ export default function Faq() {
             {/* RIGHT: big answer panel — desktop only */}
             <div className="hidden lg:block">
               <Reveal direction="right" duration={0.9}>
-                <div className="relative mt-16 flex h-[540px] flex-col overflow-hidden rounded-[36px] border border-[#dbe6f5] bg-white shadow-[0_26px_60px_-20px_rgba(30,80,180,0.45)]">
+                <div className="relative mt-16 flex h-[540px] flex-col overflow-hidden rounded-[36px] border border-[#0040a1]/[0.15] bg-white shadow-[0_26px_60px_-20px_rgba(0,64,161,0.45)]">
                   {/* answer area */}
                   <div className="relative flex flex-1 flex-col px-10 pb-7 pt-9">
                     {/* image circle */}
                     <div
-                      className="pointer-events-none absolute -right-10 -top-10 h-[170px] w-[170px] overflow-hidden rounded-full border-[5px] border-[#d6b65f]/60 shadow-[0_0_0_18px_rgba(230,238,249,0.7)]"
+                      className="pointer-events-none absolute -right-10 -top-10 h-[170px] w-[170px] overflow-hidden rounded-full border-[5px] border-[#d6b65f]/60 shadow-[0_0_0_18px_rgba(0,64,161,0.07)]"
                       aria-hidden="true"
                     >
                       <AnimatePresence>
@@ -252,14 +252,14 @@ export default function Faq() {
                           transition={{ duration: 0.7, ease: "easeOut" }}
                         />
                       </AnimatePresence>
-                      <div className="absolute inset-0 bg-[#0a2e6e]/25" />
+                      <div className="absolute inset-0 bg-[#0040a1]/25" />
                     </div>
 
                     <div className="relative flex items-center gap-3">
                       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d6b65f] bg-[#fbf5e4] text-[#c8921f]">
                         <MessageCircle className="h-5 w-5" strokeWidth={1.8} />
                       </span>
-                      <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#1b3f8b]">
+                      <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#0040a1]">
                         Question {pad(idx + 1)} / {pad(total)}
                       </span>
                     </div>
@@ -273,7 +273,7 @@ export default function Faq() {
                         transition={{ duration: 0.4, ease: "easeOut" }}
                         className="relative mt-5 flex flex-1 flex-col"
                       >
-                        <h3 className="max-w-[440px] font-serif text-[28px] font-semibold leading-[1.2] text-[#0f2a5c]">
+                        <h3 className="max-w-[440px] font-serif text-[28px] font-semibold leading-[1.2] text-[#0040a1]">
                           {current.q}
                         </h3>
 
@@ -293,19 +293,19 @@ export default function Faq() {
                       <button
                         aria-label="Previous question"
                         onClick={() => go(-1)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0040a1] shadow-[0_10px_24px_-10px_rgba(0,64,161,0.5)] transition hover:scale-105"
                       >
                         <ArrowLeft className="h-5 w-5" />
                       </button>
                       <button
                         aria-label="Next question"
                         onClick={() => go(1)}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0a2e6e] shadow-[0_10px_24px_-10px_rgba(30,80,180,0.5)] transition hover:scale-105"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d3b76e]/70 bg-white text-[#0040a1] shadow-[0_10px_24px_-10px_rgba(0,64,161,0.5)] transition hover:scale-105"
                       >
                         <ArrowRight className="h-5 w-5" />
                       </button>
 
-                      <div className="ml-3 h-[5px] w-[110px] overflow-hidden rounded-full bg-[#0a2e6e]/15">
+                      <div className="ml-3 h-[5px] w-[110px] overflow-hidden rounded-full bg-[#0040a1]/15">
                         <motion.div
                           className="h-full rounded-full bg-[#d4a537]"
                           animate={{ width: `${((idx + 1) / total) * 100}%` }}
@@ -315,8 +315,8 @@ export default function Faq() {
                     </div>
                   </div>
 
-                  {/* navy footer band */}
-                  <div className="relative flex shrink-0 items-center justify-between gap-4 bg-[#0a2e6e] px-10 py-5">
+                  {/* blue footer band */}
+                  <div className="relative flex shrink-0 items-center justify-between gap-4 bg-[#0040a1] px-10 py-5">
                     <div className="pointer-events-none absolute -right-16 -top-16 h-[160px] w-[160px] rounded-full border-[28px] border-white/[0.05]" />
                     <div className="relative">
                       <p className="font-serif text-[18px] font-semibold text-white">
@@ -330,10 +330,10 @@ export default function Faq() {
                       href="/contact"
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.97 }}
-                      className="group relative inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#0a2e6e]"
+                      className="group relative inline-flex items-center gap-4 rounded-full border border-[#d3b76e] bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#0040a1]"
                     >
                       Contact Us
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition-transform group-hover:translate-x-1">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0040a1] text-white transition-transform group-hover:translate-x-1">
                         <ArrowRight size={16} />
                       </span>
                     </motion.a>

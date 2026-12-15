@@ -377,12 +377,12 @@ export default function Industries() {
           transition={{ duration: 0.7 }}
           className="mx-auto max-w-[760px] text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-3.5 py-1.5 text-[12px] font-medium text-[#1b3f8b] shadow-sm sm:px-4 sm:py-2 sm:text-[13px]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#b3c8e6] bg-[#e1ebfa] px-3.5 py-1.5 text-[12px] font-medium text-[#0040a1] shadow-sm sm:px-4 sm:py-2 sm:text-[13px]">
             <Factory className="h-4 w-4 text-[#c8921f]" />
             Industries We Serve
           </span>
 
-          <h2 className="mt-4 text-[24px] font-semibold leading-[1.2] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+          <h2 className="mt-4 text-[24px] font-semibold leading-[1.2] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
             <span className="block sm:whitespace-nowrap">
               Trusted Colour &amp; Chemical Supply
             </span>

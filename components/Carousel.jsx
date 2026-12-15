@@ -162,14 +162,14 @@ export default function Carousel({ brands = BRANDS }) {
             <button
               onClick={() => scrollByCard(-1)}
               aria-label="Previous brands"
-              className="h-9 w-9 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
+              className="h-9 w-9 rounded-full bg-[#0040a1] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8592;
             </button>
             <button
               onClick={() => scrollByCard(1)}
               aria-label="Next brands"
-              className="h-9 w-9 rounded-full bg-[#f7c405] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
+              className="h-9 w-9 rounded-full bg-[#0040a1] text-white shadow-sm hover:bg-amber-600 hover:-translate-y-0.5 transition"
             >
               &#8594;
             </button>

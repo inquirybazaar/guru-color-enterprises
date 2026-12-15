@@ -83,7 +83,7 @@ function ProductCard({ p, index }) {
                 <p className="text-[12.5px] font-medium text-[#52667d]">Price on request</p>
               )}
             </div>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0a2e6e] text-white transition duration-300 group-hover:translate-x-0.5 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0040a1] text-white transition duration-300 group-hover:translate-x-0.5 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
               <ArrowRight className="h-4 w-4" />
             </span>
           </div>
@@ -324,7 +324,7 @@ export default function Products() {
             <PackageSearch className="h-4 w-4 text-[#c8921f]" />
             Our Products
           </span>
-          <h2 className="mt-4 text-balance font-serif text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+          <h2 className="mt-4 text-balance font-serif text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
             Find the Right Product
             <em className="block font-medium italic text-[#c8921f]">For Your Application</em>
           </h2>
@@ -437,7 +437,7 @@ export default function Products() {
           <div className="mt-8 flex justify-center sm:mt-10">
             <button
               onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+              className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0040a1] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
             >
               Show more products
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e]">
