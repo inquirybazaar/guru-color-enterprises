@@ -60,7 +60,7 @@ function Step({ step, index }) {
 
       {/* icon bubble */}
       <div className="relative z-10 shrink-0 lg:mx-auto lg:w-fit">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#d6b65f] bg-[#0a2e6e] text-white shadow-[0_14px_28px_-12px_rgba(30,80,180,0.6)] lg:h-20 lg:w-20">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#d6b65f] bg-[#0040a1] text-white shadow-[0_14px_28px_-12px_rgba(30,80,180,0.6)] lg:h-20 lg:w-20">
           <Icon className="h-6 w-6 lg:h-8 lg:w-8" strokeWidth={1.5} />
         </span>
         <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#d6b65f] text-[11px] font-bold text-[#0a2e6e] lg:-right-2 lg:-top-2 lg:h-7 lg:w-7 lg:text-[12px]">
@@ -113,9 +113,7 @@ export default function HowWeWork() {
           </p>
         </motion.div>
 
-        {/* ---------- steps ---------- */}
         <div className="relative mx-auto mt-10 max-w-[520px] sm:mt-14 lg:max-w-none">
-          {/* desktop: horizontal connector behind the icons */}
           <span
             aria-hidden="true"
             className="absolute left-[10%] right-[10%] top-10 hidden h-px bg-gradient-to-r from-[#d6b86b] via-[#b3c8e6] to-[#d6b86b] lg:block"
@@ -131,7 +129,7 @@ export default function HowWeWork() {
         <div className="mt-10 flex justify-center sm:mt-14">
           <Link
             href="/contact"
-            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0040a1] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
           >
             Start Your Enquiry
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition group-hover:translate-x-0.5">

@@ -147,7 +147,7 @@ export default function WhyChoose() {
                 <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     href="/products"
-                    className="group inline-flex items-center gap-5 rounded-full border border-[#d3b76e] bg-[#0a2e6e] py-2 pl-6 pr-2 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91]"
+                    className="group inline-flex items-center gap-5 rounded-full border border-[#d3b76e] bg-[#0040a1] py-2 pl-6 pr-2 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91]"
                   >
                     Explore Our Products
 
@@ -262,7 +262,7 @@ export default function WhyChoose() {
                   {isActive && (
                     <motion.div
                       layoutId="active-feature"
-                      className="absolute inset-0 -z-0 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent"
+                      className="absolute inset-0 -z-0 bg-[#0040a1]"
                       transition={{
                         duration: 0.35,
                       }}

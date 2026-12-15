@@ -293,7 +293,7 @@ export default function Products() {
         aria-pressed={on}
         className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[13.5px] font-medium transition ${
           on
-            ? "border-[#0a2e6e] bg-[#0a2e6e] text-white shadow-[0_8px_18px_-8px_rgba(10,46,110,0.7)]"
+            ? "border-[#0040a1] bg-[#0040a1] text-white shadow-[0_8px_18px_-8px_rgba(10,46,110,0.7)]"
             : "border-[#dbe6f5] bg-white text-[#0f2a5c] hover:border-[#d6b65f]"
         }`}
       >

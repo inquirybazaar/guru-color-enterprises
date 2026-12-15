@@ -52,7 +52,7 @@ function ReviewCard({ r }) {
   return (
     <figure className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-[#dbe6f5] bg-white shadow-[0_10px_24px_-16px_rgba(30,80,180,0.35)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_18px_32px_-16px_rgba(30,80,180,0.45)]">
       {/* navy header: avatar, name, city */}
-      <figcaption className="relative flex items-center gap-3.5 bg-gradient-to-b from-[#0f3d92] to-[#0a2a63] px-5 py-5">
+      <figcaption className="relative flex items-center gap-3.5 bg-[#0040a1] px-5 py-5">
         <Quote
           aria-hidden="true"
           className="absolute -right-3 -top-3 h-24 w-24 text-white/[0.07]"
@@ -245,7 +245,7 @@ export default function Testimonials() {
               Testimonials
             </span>
 
-            <h2 className="mt-4 text-balance font-serif text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+            <h2 className="mt-4 text-balance font-serif text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
               What Our Customers
               <em className="block font-medium italic text-[#c8921f]">Say About Us</em>
             </h2>

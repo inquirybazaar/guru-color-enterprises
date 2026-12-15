@@ -180,7 +180,7 @@ export default function Hero() {
                         disabled={reduceMotion}
                       />
                     </Heading>
-                    <p className="mt-5 max-w-[620px] text-[16px] leading-[1.6] text-brand-900/90 sm:text-[18px]">
+                    <p className="mt-5 max-w-[620px] text-[16px] leading-[1.6] text-black/90 sm:text-[18px]">
                       {slide.text}
                     </p>
                   </motion.div>

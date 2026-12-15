@@ -166,10 +166,12 @@ export default function About() {
           <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-brand-900 lg:text-[2.2vw] mb-8">
             About Guruji Colours Enterprises
           </h2>
-          <p className="mt-5 max-w-full font-medium leading-[1.7]  mb-8">
+          <p className="mt-5 max-w-full font-medium leading-[1.7]  mb-8 text-black/90">
             <strong className="font-bold">{company.name}</strong> is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state. Established in {company.founded}, we have been delivering quality, driving innovation and building trust for over {yearsInBusiness()} years. 
           </p>
-<p className="font-medium leading-[1.7]">Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates</p>
+<p className="font-medium leading-[1.7] text-black/90">
+            Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates
+          </p>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {features.map((f, i) => {
               const Icon = f.icon;
@@ -200,7 +202,7 @@ export default function About() {
             })}
           </div>
 
-<Link href="/about" className="btn-primary mt-8 !gap-3 !rounded-full !bg-brand-800 !px-9 !py-4 !text-[16px]">
+<Link href="/about" className="btn-primary mt-8 !gap-3 !rounded-full !bg-[#0040a1] !px-9 !py-4 !text-[16px]">
   Know More About Us <ArrowRight className="h-5 w-5" />
 </Link>
         </Reveal>
