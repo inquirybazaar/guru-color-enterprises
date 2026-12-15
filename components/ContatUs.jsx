@@ -13,6 +13,7 @@ import {
   Phone,
 } from "lucide-react";
 import { categories } from "@/lib/products";
+import { useClickTracking } from "@/lib/track";
 
 const CONTACT = {
   phone: "+91 82873 26940",
@@ -22,7 +23,13 @@ const CONTACT = {
 };
 
 const INFO = [
-  { icon: Phone, label: "Call us", value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, "")}` },
+  {
+    icon: Phone,
+    label: "Call us",
+    value: CONTACT.phone,
+    href: `tel:${CONTACT.phone.replace(/\s/g, "")}`,
+    trackClass: "track-call",
+  },
   { icon: Mail, label: "Email us", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
   { icon: MapPin, label: "Visit us", value: CONTACT.address },
   { icon: Clock, label: "Working hours", value: CONTACT.hours },
@@ -48,6 +55,9 @@ function Field({ label, id, required, children }) {
 export default function ContactUs() {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  // Tracks clicks on any .track-call / .track-whatsapp element
+  useClickTracking();
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -112,7 +122,7 @@ export default function ContactUs() {
             </p>
 
             <ul className="mt-7 space-y-5">
-              {INFO.map(({ icon: Icon, label, value, href }) => {
+              {INFO.map(({ icon: Icon, label, value, href, trackClass }) => {
                 const content = (
                   <>
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#d6b65f] transition group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
@@ -131,7 +141,10 @@ export default function ContactUs() {
                 return (
                   <li key={label}>
                     {href ? (
-                      <a href={href} className="group flex items-start gap-4">
+                      <a
+                        href={href}
+                        className={`group flex items-start gap-4 ${trackClass ?? ""}`}
+                      >
                         {content}
                       </a>
                     ) : (
