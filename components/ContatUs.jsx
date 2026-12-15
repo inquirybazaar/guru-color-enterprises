@@ -13,7 +13,8 @@ import {
   Phone,
 } from "lucide-react";
 import { categories } from "@/lib/products";
-import { useClickTracking } from "@/lib/track";
+import { handleCallClick } from "@/lib/track";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 const CONTACT = {
   phone: "+91 82873 26940",
@@ -23,13 +24,7 @@ const CONTACT = {
 };
 
 const INFO = [
-  {
-    icon: Phone,
-    label: "Call us",
-    value: CONTACT.phone,
-    href: `tel:${CONTACT.phone.replace(/\s/g, "")}`,
-    trackClass: "track-call",
-  },
+  { icon: Phone, label: "Call us", value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, "")}` },
   { icon: Mail, label: "Email us", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
   { icon: MapPin, label: "Visit us", value: CONTACT.address },
   { icon: Clock, label: "Working hours", value: CONTACT.hours },
@@ -55,9 +50,7 @@ function Field({ label, id, required, children }) {
 export default function ContactUs() {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-
-  // Tracks clicks on any .track-call / .track-whatsapp element
-  useClickTracking();
+  const [error, setError] = useState("");
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -65,17 +58,13 @@ export default function ContactUs() {
     e.preventDefault();
     if (status === "sending") return;
     setStatus("sending");
+    setError("");
     try {
-      /* TODO: point this at your own endpoint (API route, Formspree, email service, ...) */
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error("Request failed");
+      await submitEnquiry(form);
       setForm(EMPTY);
       setStatus("sent");
-    } catch {
+    } catch (err) {
+      setError(err.message);
       setStatus("error");
     }
   };
@@ -122,7 +111,7 @@ export default function ContactUs() {
             </p>
 
             <ul className="mt-7 space-y-5">
-              {INFO.map(({ icon: Icon, label, value, href, trackClass }) => {
+              {INFO.map(({ icon: Icon, label, value, href }) => {
                 const content = (
                   <>
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#d6b65f] transition group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
@@ -143,7 +132,8 @@ export default function ContactUs() {
                     {href ? (
                       <a
                         href={href}
-                        className={`group flex items-start gap-4 ${trackClass ?? ""}`}
+                        onClick={href.startsWith("tel:") ? () => handleCallClick() : undefined}
+                        className="group flex items-start gap-4"
                       >
                         {content}
                       </a>
@@ -206,14 +196,17 @@ export default function ContactUs() {
                   />
                 </Field>
 
-                <Field label="Phone" id="c-phone">
+                <Field label="Phone" id="c-phone" required>
                   <input
                     id="c-phone"
                     type="tel"
+                    required
+                    inputMode="numeric"
+                    maxLength={10}
                     value={form.phone}
-                    onChange={update("phone")}
+                    onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value.replace(/\D/g, "").slice(0, 10) }))}
                     autoComplete="tel"
-                    placeholder="+91 00000 00000"
+                    placeholder="10-digit mobile number"
                     className={`${fieldBase} h-12`}
                   />
                 </Field>
@@ -264,7 +257,7 @@ export default function ContactUs() {
 
                 {status === "error" && (
                   <p role="alert" className="text-[13.5px] font-medium text-red-600 sm:col-span-2">
-                    Something went wrong. Please try again or contact us directly.
+                    {error || "Something went wrong. Please try again."}
                   </p>
                 )}
 

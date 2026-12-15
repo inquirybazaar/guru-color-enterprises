@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Facebook, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { company } from "@/lib/company";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 import { categories } from "@/lib/products";
 
 const quick = [
@@ -35,8 +36,8 @@ const socials = [
 ];
 
 const contacts = [
-  { icon: Phone, text: company.phone, href: `tel:${company.phoneHref}` },
-  { icon: WhatsApp, text: company.phoneAlt, href: `https://wa.me/+918287326940` },
+  { icon: Phone, text: company.phone, href: `tel:${company.phoneHref}`, onClick: () => handleCallClick() },
+  { icon: WhatsApp, text: company.phoneAlt, href: `https://wa.me/+918287326940`, onClick: () => handleWhatsappClick() },
   { icon: Mail, text: company.email, href: `mailto:${company.email}` },
   {
     icon: MapPin,
@@ -129,10 +130,11 @@ export default function Footer() {
 
             <Col title="Contact Us">
               <ul className="space-y-3">
-                {contacts.map(({ icon: Icon, text, href, external }) => (
+                {contacts.map(({ icon: Icon, text, href, external, onClick }) => (
                  <li key={text} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
                     <a
                       href={href}
+                      onClick={onClick}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex items-start gap-3 text-[14px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]"
                     >
@@ -149,30 +151,20 @@ export default function Footer() {
         </nav>
       </div>
 
-{/* Bottom bar */}
-<div className="border-t border-slate-300 bg-[#dcdfe4]">
-  <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-2 px-[6%] py-4 text-center text-[13px] leading-relaxed text-slate-600 md:flex-row md:justify-between md:gap-4 md:text-left">
-    <p className="flex flex-col items-center gap-0.5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2 md:justify-start">
-      <span>
-        © {new Date().getFullYear()} {company.name}. All Rights Reserved.
-      </span>
-      <span className="hidden text-slate-400 sm:inline" aria-hidden="true">·</span>
-      <span>GST: {company.gst}</span>
-    </p>
-
-    <p className="flex flex-wrap items-center justify-center gap-x-1.5 md:justify-end">
-      <span>Website Designed By Inquiry Bazaar Pvt. Ltd.</span>
-      <a
-        href="https://inquirybazaar.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-medium text-[#0a2e6e] underline-offset-2 transition-colors hover:text-[#b8891f] hover:underline"
-      >
-        B2B Marketplace
-      </a>
-    </p>
-  </div>
-</div>
+      {/* Bottom bar */}
+      <div className="border-t border-slate-300 bg-[#dcdfe4]">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-1 px-[6%] py-4 text-center text-[13px] text-slate-600 md:flex-row md:text-left">
+          <p>
+            © {new Date().getFullYear()} {company.name} All Rights Reserved. · GST: {company.gst}
+          </p>
+          <div className="flex items-center gap-2">
+            Website Designed By Inquiry Bazaar Pvt. Ltd.
+            <a href="https://inquirybazaar.com/" className="font-medium text-[#0a2e6e] transition-colors hover:text-[#b8891f]">
+              B2B Marketplace
+            </a>
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }

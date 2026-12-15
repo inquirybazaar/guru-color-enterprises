@@ -1,4 +1,7 @@
+"use client";
+
 import { company } from "@/lib/company";
+import { handleCallClick } from "@/lib/track";
 
 const iconProps = {
   width: 15,
@@ -44,7 +47,7 @@ export default function TopBar() {
             <Mail />
             <span className={textCls}>{company.email}</span>
           </a>
-          <a href={`tel:${company.phoneHref}`} className={linkCls}>
+          <a href={`tel:${company.phoneHref}`} onClick={() => handleCallClick()} className={linkCls}>
             <Phone />
             <span className={textCls}>{company.phone}</span>
           </a>

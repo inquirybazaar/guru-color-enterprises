@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2 } from "lucide-react";
-import { useClickTracking } from "@/lib/track";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 const products = [
   "Industrial Chemicals",
@@ -32,10 +32,7 @@ export default function QuoteModal({ open, onClose, product }) {
     product && !products.includes(product) ? [product, ...products] : products;
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
-
-  // Tracks clicks on any .track-call / .track-whatsapp element (modal is in a portal,
-  // but the listener is on document so it still works)
-  useClickTracking();
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -52,24 +49,34 @@ export default function QuoteModal({ open, onClose, product }) {
   // Reset form state after closing
   useEffect(() => {
     if (!open) {
-      const t = setTimeout(() => setSent(false), 300);
+      const t = setTimeout(() => {
+        setSent(false);
+        setError("");
+      }, 300);
       return () => clearTimeout(t);
     }
   }, [open]);
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const form = e.currentTarget;
+    const d = Object.fromEntries(new FormData(form));
     setLoading(true);
+    setError("");
     try {
-      // TODO: replace with your real endpoint / email service
-      // await fetch("/api/quote", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify(data),
-      // });
-      console.log("Quote request:", data);
+      await submitEnquiry({
+        name: d.name,
+        phone: d.phone,
+        email: d.email,
+        product: d.product,
+        message: d.message,
+        company: d.company,
+        quantity: d.quantity,
+      });
       setSent(true);
+      form.reset();
+    } catch (err) {
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -232,6 +239,11 @@ export default function QuoteModal({ open, onClose, product }) {
                         placeholder="Grade / purity, packaging type, delivery location, application, etc."
                         className={`${field} resize-none`}
                       />
+                      {error && (
+                        <p role="alert" className="text-sm font-semibold text-red-600">
+                          {error}
+                        </p>
+                      )}
                       <button
                         type="submit"
                         disabled={loading}

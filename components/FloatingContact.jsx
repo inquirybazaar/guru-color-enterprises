@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { company, whatsappLink } from "@/lib/company"
+import { handleCallClick, handleWhatsappClick } from "@/lib/track"
 
 const WhatsApp = () => (
   <svg
@@ -61,6 +62,7 @@ export default function FloatingContact() {
           <a
             className={linkCls}
             href={wa}
+            onClick={() => handleWhatsappClick()}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
@@ -89,6 +91,7 @@ export default function FloatingContact() {
           <a
             className={linkCls}
             href={`tel:${company.phoneHref}`}
+            onClick={() => handleCallClick()}
             aria-label={`Call us at ${company.phone}`}
           >
             <span className={labelCls}>

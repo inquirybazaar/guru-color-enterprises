@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Send } from "lucide-react";
-import { company } from "@/lib/company";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 import { getProductBySlug } from "@/lib/products";
-import { useClickTracking } from "@/lib/track";
 
 const field =
   "w-full rounded-[12px] border border-[#cfdcee] bg-white px-4 py-3 text-[14px] text-[#101d3d] outline-none transition focus:border-[#0040a1] focus:ring-4 focus:ring-[#0040a1]/10";
@@ -15,9 +14,6 @@ export default function ContactForm() {
   const params = useSearchParams();
   const [form, setForm] = useState({ name: "", phone: "", email: "", product: "", message: "" });
 
-  // Tracks clicks on any .track-call / .track-whatsapp element
-  useClickTracking();
-
   useEffect(() => {
     const p = getProductBySlug(params.get("product") || "");
     if (p) setForm((f) => ({ ...f, product: p.name }));
@@ -25,19 +21,35 @@ export default function ContactForm() {
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = `Enquiry${form.product ? `: ${form.product}` : ""} – ${form.name}`;
-    const body = [
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-      `Email: ${form.email}`,
-      form.product && `Product: ${form.product}`,
-      "",
-      form.message,
-    ].filter((l) => l !== false && l !== "").join("\n");
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (status === "sending") return;
+    setStatus("sending");
+    setError("");
+    try {
+      await submitEnquiry(form);
+      setForm({ name: "", phone: "", email: "", product: "", message: "" });
+      setStatus("sent");
+    } catch (err) {
+      setError(err.message);
+      setStatus("error");
+    }
   };
+
+  if (status === "sent") {
+    return (
+      <div className="rounded-[18px] border border-[#dce6f2] bg-white p-8 text-center">
+        <h2 className="text-[22px] font-extrabold text-[#102044]">Thank you</h2>
+        <p className="mt-2 text-[14px] text-[#687792]">Your enquiry has been received. Our team will contact you shortly.</p>
+        <button type="button" onClick={() => setStatus("idle")} className="mt-4 text-sm font-semibold text-[#0040a1] underline">
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="rounded-[18px] border border-[#dce6f2] bg-white p-6 shadow-[0_5px_20px_rgba(20,55,100,0.035)] sm:p-8">
@@ -62,8 +74,13 @@ export default function ContactForm() {
         </label>
       </div>
 
-      <button type="submit" className="btn-primary mt-6 !px-7 !py-3.5 !text-[14px]">
-        Send enquiry <Send size={15} />
+      {status === "error" && (
+        <p role="alert" className="mt-4 text-sm font-semibold text-red-600">
+          {error}
+        </p>
+      )}
+      <button type="submit" disabled={status === "sending"} className="btn-primary mt-6 !px-7 !py-3.5 !text-[14px] disabled:opacity-60">
+        {status === "sending" ? "Sending..." : "Send enquiry"} <Send size={15} />
       </button>
     </form>
   );

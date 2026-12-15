@@ -32,6 +32,7 @@ import ProductCard from "./ProductCard";
 import QuoteModal from "@/components/ui/QuoteModal";
 import { formatPrice } from "@/lib/products";
 import { company, whatsappLink } from "@/lib/company";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -358,6 +359,7 @@ export default function ProductDetail({ product, related = [] }) {
   </button>
   <a
     href={whatsappLink(`Hello, I would like a quote for ${product.name}.`)}
+    onClick={() => handleWhatsappClick({ obj: product })}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat on WhatsApp"
@@ -367,6 +369,7 @@ export default function ProductDetail({ product, related = [] }) {
   </a>
   <a
     href={`tel:${company.phoneHref}`}
+    onClick={() => handleCallClick({ obj: product })}
     aria-label={`Call ${company.phone}`}
     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#DC2626] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#B91C1C] sm:px-5"
   >
@@ -687,12 +690,14 @@ export default function ProductDetail({ product, related = [] }) {
                 <div className="mt-6 grid gap-2.5">
                   <a
                     href={`tel:${company.phoneHref}`}
+                    onClick={() => handleCallClick({ obj: product })}
                     className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#DC2626] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#B91C1C]"
                   >
                     <Phone size={16} /> {company.phone}
                   </a>
                   <a
                     href={whatsappLink(`Hello, I have a question about ${product.name}.`)}
+                    onClick={() => handleWhatsappClick({ obj: product })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[14.5px] font-bold text-white transition-colors hover:bg-[#1EBE5D]"

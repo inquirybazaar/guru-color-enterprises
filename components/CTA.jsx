@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import QuoteModal from "@/components/ui/QuoteModal";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 
 export default function CTA({
   eyebrow = "Get a quote",
@@ -46,6 +47,7 @@ export default function CTA({
 
             <a
               href={`https://wa.me/${waNumber}`}
+              onClick={() => handleWhatsappClick()}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat on WhatsApp"
@@ -60,6 +62,7 @@ export default function CTA({
 
             <a
               href={`tel:${phone}`}
+              onClick={() => handleCallClick()}
               aria-label="Call now"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ef0707] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-red-900/20 transition hover:-translate-y-0.5 hover:bg-[#c90606] sm:w-auto sm:px-7"
             >
