@@ -18,35 +18,11 @@ export default function Delhi() {
   return (
     <>
       <PageHero
-<<<<<<< ours
            eyebrow="Delhi"
            title="Our Products"
            highlight="in Delhi"
            description="Explore our wide range of retail display racks in Delhi, designed for shops, supermarkets, and commercial outlets. We provide durable product display racks and customized retail shelving solutions to meet your business needs."
            bannerImage="/images/hero_1.webp"
-         />
-     <Products/>
-    <HeroLeadForm/>
-    <Stats/>
-    <WhyShopOwnersSwitch/>
-     <Areas/>
-     
-     {/* <PopularRacks/> */}
-     <PriceList/>
-     <DeliveryPromise/>
-     <HowItWorks/>
-     <Projects/>
-     <PlanningTips/>
-     <Reviews/>
-     <Faqs/>
-     <ContactCta/>
-     <NearbyCities/>
-=======
-        title="Titanium Dioxide Supplier in"
-        highlight="Delhi"
-        description="Rutile and anatase TiO₂, pigments and dyes for paint, plastic and ink makers, from Adarsh Nagar."
-        bannerImage="/about_banner_t.webp"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Delhi" }]}
       />
       <Products />
       <Stats />
@@ -62,7 +38,6 @@ export default function Delhi() {
       <Faqs />
       <ContactCta />
       <NearbyCities />
->>>>>>> theirs
     </>
   );
 }
