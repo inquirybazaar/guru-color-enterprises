@@ -1,24 +1,24 @@
-import Areas from '@/components/delhi/Areas'
-import ContactCta from '@/components/delhi/ContactCta'
-import DeliveryPromise from '@/components/delhi/DeliveryPromise'
-import Faqs from '@/components/delhi/Faqs'
-import HeroLeadForm from '@/components/delhi/HeroLeadForm'
-import HowItWorks from '@/components/delhi/HowItWorks'
-import NearbyCities from '@/components/delhi/NearbyCities'
-import PlanningTips from '@/components/delhi/PlanningTips'
-import PriceList from '@/components/delhi/PriceList'
-import Products from '@/components/delhi/Products'
-import Projects from '@/components/delhi/Projects'
-import Reviews from '@/components/delhi/Reviews'
-import Stats from '@/components/delhi/Stats'
-import PageHero from '@/components/ui/PageHero'
-import WhyShopOwnersSwitch from '@/components/delhi/WhyShopOwnersSwitch'
-import React from 'react'
+import PageHero from "@/components/ui/PageHero";
+import Products from "@/components/delhi/Products";
+import HeroLeadForm from "@/components/delhi/HeroLeadForm";
+import Stats from "@/components/delhi/Stats";
+import WhyBuyFromUs from "@/components/delhi/WhyBuyFromUs";
+import Areas from "@/components/delhi/Areas";
+import PriceList from "@/components/delhi/PriceList";
+import OrderAssurance from "@/components/delhi/OrderAssurance";
+import HowItWorks from "@/components/delhi/HowItWorks";
+import Industries from "@/components/delhi/Industries";
+import BuyingTips from "@/components/delhi/BuyingTips";
+import Testimonials from "@/components/Testimonials";
+import Faqs from "@/components/delhi/Faqs";
+import ContactCta from "@/components/delhi/ContactCta";
+import NearbyCities from "@/components/delhi/NearbyCities";
 
 export default function Delhi() {
   return (
     <>
       <PageHero
+<<<<<<< ours
            eyebrow="Delhi"
            title="Our Products"
            highlight="in Delhi"
@@ -41,6 +41,28 @@ export default function Delhi() {
      <Faqs/>
      <ContactCta/>
      <NearbyCities/>
+=======
+        title="Titanium Dioxide Supplier in"
+        highlight="Delhi"
+        description="Rutile and anatase TiO₂, pigments and dyes for paint, plastic and ink makers, from Adarsh Nagar."
+        bannerImage="/about_banner_t.webp"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Delhi" }]}
+      />
+      <Products />
+      <Stats />
+      <HeroLeadForm />
+      <WhyBuyFromUs />
+      <Industries />
+      <PriceList />
+      <Areas />
+      <OrderAssurance />
+      <HowItWorks />
+      <BuyingTips />
+      <Testimonials />
+      <Faqs />
+      <ContactCta />
+      <NearbyCities />
+>>>>>>> theirs
     </>
-  )
+  );
 }
