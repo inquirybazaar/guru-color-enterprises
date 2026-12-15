@@ -157,7 +157,7 @@ export default function Navbar() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-[#0040a1] px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4" />
@@ -186,7 +186,7 @@ export default function Navbar() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="pointer-events-none absolute inset-x-0 top-full hidden lg:block"
           >
-            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-white/15 bg-brand-800 p-6 shadow-[0_24px_60px_rgba(0,64,161,0.22)]">
+            <div className="pointer-events-auto mx-auto h-[min(560px,calc(100vh-142px))] w-[calc(100%-2rem)] max-w-[1300px] overflow-hidden rounded-b-[28px] border border-t-0 border-white/15 bg-[#0040a1] p-6 shadow-[0_24px_60px_rgba(0,64,161,0.22)]">
               <div className="grid h-full grid-cols-[300px_minmax(0,1fr)] gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
                 {/* Categories */}
                 <div className="min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-white/20 bg-white/10 p-4 [scrollbar-color:#9cc4e4_transparent] [scrollbar-width:thin]">
@@ -410,7 +410,7 @@ export default function Navbar() {
                   setOpen(false);
                   setQuoteOpen(true);
                 }}
-                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-brand-800 px-6 py-3 text-base font-semibold text-white"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#0040a1] px-6 py-3 text-base font-semibold text-white"
               >
                 Get a Quote
                 <ArrowRight className="h-5 w-5" />
