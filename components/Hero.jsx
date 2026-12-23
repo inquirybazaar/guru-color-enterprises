@@ -195,7 +195,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/products"
-              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px] bg-[#ffcc2e]"
+              className="btn-primary text-black border-2  border-black  hover:text-white !rounded-full !px-8 !py-4 !text-[17px] bg-[#ffcc2e]"
             >
               Explore Our Products <ArrowRight className="h-4 w-4" />
             </Link>

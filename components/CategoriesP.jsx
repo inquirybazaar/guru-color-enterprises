@@ -182,7 +182,7 @@ export default function CategoriesP() {
               <motion.div whileHover={{ scale: 1.04 }} className="shrink-0">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-3 rounded-full border border-[#d3b76e] bg-brand-800 py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:gap-4 sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+                  className="inline-flex items-center gap-3  rounded-full border-4 border-[#d3b76e] bg-brand-800 py-1.5 pl-5 pr-1.5 text-[14px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:gap-4 sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
                 >
                   Explore All Categories
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0a2e6e] sm:h-10 sm:w-10">

@@ -1119,7 +1119,7 @@ export default function Products() {
                     onClick={() =>
                       setVisible((v) => v + PAGE_SIZE)
                     }
-                    className="group mt-6 inline-flex w-full items-center justify-between gap-8 rounded-full border border-[#deded7] bg-white py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-[#333333] transition-all duration-300 hover:border-[#c4a04e] hover:shadow-md sm:w-auto"
+                    className="group mt-6 inline-flex w-full border-2  border-[#DFB022] items-center justify-between gap-8 rounded-full border border-[#deded7] bg-white py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-[#333333] transition-all duration-300 hover:border-[#c4a04e] hover:shadow-md sm:w-auto"
                   >
 
                     Load More Products

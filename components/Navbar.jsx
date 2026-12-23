@@ -157,7 +157,7 @@ export default function Navbar() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2 rounded-full bg-[#0040a1] px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
+            className="hidden items-center gap-2  border-2  border-[#dfb022] !rounded-full bg-[#0040a1] px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4" />

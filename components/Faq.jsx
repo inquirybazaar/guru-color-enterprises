@@ -274,7 +274,7 @@ function SupportCard() {
 
       <Link
         href="/contact"
-        className="group mt-5 inline-flex w-full items-center justify-between gap-5 rounded-full bg-[#20252b] py-1.5 pl-5 pr-1.5 text-[13px] font-medium text-white transition-all duration-300 hover:bg-[#0040a1] sm:w-auto"
+        className="group mt-5 inline-flex w-full border-2  border-[#DFB022] items-center justify-between gap-5 rounded-full bg-[#20252b] py-1.5 pl-5 pr-1.5 text-[13px] font-medium text-white transition-all duration-300 hover:bg-[#0040a1] sm:w-auto"
       >
 
         Contact Our Team
