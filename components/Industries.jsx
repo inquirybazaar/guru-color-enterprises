@@ -355,7 +355,7 @@ function IndustrySlider() {
 
 export default function Industries() {
   return (
-    <section id="industries" className="relative isolate overflow-hidden bg-[#f6faff]">
+    <section id="industries" className="relative isolate overflow-hidden bg-[#f6faff]/10">
       {/* background shapes */}
       <div
         aria-hidden="true"

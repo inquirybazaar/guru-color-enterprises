@@ -63,7 +63,7 @@ function Step({ step, index }) {
         <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#d6b65f] bg-[#0040a1] text-white shadow-[0_14px_28px_-12px_rgba(30,80,180,0.6)] lg:h-20 lg:w-20">
           <Icon className="h-6 w-6 lg:h-8 lg:w-8" strokeWidth={1.5} />
         </span>
-        <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#d6b65f] text-[11px] font-bold text-[#0a2e6e] lg:-right-2 lg:-top-2 lg:h-7 lg:w-7 lg:text-[12px]">
+        <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#ffcc2e] text-[11px] font-bold text-[#0a2e6e] lg:-right-2 lg:-top-2 lg:h-7 lg:w-7 lg:text-[12px]">
           {index + 1}
         </span>
       </div>
@@ -72,7 +72,7 @@ function Step({ step, index }) {
         <h3 className="font-serif text-[19px] font-semibold leading-[1.2] text-[#0f2a5c] lg:text-[20px]">
           {step.title}
         </h3>
-        <p className="mt-2 text-[14.5px] leading-[1.6] text-[#52667d] lg:mx-auto lg:max-w-[240px]">
+        <p className="mt-2 text-[14.5px]  text-[#52667d] lg:mx-auto lg:max-w-[240px]">
           {step.desc}
         </p>
       </div>
@@ -103,9 +103,9 @@ export default function HowWeWork() {
             How We Work
           </span>
 
-          <h2 className="mt-4 text-balance font-serif text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+          <h2 className="mt-4 text-balance  text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
             A Simple Process,
-            <em className="block font-medium italic text-[#c8921f]">From Enquiry to Delivery</em>
+            <em className="block font-medium italic text-[#ffcc2e]">From Enquiry to Delivery</em>
           </h2>
 
           <p className="mx-auto mt-4 max-w-[600px] text-[14.5px] leading-[1.65] text-[#52667d] sm:text-[16px]">
@@ -129,10 +129,10 @@ export default function HowWeWork() {
         <div className="mt-10 flex justify-center sm:mt-14">
           <Link
             href="/contact"
-            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border border-[#d3b76e] bg-[#0040a1] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-white shadow-[0_12px_30px_rgba(30,80,180,0.28)] transition-colors hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
+            className="group inline-flex w-full items-center justify-between gap-4 rounded-full border-2 border-[#000] bg-[#ffcc2e] py-1.5 pl-6 pr-1.5 text-[14.5px] font-semibold text-black transition-colors hover:text-white hover:bg-[#123f91] sm:w-auto sm:py-2 sm:pl-7 sm:pr-2 sm:text-[15px]"
           >
             Start Your Enquiry
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition group-hover:translate-x-0.5">
+            <span className="flex h-10 w-10 items-center justify-center border-2 border-black rounded-full bg-white text-[#0a2e6e] transition group-hover:translate-x-0.5">
               <ArrowRight className="h-4 w-4" />
             </span>
           </Link>

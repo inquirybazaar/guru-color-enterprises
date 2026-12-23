@@ -1,384 +1,597 @@
+
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, useCallback, useId } from "react";
 import Link from "next/link";
-import { ArrowRight, Atom, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Atom,
+  ChevronLeft,
+  ChevronRight,
+  FlaskConical,
+} from "lucide-react";
+
 import Reveal from "@/components/ui/Reveal";
 import Img from "@/components/ui/Img";
 import { featuredProducts, formatPrice } from "@/lib/products";
 
-const cats = featuredProducts.map((p) => ({
+const products = featuredProducts.map((p) => ({
   id: p.slug,
   title: p.name,
-  desc: p.price
-    ? `${formatPrice(p.price)} / ${p.priceUnit} · ${p.categoryLabel}`
-    : p.categoryLabel,
-  icon: Atom,
-  img: p.images,
+  category: p.categoryLabel,
+  price: p.price
+    ? `${formatPrice(p.price)} / ${p.priceUnit}`
+    : null,
+  img: Array.isArray(p.images) ? p.images[0] : p.images,
   href: `/products/${p.slug}`,
 }));
 
-const SWIPE_PX = 60; // drag distance that moves one card (desktop)
-const FOOTER = 96; // info panel height (px)
-const LIFT = 12; // how far the active card rises (px)
-const CARD_W = 32; // card width, % of the slider
-const GAP = 2; // space between cards, %
-const VISIBLE = 3;
-const DESKTOP_QUERY = "(min-width: 1024px)";
+/* =========================================
+   MOLECULAR BACKGROUND
+========================================= */
 
-function Molecule({ className = "", flip = false }) {
+function Molecule({ className = "" }) {
+  const gradientId = useId();
+
   const nodes = [
-    [40, 40, 16],
-    [120, 80, 22],
-    [190, 36, 14],
-    [250, 100, 26],
-    [330, 60, 18],
-    [380, 140, 12],
+    [40, 80, 15],
+    [110, 40, 22],
+    [180, 100, 17],
+    [260, 50, 25],
+    [340, 110, 18],
+    [400, 40, 12],
   ];
+
   return (
     <svg
-      viewBox="0 0 420 180"
+      viewBox="0 0 440 180"
       className={className}
-      style={flip ? { transform: "scaleX(-1)" } : undefined}
       aria-hidden="true"
     >
       <defs>
-        <radialGradient id="mol" cx="35%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="45%" stopColor="#bcdcf5" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#5aa3d9" stopOpacity="0.85" />
+        <radialGradient id={gradientId}>
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#8db9e5" />
         </radialGradient>
       </defs>
-      <g stroke="#8fbbe0" strokeWidth="5" strokeLinecap="round" opacity="0.8">
-        {nodes.slice(0, -1).map((a, i) => (
-          <line key={i} x1={a[0]} y1={a[1]} x2={nodes[i + 1][0]} y2={nodes[i + 1][1]} />
+
+      <g
+        stroke="#9fc4e8"
+        strokeWidth="3"
+        strokeLinecap="round"
+      >
+        {nodes.slice(0, -1).map((node, i) => (
+          <line
+            key={i}
+            x1={node[0]}
+            y1={node[1]}
+            x2={nodes[i + 1][0]}
+            y2={nodes[i + 1][1]}
+          />
         ))}
       </g>
+
       {nodes.map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill="url(#mol)" />
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={r}
+          fill={`url(#${gradientId})`}
+        />
       ))}
     </svg>
   );
 }
 
-function CatCard({ c, active = false }) {
-  const Icon = c.icon;
+/* =========================================
+   PRODUCT CARD
+========================================= */
 
+function ProductCard({ product }) {
   return (
     <Link
-      href={c.href}
-      aria-label={c.title}
+      href={product.href}
       draggable={false}
-      className={`group flex h-full w-full flex-col overflow-hidden rounded-[22px] border-2 bg-white transition-all duration-500 ${
-        active
-          ? "border-[#d8b568] shadow-[0_26px_44px_-22px_rgba(0,64,161,0.6)]"
-          : "border-[#dce6f2] shadow-[0_14px_30px_-22px_rgba(0,64,161,0.45)] hover:border-[#8fbbe0]"
-      }`}
+      className="group relative flex h-fit w-full flex-col overflow-hidden rounded-[24px] border border-[#dce6f2] bg-white transition-all duration-500 hover:border-[#0040a1]/30 hover:shadow-[0_16px_35px_-18px_rgba(0,64,161,0.25)]"
     >
-      <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-white">
-        <Img
-          src={c.img}
-          alt={c.title}
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-contain"
-        />
-      </div>
+      {/* Product Image */}
 
-      <div
-        style={{ height: FOOTER }}
-        className={`flex shrink-0 items-center gap-2.5 px-3 transition-colors duration-500 sm:px-3.5 ${
-          active ? "bg-[#0040a1]" : "bg-[#eef6fd]"
-        }`}
-      >
-        <span
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-            active ? "bg-[#d8b568] text-[#0040a1]" : "bg-white text-[#0040a1]"
-          }`}
-        >
-          <Icon className="h-[19px] w-[19px]" strokeWidth={1.6} />
-        </span>
+      <div className="relative overflow-hidden bg-white">
 
-        <div className="min-w-0 flex-1">
-          <p
-            className={`line-clamp-2 text-[14.5px] font-semibold leading-[1.2] ${
-              active ? "text-white" : "text-[#0040a1]"
-            }`}
-          >
-            {c.title}
-          </p>
-          <p
-            className={`mt-1 line-clamp-2 text-[12px] leading-[1.35] ${
-              active ? "text-white/75" : "text-[#52667d]"
-            }`}
-          >
-            {c.desc}
-          </p>
+        {/* Category Badge */}
+
+        <div className="absolute right-3 bottom-3 z-10 sm:right-7 sm:bottom-7">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0040a1]/10 bg-[#ffcc2e]/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#fff]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ffcc2e]" />
+            Premium Grade
+          </span>
         </div>
 
-        <span
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition group-hover:translate-x-0.5 ${
-            active ? "bg-white text-[#0040a1]" : "bg-[#0040a1] text-white"
-          }`}
-        >
-          <ArrowRight className="h-[17px] w-[17px]" strokeWidth={1.8} />
-        </span>
+        <div className="relative aspect-square w-full overflow-hidden p-5 sm:p-5">
+          <Img
+            src={product.img}
+            alt={product.title}
+            draggable={false}
+            className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        </div>
+
+        {/* Decorative line */}
+
+        <div className="absolute bottom-0 left-5 right-5 h-px bg-gradient-to-r from-transparent via-[#dce6f2] to-transparent" />
+      </div>
+
+      {/* Product Information */}
+
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
+
+        <div className="mb-2 flex items-center gap-2">
+          <Atom
+            size={15}
+            strokeWidth={1.7}
+            className="shrink-0 text-[#0040a1]"
+          />
+
+          <span className="line-clamp-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#71849c]">
+            {product.category}
+          </span>
+        </div>
+
+        <h3 className="outfit  line-clamp-2 text-[18px] font-medium leading-[1.3] text-[#152b47] transition-colors duration-300 group-hover:text-[#0040a1] sm:text-[19px]">
+          {product.title}
+        </h3>
+
+        {product.price && (
+          <p className="mt-2 text-[13px] font-medium text-[#52667d]">
+            {product.price}
+          </p>
+        )}
+
+        {/* Bottom CTA */}
+
+        <div className="mt-0 pt-2">
+          <div className="flex items-center justify-between border-t border-[#edf1f6] pt-2">
+
+            <span className="text-[13px] font-semibold text-[#0040a1]">
+              View Product
+            </span>
+
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#edf5fd] text-[#0040a1] transition-all duration-300 group-hover:bg-[#0040a1] group-hover:text-white">
+              <ArrowUpRight
+                size={19}
+                strokeWidth={1.8}
+                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </span>
+
+          </div>
+        </div>
+
       </div>
     </Link>
   );
 }
 
+/* =========================================
+   MAIN SECTION
+========================================= */
+
 export default function FeaturedProduct() {
-  const n = cats.length;
+  const sliderRef = useRef(null);
+  const dragStart = useRef(null);
+  const wasDrag = useRef(false);
+
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [stageW, setStageW] = useState(1100);
+  const [visibleCards, setVisibleCards] = useState(3);
 
-  const stageRef = useRef(null); // desktop stage
-  const mobileRef = useRef(null); // mobile swipe row
-  const dragX = useRef(null); // where a desktop drag started
-  const wasDrag = useRef(false); // swallow the click that ends a drag
+  const total = products.length;
+  const maxIndex = Math.max(0, total - visibleCards);
 
-  const go = (d) => setActive((a) => (a + d + n) % n);
+  /* Responsive cards */
 
-  /* card height follows the stage width (desktop) */
   useEffect(() => {
-    const ro = new ResizeObserver(([e]) => {
-      if (e.contentRect.width > 0) setStageW(e.contentRect.width);
-    });
-    if (stageRef.current) ro.observe(stageRef.current);
-    return () => ro.disconnect();
+    const updateVisibleCards = () => {
+      if (window.innerWidth >= 1024) {
+        setVisibleCards(3);
+      } else if (window.innerWidth >= 640) {
+        setVisibleCards(2);
+      } else {
+        setVisibleCards(1);
+      }
+    };
+
+    updateVisibleCards();
+
+    window.addEventListener("resize", updateVisibleCards);
+
+    return () => {
+      window.removeEventListener("resize", updateVisibleCards);
+    };
   }, []);
 
-  const cardH = Math.round((stageW * CARD_W) / 100) + FOOTER;
+  /* Scroll to selected card */
 
-  /* mobile: centre card i in the swipe row */
-  const scrollToCard = (i) => {
-    const el = mobileRef.current;
-    const card = el?.children[i];
-    if (!card) return;
-    el.scrollTo({
-      left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2,
-      behavior: "smooth",
-    });
+  const scrollToCard = useCallback(
+    (index) => {
+      const slider = sliderRef.current;
+
+      if (!slider || !slider.children.length) return;
+
+      const nextIndex = Math.max(
+        0,
+        Math.min(index, maxIndex)
+      );
+
+      const card = slider.children[nextIndex];
+
+      if (!card) return;
+
+      slider.scrollTo({
+        left: card.offsetLeft - slider.children[0].offsetLeft,
+        behavior: "smooth",
+      });
+
+      setActive(nextIndex);
+    },
+    [maxIndex]
+  );
+
+  /* Previous / Next */
+
+  const nextSlide = useCallback(() => {
+    scrollToCard(active >= maxIndex ? 0 : active + 1);
+  }, [active, maxIndex, scrollToCard]);
+
+  const prevSlide = () => {
+    scrollToCard(active <= 0 ? maxIndex : active - 1);
   };
 
-  /* mobile: the card closest to the centre becomes active */
-  const onMobileScroll = () => {
-    const el = mobileRef.current;
-    const center = el.scrollLeft + el.clientWidth / 2;
-    const dists = [...el.children].map((c) =>
-      Math.abs(c.offsetLeft + c.offsetWidth / 2 - center)
-    );
-    setActive(dists.indexOf(Math.min(...dists)));
+  /* Update active index on manual scrolling */
+
+  const handleScroll = () => {
+    const slider = sliderRef.current;
+
+    if (!slider || slider.children.length < 2) return;
+
+    const step =
+      slider.children[1].offsetLeft -
+      slider.children[0].offsetLeft;
+
+    if (!step) return;
+
+    const index = Math.round(slider.scrollLeft / step);
+
+    setActive(Math.max(0, Math.min(index, maxIndex)));
   };
 
-  /* autoplay: move to the next card after a delay */
+  /* Autoplay */
+
   useEffect(() => {
-    if (paused) return;
+    if (paused || maxIndex === 0) return;
 
-    const isDesktop = window.matchMedia(DESKTOP_QUERY).matches;
-    const delay = isDesktop ? 4500 : 3500;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion) return;
 
     const timer = setTimeout(() => {
-      const next = (active + 1) % n;
-
-      if (isDesktop) {
-        setActive(next);
-      } else {
-        scrollToCard(next);
-      }
-    }, delay);
+      nextSlide();
+    }, 4500);
 
     return () => clearTimeout(timer);
-  }, [active, paused, n]);
+  }, [active, paused, nextSlide, maxIndex]);
 
-  const onPointerDown = (e) => {
-    if (e.button !== 0) return;
-    dragX.current = e.clientX;
+  /* Desktop drag support */
+
+  const handlePointerDown = (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+
+    dragStart.current = e.clientX;
     wasDrag.current = false;
+    setPaused(true);
   };
 
-  const onPointerUp = (e) => {
-    if (dragX.current === null) return;
-    const dx = e.clientX - dragX.current;
-    dragX.current = null;
-    if (Math.abs(dx) > 10) wasDrag.current = true;
-    if (Math.abs(dx) >= SWIPE_PX) go(dx < 0 ? 1 : -1);
+  const handlePointerUp = (e) => {
+    if (dragStart.current === null) return;
+
+    const distance = e.clientX - dragStart.current;
+
+    dragStart.current = null;
+
+    if (Math.abs(distance) > 10) {
+      wasDrag.current = true;
+    }
+
+    if (distance < -60) {
+      nextSlide();
+    } else if (distance > 60) {
+      prevSlide();
+    }
   };
 
-  if (n === 0) return null;
+  if (!total) return null;
 
   return (
-    <section id="categories" className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14">
-      {/* soft background shapes */}
-      <div
-        className="pointer-events-none absolute -right-40 -top-40 h-[320px] w-[320px] rounded-full opacity-50 blur-3xl sm:h-[520px] sm:w-[520px]"
-        style={{ background: "radial-gradient(circle, #e1effb 0%, rgba(225,239,251,0) 70%)" }}
-      />
-      <div
-        className="pointer-events-none absolute -bottom-52 right-0 h-[420px] w-[620px] rounded-[50%] opacity-60 blur-2xl"
-        style={{ background: "radial-gradient(ellipse, #d6eafa 0%, rgba(214,234,250,0) 70%)" }}
-      />
-      <div
-        className="pointer-events-none absolute -left-32 bottom-0 h-[320px] w-[520px] rounded-[50%] opacity-50 blur-2xl"
-        style={{ background: "radial-gradient(ellipse, #ecf5fd 0%, rgba(236,245,253,0) 70%)" }}
-      />
-      <Molecule className="pointer-events-none absolute -top-2 right-[-30px] hidden w-[420px] opacity-50 lg:block" flip />
-      <Molecule className="pointer-events-none absolute -bottom-4 -left-16 hidden w-[300px] opacity-40 lg:block" />
+    <section
+      id="categories"
+      className="relative isolate overflow-hidden bg-gradient-to-br from-[#f7fbff] via-[#edf5fc] to-[#ffffff] py-7 sm:py-12"
+    >
 
-      <div className="relative mx-auto grid max-w-[1760px] items-center gap-8 px-5 sm:px-[5%] lg:grid-cols-[22%_1fr] lg:gap-4 lg:px-[2%] lg:py-[2%]">
-        {/* ---------------- heading ---------------- */}
-        <Reveal direction="left" className="lg:pl-2">
-          <span className="inline-flex items-center gap-2.5 rounded-full bg-brand-100 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0040a1] sm:px-4 sm:py-2 sm:text-[12px] sm:tracking-[0.22em]">
-            <span className="h-2 w-2 rounded-full bg-brand-700" />
-            Featured Products
-          </span>
+      {/* Background Decorations */}
 
-          <h2
-            className="mt-5 text-[30px] leading-[1.1] text-black-800 sm:mt-8 sm:text-[44px] sm:leading-[1.05] lg:mb-10 lg:text-[clamp(30px,2.5vw,42px)]"
-            style={{ fontWeight: 500 }}
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#d9eafa]/70 blur-[100px]" />
+
+      <div className="pointer-events-none absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-[#c8e1f7]/40 blur-[100px]" />
+
+      <Molecule className="pointer-events-none absolute -right-10 top-0 hidden w-[420px] opacity-25 lg:block" />
+
+      <Molecule className="pointer-events-none absolute -bottom-10 -left-20 hidden w-[340px] rotate-12 opacity-20 lg:block" />
+
+      {/* Main Container */}
+
+      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-[5%] lg:px-[4%]">
+
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(240px,0.9fr)_minmax(0,3fr)] lg:gap-10 xl:gap-14">
+
+          {/* =================================
+              LEFT CONTENT
+          ================================= */}
+
+          <Reveal direction="left">
+
+            <div className="relative">
+
+              {/* Section Badge */}
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#0040a1]/10 bg-white/80 px-3.5 py-2">
+
+                <FlaskConical
+                  size={15}
+                  strokeWidth={1.8}
+                  className="text-[#0040a1]"
+                />
+
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0040a1] sm:text-[11px]">
+                  Featured Products
+                </span>
+
+              </div>
+
+              {/* Heading */}
+
+              <h2 className="outfit mt-5 text-[34px] font-medium leading-[1.12] tracking-[-0.035em] text-[#152b47] sm:text-[44px] lg:text-[clamp(30px,2.65vw,46px)]">
+
+                Premium Titanium Dioxide Grades
+
+                <span className="mt-1 block font-semibold italic text-[#0040a1]">
+                  for Every Need.
+                </span>
+
+              </h2>
+
+              {/* Accent Line */}
+
+              <div className="mt-5 flex items-center gap-1.5">
+                <span className="h-[3px] w-12 rounded-full bg-[#FFCC2E]" />
+                <span className="h-[3px] w-3 rounded-full bg-[#0040a1]" />
+              </div>
+
+              {/* Description */}
+
+              <p className="mt-5 max-w-[500px] text-[14px] leading-[1.85] text-[#52667d] sm:text-[15px]">
+
+                Explore premium rutile and anatase TiO₂ grades
+                from Kronos, Tronox, Venator, DuPont and more,
+                for paints, plastics, inks and masterbatch
+                applications.
+
+              </p>
+
+              {/* CTA Button */}
+
+              <Link
+                href="/products?category=titanium-dioxide"
+                className="group mt-7 inline-flex items-center gap-5 rounded-full bg-[#0040a1] py-1.5 pl-5 pr-1.5 text-[13px] font-medium text-white shadow-[0_12px_25px_-10px_rgba(0,64,161,0.5)] transition-all duration-300 hover:bg-[#003480] sm:text-[14px]"
+              >
+
+                View All Products
+
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFCC2E] text-[#0040a1] transition-transform duration-300 group-hover:rotate-[-15deg]">
+
+                  <ArrowUpRight
+                    size={19}
+                    strokeWidth={2}
+                  />
+
+                </span>
+
+              </Link>
+
+            </div>
+
+          </Reveal>
+
+          {/* =================================
+              RIGHT PRODUCT SLIDER
+          ================================= */}
+
+          <Reveal
+            direction="right"
+            duration={0.8}
+            className="min-w-0"
           >
-            Premium Titanium
-            <br />
-            Dioxide Grades
-            <br />
-            <span className="italic text-brand-700" style={{ fontWeight: 600, fontSize: "1.12em" }}>
-              for Every Need
-            </span>
-          </h2>
 
-          <p className="mt-4 max-w-[520px] text-[14.5px] leading-[1.6] text-[#52667d] sm:text-[15px] sm:leading-[1.65] lg:max-w-[320px]">
-            Top rutile and anatase TiO2 grades from Kronos, Tronox, Venator, DuPont and more – for paints, plastics, inks and masterbatch.
-          </p>
-
-          <Link
-            href="/products?category=titanium-dioxide"
-            className="group mt-6 inline-flex max-w-full items-center gap-3 rounded-full bg-brand-800 py-1.5 pl-5 pr-1.5 text-[13.5px] font-medium text-white shadow-[0_16px_30px_-12px_rgba(0,64,161,0.65)] transition hover:shadow-[0_20px_34px_-12px_rgba(0,64,161,0.75)] sm:pl-6 sm:text-[14px]"
-          >
-            View All Products
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0040a1] transition group-hover:translate-x-0.5">
-              <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.8} />
-            </span>
-          </Link>
-        </Reveal>
-
-        {/* ---------------- slider ---------------- */}
-        <Reveal direction="right" duration={0.9} className="min-w-0">
-          {/* desktop */}
-          <div
-            className="relative hidden lg:block"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
             <div
-              ref={stageRef}
-              className="relative cursor-grab select-none active:cursor-grabbing [&_*]:active:cursor-grabbing"
-              style={{ height: cardH + LIFT * 2, width: "calc(100% - 64px)", touchAction: "pan-y" }}
-              onPointerDown={onPointerDown}
-              onPointerUp={onPointerUp}
-              onDragStart={(e) => e.preventDefault()}
-              onClickCapture={(e) => {
-                if (wasDrag.current) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  wasDrag.current = false;
+              className="min-w-0"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => {
+                setPaused(false);
+                dragStart.current = null;
+              }}
+              onFocusCapture={() => setPaused(true)}
+              onBlurCapture={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setPaused(false);
                 }
               }}
             >
-              {cats.map((c, i) => {
-                const pos = (i - active + n) % n;
-                // the card that just left waits off-stage on the left
-                const slot = pos === n - 1 ? -1 : Math.min(pos, VISIBLE);
-                const visible = slot >= 0 && slot < VISIBLE;
-                return (
-                  <motion.div
-                    key={c.id}
-                    initial={false}
-                    animate={{
-                      left: `${slot * (CARD_W + GAP)}%`,
-                      top: pos === 0 ? 0 : LIFT,
-                      opacity: visible ? 1 : 0,
-                      zIndex: visible ? 1 : 0,
-                    }}
-                    transition={{ type: "spring", stiffness: 120, damping: 22, opacity: { duration: 0.35 } }}
-                    style={{
-                      position: "absolute",
-                      width: `${CARD_W}%`,
-                      height: cardH,
-                      pointerEvents: visible ? "auto" : "none",
-                    }}
-                  >
-                    <CatCard c={c} active={pos === 0} />
-                  </motion.div>
-                );
-              })}
-            </div>
 
-            <button
-              aria-label="Next product"
-              onClick={() => go(1)}
-              className="absolute right-0 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#0040a1]/15 bg-white text-[#0040a1] shadow-[0_12px_28px_-10px_rgba(0,64,161,0.4)] transition hover:scale-105 hover:bg-[#0040a1] hover:text-white"
-            >
-              <ChevronRight className="h-5 w-5" strokeWidth={2} />
-            </button>
+              {/* Slider Header */}
 
-            <div className="mt-3 flex items-center justify-center gap-2.5">
-              {cats.map((c, i) => (
-                <button
-                  key={c.id}
-                  aria-label={`Show ${c.title}`}
-                  onClick={() => setActive(i)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    i === active ? "w-9 bg-[#0040a1]" : "w-7 bg-[#cfe3f5] hover:bg-[#8fbbe0]"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
+              <div className="mb-4 flex items-center justify-between sm:mb-5">
 
-          {/* mobile / tablet: swipe row */}
-          <div className="lg:hidden">
-            <div
-              ref={mobileRef}
-              onScroll={onMobileScroll}
-              onTouchStart={() => setPaused(true)}
-              onTouchEnd={() => setPaused(false)}
-              onTouchCancel={() => setPaused(false)}
-              className="relative -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth px-5 pb-4 pt-3 [-ms-overflow-style:none] [scrollbar-width:none] sm:-mx-[5%] sm:gap-4 sm:px-[5%] sm:pt-6 [&::-webkit-scrollbar]:hidden"
-              style={{ WebkitOverflowScrolling: "touch", overscrollBehaviorX: "contain" }}
-            >
-              {cats.map((c, i) => (
-                <div
-                  key={c.id}
-                  // no shadow on mobile: the scroll row would clip it into a hard line
-                  className="w-[76vw] max-w-[300px] shrink-0 snap-center sm:w-[300px] [&>a]:!shadow-none"
-                >
-                  <CatCard c={c} active={i === active} />
+                <div className="flex items-center gap-2.5">
+
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0040a1]/10 text-[#0040a1]">
+                    <Atom size={17} strokeWidth={1.7} />
+                  </span>
+
+                  <span className="outfit text-[16px] font-medium text-[#152b47] sm:text-[18px]">
+                    Explore Our Products
+                  </span>
+
                 </div>
-              ))}
+
+                {/* Navigation Buttons */}
+
+                {maxIndex > 0 && (
+                  <div className="flex items-center gap-2">
+
+                    <button
+                      type="button"
+                      onClick={prevSlide}
+                      aria-label="Previous product"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0040a1]/15 bg-white text-[#0040a1] transition-all duration-300 hover:border-[#0040a1] hover:bg-[#0040a1] hover:text-white sm:h-11 sm:w-11"
+                    >
+                      <ChevronLeft size={20} strokeWidth={1.8} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={nextSlide}
+                      aria-label="Next product"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0040a1] text-white transition-all duration-300 hover:bg-[#FFCC2E] hover:text-[#0040a1] sm:h-11 sm:w-11"
+                    >
+                      <ChevronRight size={20} strokeWidth={1.8} />
+                    </button>
+
+                  </div>
+                )}
+
+              </div>
+
+              {/* Slider Track */}
+
+              <div
+                ref={sliderRef}
+                onScroll={handleScroll}
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={() => {
+                  dragStart.current = null;
+                  setPaused(false);
+                }}
+                onTouchStart={() => setPaused(true)}
+                onTouchEnd={() => setPaused(false)}
+                onTouchCancel={() => setPaused(false)}
+                onDragStart={(e) => e.preventDefault()}
+                onClickCapture={(e) => {
+                  if (wasDrag.current) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    wasDrag.current = false;
+                  }
+                }}
+                className="relative flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth pb-4 pt-1 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:cursor-grab lg:active:cursor-grabbing"
+                style={{
+                  WebkitOverflowScrolling: "touch",
+                  overscrollBehaviorX: "contain",
+                }}
+              >
+
+                {products.map((product) => (
+                  <div
+                    key={product.id}
+                    className="flex w-full min-w-0 shrink-0 snap-start sm:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)]"
+                  >
+                    <ProductCard product={product} />
+                  </div>
+                ))}
+
+              </div>
+
+              {/* =================================
+                  SLIDER PAGINATION
+              ================================= */}
+
+              {maxIndex > 0 && (
+                <div className="mt-3 flex items-center gap-4 sm:mt-5">
+
+                  {/* Current Number */}
+
+                  <span className="min-w-[25px] text-[13px] font-semibold tabular-nums text-[#0040a1]">
+                    {String(active + 1).padStart(2, "0")}
+                  </span>
+
+                  {/* Progress Bar */}
+
+                  <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#d6e4f2]">
+
+                    <div
+                      className="absolute left-0 top-0 h-full rounded-full bg-[#0040a1] transition-all duration-500 ease-out"
+                      style={{
+                        width: `${
+                          ((active + 1) / (maxIndex + 1)) * 100
+                        }%`,
+                      }}
+                    />
+
+                  </div>
+
+                  {/* Total Number */}
+
+                  <span className="min-w-[25px] text-right text-[13px] font-medium tabular-nums text-[#71849c]">
+                    {String(maxIndex + 1).padStart(2, "0")}
+                  </span>
+
+                  {/* Dots */}
+
+                  <div className="hidden items-center gap-1.5 xl:flex">
+
+                    {Array.from({
+                      length: maxIndex + 1,
+                    }).map((_, index) => (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => scrollToCard(index)}
+                        aria-label={`Go to slide ${index + 1}`}
+                        aria-current={index === active}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          index === active
+                            ? "w-6 bg-[#0040a1]"
+                            : "w-2 bg-[#bdcfe3] hover:bg-[#0040a1]/50"
+                        }`}
+                      />
+                    ))}
+
+                  </div>
+
+                </div>
+              )}
+
             </div>
 
-            <div className="flex items-center justify-center">
-              {cats.map((c, i) => (
-                <button
-                  key={c.id}
-                  aria-label={`Show ${c.title}`}
-                  aria-current={i === active}
-                  onClick={() => scrollToCard(i)}
-                  className="flex h-6 items-center px-1"
-                >
-                  <span
-                    className={`block h-2 rounded-full transition-all duration-300 ${
-                      i === active ? "w-7 bg-[#0040a1]" : "w-2 bg-[#cfe3f5]"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+
+        </div>
+
       </div>
+
     </section>
   );
 }

@@ -71,7 +71,7 @@ export default function ContactUs() {
 
   return (
     <section id="contact" className="relative isolate overflow-hidden bg-[#f6faff]">
-      <div className="relative mx-auto max-w-[1840px] px-5 py-12 sm:px-[5%] sm:py-16 lg:px-[5.5%] lg:py-20">
+      <div className="relative mx-auto max-w-[1840px] px-5 py-12 sm:px-[5%] sm:py-13 lg:px-[5.5%] ">
         {/* ---------- heading ---------- */}
         <motion.div
           initial={{ opacity: 0, y: -16 }}
@@ -84,7 +84,7 @@ export default function ContactUs() {
             <MessageSquare className="h-4 w-4 text-[#c8921f]" />
             Contact Us
           </span>
-          <h2 className="mt-4 text-balance font-serif text-[28px] font-semibold leading-[1.15] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] lg:text-[clamp(34px,3.2vw,52px)]">
+          <h2 className="mt-4 text-balance  text-[28px] font-semibold leading-[1.15] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] lg:text-[clamp(34px,3.2vw,52px)]">
             Let&apos;s Talk About
             <em className="block font-medium italic text-[#c8921f]">Your Requirement</em>
           </h2>

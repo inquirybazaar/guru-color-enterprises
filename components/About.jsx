@@ -163,13 +163,13 @@ export default function About() {
 
         <Reveal direction="up" delay={0.15} className="px-[5%] lg:px-0 lg:pl-[3%] lg:pr-[4%]">
           <span className="block h-[3px] w-10 rounded-full bg-brand-600" />
-          <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-brand-900 lg:text-[2.2vw] mb-8">
-            About Guruji Colours Enterprises
+          <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-black md:text-6xl mb-8">
+            About <span className="text-[#dfb022]">Guruji Colours Enterprises</span>
           </h2>
           <p className="mt-5 max-w-full font-medium leading-[1.7]  mb-8 text-black/90">
             <strong className="font-bold">{company.name}</strong> is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state. Established in {company.founded}, we have been delivering quality, driving innovation and building trust for over {yearsInBusiness()} years. 
           </p>
-<p className="font-medium leading-[1.7] text-black/90">
+<p className="outfit leading-[1.7] text-black/90">
             Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates
           </p>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
@@ -177,14 +177,14 @@ export default function About() {
               const Icon = f.icon;
               return (
                 <Reveal key={f.title} direction="up" delay={0.25 + i * 0.12} className="h-full">
-<div className="group relative h-full overflow-hidden rounded-2xl bg-white p-4 shadow-[0_10px_30px_rgba(10,60,110,0.10)] ring-1 ring-brand-900/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(10,60,110,0.16)]">
+<div className="group relative h-full overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-brand-900/10 transition duration-300 hover:-translate-y-1.5 ">
   <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-200 transition-transform duration-500 group-hover:scale-x-100" />
 
   <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-100 blur-xl transition duration-500 group-hover:scale-150" />
 
   {/* icon + number side by side */}
   <div className="relative flex items-center gap-3">
-    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8921f] text-white shadow-[0_8px_18px_rgba(0,64,161,0.35)] transition duration-300 group-hover:rotate-6 group-hover:scale-110">
+    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8921f] text-white  transition duration-300 group-hover:rotate-6 group-hover:scale-110">
       <Icon className="h-6 w-6" strokeWidth={2} />
     </span>
 
@@ -193,7 +193,7 @@ export default function About() {
     </h3>
   </div>
 
-  <p className="relative mt-3 text-[13px] leading-[1.5] text-brand-900/70">
+  <p className="relative mt-3 text-[13px] leading-[1.5] text-black">
     {f.text}
   </p>
 </div>

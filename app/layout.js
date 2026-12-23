@@ -45,6 +45,11 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${barlow.variable} ${lora.variable}`}>
+      <head>
+        <style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+</style>
+      </head>
       <body>
         <Providers>
           <SmoothScroll>

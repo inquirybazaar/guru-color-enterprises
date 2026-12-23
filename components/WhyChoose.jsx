@@ -81,15 +81,15 @@ export default function WhyChoose() {
   return (
     <section
       id="why"
-      className="relative isolate overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-white py-16 sm:py-20 "
     >
       <div
         className="pointer-events-none absolute inset-0 -z-10"
 
       />
-      <div className="pointer-events-none absolute -left-48 -top-52 -z-10 h-[480px] w-[480px] rounded-full border-[65px] border-[#e6eef9]/70" />
+      <div className="pointer-events-none absolute -left-48 -top-52 -z-10 h-[480px] w-[480px] rounded-full border-[65px] border-[#ffcc2e]/50" />
 
-      <div className="pointer-events-none absolute -bottom-64 -right-40 -z-10 h-[550px] w-[550px] rounded-full border-[75px] border-[#e4edf8]/80" />
+      <div className="pointer-events-none absolute -bottom-64 -right-40 -z-10 h-[550px] w-[550px] rounded-full border-[75px] border-[#000]/50" />
 
       <div className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[100px] w-full bg-gradient-to-t from-[#eef4fb]/50 to-transparent" />
 
@@ -128,7 +128,7 @@ export default function WhyChoose() {
                 Why Choose Guruji Colours Enterprises?
               </span>
 
-              <h2 className="mt-14 font-serif text-[39px] font-medium leading-[1.08] tracking-[-0.045em] text-[#0f2a5c] sm:text-5xl xl:text-[4.05vw]">
+              <h2 className="mt-14  text-[39px] font-medium leading-[1.08] tracking-[-0.045em] text-[#0f2a5c] sm:text-5xl xl:text-[4.05vw]">
                 Your Trusted
                 <br />
                 Partner in

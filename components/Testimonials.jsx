@@ -52,7 +52,7 @@ function ReviewCard({ r }) {
   return (
     <figure className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-[#dbe6f5] bg-white shadow-[0_10px_24px_-16px_rgba(30,80,180,0.35)] transition duration-500 hover:-translate-y-1 hover:border-[#d6b65f] hover:shadow-[0_18px_32px_-16px_rgba(30,80,180,0.45)]">
       {/* navy header: avatar, name, city */}
-      <figcaption className="relative flex items-center gap-3.5 bg-[#0040a1] px-5 py-5">
+      <figcaption className="relative flex items-center gap-3.5 bg-[#0040a1]/80 p-4">
         <Quote
           aria-hidden="true"
           className="absolute -right-3 -top-3 h-24 w-24 text-white/[0.07]"
@@ -75,7 +75,7 @@ function ReviewCard({ r }) {
       <div className="h-[3px] bg-gradient-to-r from-[#d6b65f] via-[#e6c778] to-[#d6b65f]" />
 
       {/* body */}
-      <div className="flex flex-1 flex-col justify-between gap-5 p-5">
+      <div className="flex flex-1 flex-col justify-between gap-5 p-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52667d]">
             Purchased
@@ -231,7 +231,7 @@ export default function Testimonials() {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
     >
-      <div className="relative mx-auto max-w-[1760px] px-4 py-12 sm:px-[4%] sm:py-16 lg:px-[3%] lg:py-20">
+      <div className="relative mx-auto max-w-[1760px] px-4 py-12 sm:px-[4%] sm:py-12 lg:px-[3%] ">
         <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-end lg:justify-between">
           <motion.div
             initial={{ opacity: 0, y: -16 }}
@@ -245,7 +245,7 @@ export default function Testimonials() {
               Testimonials
             </span>
 
-            <h2 className="mt-4 text-balance font-serif text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
+            <h2 className="mt-4 text-balance  text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
               What Our Customers
               <em className="block font-medium italic text-[#c8921f]">Say About Us</em>
             </h2>

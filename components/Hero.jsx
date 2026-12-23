@@ -172,7 +172,7 @@ export default function Hero() {
                       active ? "" : "pointer-events-none"
                     }`}
                   >
-                    <Heading className="font-serif text-[34px] font-semibold leading-[1.15] text-brand-800 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
+                    <Heading className="outfit text-[34px] font-semibold leading-[1.15] text-brand-600 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
                       <Typewriter
                         title={slide.title}
                         subtitle={slide.subtitle}
@@ -195,7 +195,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/products"
-              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px] bg-brand-800"
+              className="btn-primary !rounded-full !px-8 !py-4 !text-[17px] bg-[#ffcc2e]"
             >
               Explore Our Products <ArrowRight className="h-4 w-4" />
             </Link>
