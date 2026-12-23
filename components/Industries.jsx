@@ -107,7 +107,7 @@ function Chips({ chips }) {
         <Link
           key={chip.id}
           href={`/products?category=${chip.id}`}
-          className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm transition hover:border-[#d6b65f] hover:bg-[#d6b65f] hover:text-[#0a2e6e]"
+          className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-medium text-black backdrop-blur-sm transition hover:border-[#d6b65f] hover:bg-[#d6b65f] hover:text-[#0a2e6e]"
         >
           {chip.label}
         </Link>
@@ -232,25 +232,22 @@ function FeaturedCard({ item, index }) {
   const Icon = item.icon;
 
   return (
-    <div className={`${cardShell} grid grid-cols-[1.4fr_1fr] items-center gap-6 px-6 py-4 lg:px-8`}>
+    <div className={`${cardShell} bg-[#EDE4D3] grid grid-cols-[1.4fr_1fr] items-center gap-6 px-6 py-4 lg:px-8`}>
       {/* soft glow behind the hexagons */}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(circle at 78% 50%, rgba(61,116,214,.55) 0%, rgba(10,46,110,0) 55%)",
-        }}
+       
       />
 
       {/* no `relative` here, so the stretched link covers the whole card */}
       <div>
         {/* icon, title and number share one row to save height */}
         <div className="flex items-center gap-4">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white transition duration-500 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/55 text-black transition duration-500 group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
             <Icon className="h-7 w-7" strokeWidth={1.5} />
           </span>
-          <h3 className="font-serif text-[24px] font-semibold leading-[1.15] text-white lg:text-[30px]">
+          <h3 className="font-serif text-[24px] font-semibold leading-[1.15] text-black lg:text-[30px]">
             <Link
               href={hrefFor(item)}
               className="after:absolute after:inset-0 after:z-10 after:content-['']"
@@ -258,21 +255,21 @@ function FeaturedCard({ item, index }) {
               {item.name}
             </Link>
           </h3>
-          <span className="font-serif text-[30px] font-semibold leading-none text-white/30">
+          <span className="font-serif text-[30px] font-semibold leading-none text-black/30">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
         <div className="mt-3 h-[2px] w-10 rounded-full bg-[#d6b86b] transition-all duration-500 group-hover:w-16" />
 
-        <p className="mt-3 max-w-[560px] text-[14.5px] leading-[1.6] text-white/85 lg:text-[16px]">
+        <p className="mt-3 max-w-[560px] text-[14.5px] leading-[1.6] text-black/85 lg:text-[16px]">
           {item.desc}
         </p>
 
         <Chips chips={item.chips} />
 
         <div className="pointer-events-none flex items-center gap-4 pt-4">
-          <span className="text-[14px] font-semibold text-white">Explore products</span>
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a2e6e] transition duration-300 group-hover:translate-x-1 group-hover:bg-[#d6b65f]">
+          <span className="text-[14px] font-semibold text-black">Explore products</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white border-2 border-[#0a2e6e] text-[#0a2e6e] transition duration-300 group-hover:translate-x-1 group-hover:bg-[#d6b65f]">
             <ArrowRight className="h-4 w-4" />
           </span>
         </div>

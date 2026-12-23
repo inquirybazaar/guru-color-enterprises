@@ -133,7 +133,7 @@ export default function WhyChoose() {
                 <br />
                 Partner in
                 <br />
-                <span className="italic text-[#c8921f]">
+                <span className=" text-[#c8921f]">
                   Chemical Excellence
                 </span>
               </h2>

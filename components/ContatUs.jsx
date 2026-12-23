@@ -86,7 +86,7 @@ export default function ContactUs() {
           </span>
           <h2 className="mt-4 text-balance  text-[28px] font-semibold leading-[1.15] tracking-tight text-[#0f2a5c] sm:mt-6 sm:text-[40px] lg:text-[clamp(34px,3.2vw,52px)]">
             Let&apos;s Talk About
-            <em className="block font-medium italic text-[#c8921f]">Your Requirement</em>
+            <span className="block font-700  text-[#c8921f]">Your Requirement</span>
           </h2>
           <p className="mt-4 text-[14.5px] leading-[1.75] text-[#52667d] sm:text-[16px]">
             Tell us what you need and our team will get back to you with specifications, availability and a quote.
@@ -95,56 +95,68 @@ export default function ContactUs() {
 
         <div className="mt-10 grid gap-6 sm:mt-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           {/* ---------- info panel ---------- */}
-          <motion.aside
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="relative flex flex-col overflow-hidden rounded-[24px] bg-gradient-to-b from-[#0f3d92] to-[#0a2a63] p-6 text-white shadow-[0_24px_50px_-24px_rgba(10,46,110,0.7)] sm:p-8"
-          >
-            <div className="h-[2px] w-10 rounded-full bg-[#d6b86b]/80" />
-            <h3 className="mt-4 font-serif text-[24px] font-semibold leading-[1.15] sm:text-[30px]">
-              Get in touch
-            </h3>
-            <p className="mt-2 max-w-[420px] text-[14px] leading-[1.7] text-white/75">
-              Looking for a specific grade or a product that isn&apos;t listed? Ask us and we will source it for you.
-            </p>
+        <motion.aside
+  initial={{ opacity: 0, x: -24 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.2 }}
+  transition={{ duration: 0.6 }}
+  className="relative flex flex-col overflow-hidden rounded-[24px] bg-[#D4B76D] p-6 text-[#0A2E6E] shadow-[0_24px_50px_-24px_rgba(10,46,110,0.35)] sm:p-8"
+>
+  <div className="h-[3px] w-10 rounded-full bg-[#0A2E6E]" />
 
-            <ul className="mt-7 space-y-5">
-              {INFO.map(({ icon: Icon, label, value, href }) => {
-                const content = (
-                  <>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#d6b65f] transition group-hover:bg-[#d6b65f] group-hover:text-[#0a2e6e]">
-                      <Icon className="h-[18px] w-[18px]" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[11.5px] font-semibold uppercase tracking-[0.12em] text-white/60">
-                        {label}
-                      </span>
-                      <span className="mt-0.5 block break-words text-[15px] font-medium leading-snug text-white">
-                        {value}
-                      </span>
-                    </span>
-                  </>
-                );
-                return (
-                  <li key={label}>
-                    {href ? (
-                      <a
-                        href={href}
-                        onClick={href.startsWith("tel:") ? () => handleCallClick() : undefined}
-                        className="group flex items-start gap-4"
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <div className="group flex items-start gap-4">{content}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.aside>
+  <h3 className="mt-4 font-serif text-[24px] font-bold leading-[1.15] text-[#0A2E6E] sm:text-[30px]">
+    Get in touch
+  </h3>
+
+  <p className="mt-3 max-w-[420px] text-[14px] font-medium leading-[1.7] text-[#344054]">
+    Looking for a specific grade or a product that isn&apos;t
+    listed? Ask us and we will source it for you.
+  </p>
+
+  <ul className="mt-7 space-y-5">
+    {INFO.map(({ icon: Icon, label, value, href }) => {
+      const content = (
+        <>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0A2E6E] text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#0A2E6E]">
+            <Icon className="h-[18px] w-[18px]" />
+          </span>
+
+          <span className="min-w-0">
+            <span className="block text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#51482F]">
+              {label}
+            </span>
+
+            <span className="mt-1 block break-words text-[15px] font-semibold leading-snug text-[#0A2E6E] transition-colors duration-300 group-hover:text-[#061C45]">
+              {value}
+            </span>
+          </span>
+        </>
+      );
+
+      return (
+        <li key={label}>
+          {href ? (
+            <a
+              href={href}
+              onClick={
+                href.startsWith("tel:")
+                  ? () => handleCallClick()
+                  : undefined
+              }
+              className="group flex items-center gap-4"
+            >
+              {content}
+            </a>
+          ) : (
+            <div className="group flex items-center gap-4">
+              {content}
+            </div>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</motion.aside>
 
           {/* ---------- form ---------- */}
           <motion.div
@@ -246,7 +258,7 @@ export default function ContactUs() {
                     <textarea
                       id="c-message"
                       required
-                      rows={5}
+                      rows={3}
                       value={form.message}
                       onChange={update("message")}
                       placeholder="Tell us the product, grade, quantity and any other details…"

@@ -416,7 +416,7 @@ export default function Faq() {
 
                 Frequently Asked
 
-                <span className="mt-1 block font-medium italic text-[#ffcc2e]">
+                <span className="mt-1 block font-medium  text-[#ffcc2e]">
 
                   Questions.
 

@@ -247,7 +247,7 @@ export default function Testimonials() {
 
             <h2 className="mt-4 text-balance  text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
               What Our Customers
-              <em className="block font-medium italic text-[#c8921f]">Say About Us</em>
+              <span className="block font-700  text-[#c8921f]">Say About Us</span>
             </h2>
 
             {/* rating summary, computed from the reviews below */}

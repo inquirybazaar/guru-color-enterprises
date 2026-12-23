@@ -105,7 +105,7 @@ export default function HowWeWork() {
 
           <h2 className="mt-4 text-balance  text-[26px] font-semibold leading-[1.18] tracking-tight text-[#0040a1] sm:mt-6 sm:text-[40px] sm:leading-[1.1] lg:text-[clamp(34px,3.2vw,52px)]">
             A Simple Process,
-            <em className="block font-medium italic text-[#ffcc2e]">From Enquiry to Delivery</em>
+            <span className="block font-700  text-[#ffcc2e]">From Enquiry to Delivery</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-[600px] text-[14.5px] leading-[1.65] text-[#52667d] sm:text-[16px]">

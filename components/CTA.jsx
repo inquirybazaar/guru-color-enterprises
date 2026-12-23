@@ -125,7 +125,7 @@ export default function CTA({
   );
 
   return (
-    <section className="relative overflow-hidden bg-white py-8 sm:py-12 ">
+    <section className="relative overflow-hidden bg-white py-8 sm:py-8 ">
 
       <div className="mx-auto max-w-[1600px] px-4 sm:px-[5%] lg:px-[4%]">
 
@@ -133,7 +133,7 @@ export default function CTA({
             MAIN CTA CONTAINER
         ================================= */}
 
-        <div className="relative isolate overflow-hidden rounded-[26px] bg-gradient-to-br from-[#002456] via-[#0040a1] to-[#0755bc] shadow-[0_25px_60px_-25px_rgba(0,64,161,0.45)] sm:rounded-[36px]">
+        <div className="relative isolate overflow-hidden rounded-[26px] bg-white  border-4 border-[#0755bc]  sm:rounded-[36px]">
 
           {/* Background Decorations */}
 
@@ -195,7 +195,7 @@ export default function CTA({
 
                 </span>
 
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-[11px]">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-black/90 sm:text-[11px]">
                   {eyebrow}
                 </span>
 
@@ -203,7 +203,7 @@ export default function CTA({
 
               {/* Main Heading */}
 
-              <h2 className="outfit mt-5 max-w-[700px] text-[30px] font-medium leading-[1.15] tracking-[-0.035em] text-white sm:mt-6 sm:text-[42px] lg:text-[clamp(34px,3.1vw,52px)]">
+              <h2 className="outfit mt-5 max-w-[700px] text-[30px] font-medium leading-[1.15] tracking-[-0.035em] text-black sm:mt-6 sm:text-[42px] lg:text-[clamp(34px,3.1vw,52px)]">
 
                 {title}
 
@@ -221,7 +221,7 @@ export default function CTA({
 
               {/* Description */}
 
-              <p className="mt-5 max-w-[580px] text-[14px] leading-[1.8] text-[#d3e3fa] sm:text-[16px]">
+              <p className="mt-5 max-w-[580px] text-[14px] leading-[1.8] text-black sm:text-[16px]">
 
                 {text}
 
@@ -246,7 +246,7 @@ export default function CTA({
                         className="shrink-0 text-[#FFCC2E]"
                       />
 
-                      <span className="text-[11px] font-medium text-white/85 sm:text-[12px]">
+                      <span className="text-[11px] font-medium text-black/85 sm:text-[12px]">
                         {item.title}
                       </span>
 
@@ -262,7 +262,7 @@ export default function CTA({
                 RIGHT CONTACT CARD
             ================================= */}
 
-            <div className="relative rounded-[24px] border border-white/20 bg-white/[0.09] p-2 backdrop-blur-xl sm:rounded-[28px] sm:p-2.5">
+            <div className="relative rounded-[24px] border border-black/50 bg-white/[0.09] p-2 backdrop-blur-xl sm:rounded-[28px] sm:p-2.5">
 
               <div className="rounded-[18px] bg-white p-5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.3)] sm:rounded-[21px] sm:p-7">
 
@@ -469,7 +469,7 @@ export default function CTA({
 
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFCC2E]" />
 
-              <p className="text-[11px] font-medium leading-relaxed text-white/75 sm:text-[12px]">
+              <p className="text-[11px] font-medium leading-relaxed text-black/75 sm:text-[12px]">
 
                 Titanium Dioxide solutions for diverse industrial applications.
 
@@ -480,7 +480,7 @@ export default function CTA({
             <a
               href={`tel:${phone}`}
               onClick={() => handleCallClick()}
-              className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[#FFCC2E] transition-colors hover:text-white"
+              className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[#0040a1] transition-colors hover:text-white"
             >
 
               Talk to our experts

@@ -363,7 +363,7 @@ export default function FeaturedProduct() {
 
               {/* Heading */}
 
-              <h2 className="outfit mt-5 text-[34px] font-medium leading-[1.12] tracking-[-0.035em] text-[#152b47] sm:text-[44px] lg:text-[clamp(30px,2.65vw,46px)]">
+              <h2 className="outfit mt-5 text-[34px] font-[900] leading-[1.12] tracking-[-0.035em] text-[#152b47] sm:text-[44px] lg:text-[clamp(30px,2.65vw,46px)]">
 
                 Premium Titanium Dioxide Grades
 

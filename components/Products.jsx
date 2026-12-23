@@ -639,7 +639,7 @@ export default function Products() {
 
               Find the Right Product
 
-              <span className="mt-1 block font-medium italic text-[#a78b4c]">
+              <span className="mt-1 block font-700  text-[#a78b4c]">
 
                 For Your Application.
 
