@@ -9,10 +9,10 @@ import { submitEnquiry } from "@/lib/submitEnquiry";
 
 const EMPTY = { name: "", phone: "", product: "", message: "" };
 
-const labelCls = "block min-w-0 text-[12px] font-medium text-blue-100";
+const labelCls = "block min-w-0 text-[12px] md:text-[16px] font-medium text-blue-100";
 
 const field =
-  "mt-1.5 h-12 w-full min-w-0 rounded-xl border border-white/20 bg-white px-3.5 text-[14px] text-[#20252b] outline-none transition placeholder:text-[#7d8796] focus:border-[#d6b65f] focus:ring-4 focus:ring-[#d6b65f]/30";
+  "mt-1.5 h-12 w-full min-w-0 rounded-xl border border-white/20 bg-white px-3.5 text-[14px] md:text-[16px] text-[#20252b] outline-none transition placeholder:text-[#7d8796] focus:border-[#d6b65f] focus:ring-4 focus:ring-[#d6b65f]/30";
 
 export default function HorizontalEnquiryForm() {
   const [form, setForm] = useState(EMPTY);
