@@ -221,7 +221,7 @@ export default function CTA({
 
               {/* Description */}
 
-              <p className="mt-5 max-w-[580px] text-[14px] leading-[1.8] text-black sm:text-[16px]">
+              <p className="mt-5 max-w-[580px] text-[14px]  text-black sm:text-[18px]">
 
                 {text}
 
@@ -246,7 +246,7 @@ export default function CTA({
                         className="shrink-0 text-[#FFCC2E]"
                       />
 
-                      <span className="text-[11px] font-medium text-black/85 sm:text-[12px]">
+                      <span className="text-[11px] font-medium text-black/85 sm:text-[15px]">
                         {item.title}
                       </span>
 
@@ -287,7 +287,7 @@ export default function CTA({
 
                     </h3>
 
-                    <p className="mt-1 text-[12px] text-[#71849c] sm:text-[13px]">
+                    <p className="mt-1 text-[12px] text-[#71849c] sm:text-[15px]">
 
                       Connect with our product specialists.
 
@@ -325,7 +325,7 @@ export default function CTA({
 
                       </span>
 
-                      <span className="mt-0.5 block text-[10px] font-medium text-[#142d4e]/70 sm:text-[11px]">
+                      <span className="mt-0.5 block text-[10px] font-medium text-[#142d4e]/70 sm:text-[15px]">
 
                         Share your product requirements
 
@@ -352,7 +352,7 @@ export default function CTA({
 
                   <span className="h-px flex-1 bg-[#e6edf5]" />
 
-                  <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#8494a8]">
+                  <span className="text-[10px] md:text-[13px] font-medium uppercase tracking-[0.12em] text-[#8494a8]">
 
                     Or connect directly
 
@@ -395,13 +395,13 @@ export default function CTA({
 
                     </div>
 
-                    <span className="mt-3 text-[13px] font-semibold text-[#17663b] sm:text-[14px]">
+                    <span className="mt-3 text-[13px] font-semibold text-[#17663b] sm:text-[16px]">
 
                       WhatsApp
 
                     </span>
 
-                    <span className="mt-0.5 text-[10px] leading-relaxed text-[#648674] sm:text-[11px]">
+                    <span className="mt-0.5 text-[10px] leading-relaxed text-[#648674] sm:text-[14px]">
 
                       Start a conversation
 
@@ -437,13 +437,13 @@ export default function CTA({
 
                     </div>
 
-                    <span className="mt-3 text-[13px] font-semibold text-[#0040a1] sm:text-[14px]">
+                    <span className="mt-3 text-[13px] font-semibold text-[#0040a1] sm:text-[16px]">
 
                       Call Us
 
                     </span>
 
-                    <span className="mt-0.5 text-[10px] leading-relaxed text-[#71849c] sm:text-[11px]">
+                    <span className="mt-0.5 text-[10px] leading-relaxed text-[#71849c] sm:text-[14px]">
 
                       Speak with our team
 
@@ -469,7 +469,7 @@ export default function CTA({
 
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#FFCC2E]" />
 
-              <p className="text-[11px] font-medium leading-relaxed text-black/75 sm:text-[12px]">
+              <p className="text-[11px] font-medium leading-relaxed text-black/75 sm:text-[16px]">
 
                 Titanium Dioxide solutions for diverse industrial applications.
 

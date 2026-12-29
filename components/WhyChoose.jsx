@@ -289,7 +289,7 @@ export default function WhyChoose() {
                     />
 
                     <p
-                      className={`mt-2 max-w-[240px] text-[12px] leading-[1.45] sm:text-[13px] ${isActive ? "text-white/85" : "text-[#5b6b85]"
+                      className={`mt-2 max-w-[240px] text-[12px]  sm:text-[14px] ${isActive ? "text-white/85" : "text-[#5b6b85]"
                         }`}
                     >
                       {item.description}

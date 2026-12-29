@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 
 import Img from "@/components/ui/Img";
+import ProductEnquiryForm from "@/components/ProductEnquiryForm";
 import { categories, products, formatPrice } from "@/lib/products";
 
 const PAGE_SIZE = 12;
@@ -668,7 +669,7 @@ export default function Products() {
             MAIN CATALOGUE LAYOUT
         ================================= */}
 
-        <div className="mt-7 grid items-start gap-6 sm:mt-9 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] xl:gap-8">
+        <div className="mt-7 grid items-start gap-6 sm:mt-9 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)] 2xl:grid-cols-[280px_minmax(0,1fr)] 2xl:gap-8">
 
           {/* =================================
               DESKTOP SIDEBAR
@@ -1013,128 +1014,148 @@ export default function Products() {
             )}
 
             {/* =================================
-                PRODUCT GRID
+                PRODUCTS (3 COLUMNS) + ENQUIRY FORM (4TH COLUMN)
             ================================= */}
 
-            {shown.length > 0 ? (
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-3 xl:gap-5 2xl:grid-cols-4">
+            <div className="mt-5 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_260px] xl:gap-4 2xl:grid-cols-[minmax(0,1fr)_300px] 2xl:gap-6">
 
-                {shown.map((p, index) => (
-                  <ProductCard
-                    key={p.slug}
-                    p={p}
-                    index={index}
-                  />
-                ))}
+              <div className="min-w-0">
 
-              </div>
-            ) : (
+                {/* =================================
+                    PRODUCT GRID
+                ================================= */}
 
-              /* Empty State */
+                {shown.length > 0 ? (
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
 
-              <div className="mt-5 flex flex-col items-center rounded-[24px] border border-dashed border-[#d9d9d0] bg-white px-6 py-14 text-center sm:py-20">
+                    {shown.map((p, index) => (
+                      <ProductCard
+                        key={p.slug}
+                        p={p}
+                        index={index}
+                      />
+                    ))}
 
-                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#f5f1e7] text-[#b49a5f]">
+                  </div>
+                ) : (
 
-                  <PackageSearch
-                    size={36}
-                    strokeWidth={1.3}
-                  />
+                  /* Empty State */
 
-                </span>
+                  <div className="flex flex-col items-center rounded-[24px] border border-dashed border-[#d9d9d0] bg-white px-6 py-14 text-center sm:py-20">
 
-                <h3 className="outfit mt-5 text-[25px] font-medium text-[#20252b]">
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#f5f1e7] text-[#b49a5f]">
 
-                  No products found
-
-                </h3>
-
-                <p className="mt-2 max-w-[350px] text-[14px] leading-relaxed text-[#888888]">
-
-                  We couldn't find any products matching
-                  your selection. Try another search or
-                  clear your filters.
-
-                </p>
-
-                <button
-                  type="button"
-                  onClick={reset}
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#20252b] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#0040a1]"
-                >
-
-                  <RotateCcw size={15} />
-
-                  Reset Filters
-
-                </button>
-
-              </div>
-            )}
-
-            {/* =================================
-                LOAD MORE AND PROGRESS
-            ================================= */}
-
-            {filtered.length > 0 && (
-              <div className="mt-9 flex flex-col items-center sm:mt-12">
-
-                <p className="text-[13px] text-[#888888]">
-
-                  You've viewed{" "}
-
-                  <strong className="font-semibold text-[#333333]">
-
-                    {shown.length} of {filtered.length}
-
-                  </strong>
-
-                  {" "}products
-
-                </p>
-
-                {/* Progress Bar */}
-
-                <div
-                  role="progressbar"
-                  aria-label="Products displayed"
-                  aria-valuemin={0}
-                  aria-valuemax={filtered.length}
-                  aria-valuenow={shown.length}
-                  className="mt-3 h-1 w-full max-w-[220px] overflow-hidden rounded-full bg-[#e5e5df]"
-                >
-
-                  <div
-                    className="h-full rounded-full bg-[#c4a04e] transition-all duration-500"
-                    style={{
-                      width: `${progress}%`,
-                    }}
-                  />
-
-                </div>
-
-                {filtered.length > visible && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setVisible((v) => v + PAGE_SIZE)
-                    }
-                    className="group mt-6 inline-flex w-full border-2  border-[#DFB022] items-center justify-between gap-8 rounded-full border border-[#deded7] bg-white py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-[#333333] transition-all duration-300 hover:border-[#c4a04e] hover:shadow-md sm:w-auto"
-                  >
-
-                    Load More Products
-
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFCC2E] text-[#20252b] transition-transform duration-300 group-hover:rotate-90">
-
-                      <Plus size={20} strokeWidth={1.8} />
+                      <PackageSearch
+                        size={36}
+                        strokeWidth={1.3}
+                      />
 
                     </span>
 
-                  </button>
+                    <h3 className="outfit mt-5 text-[25px] font-medium text-[#20252b]">
+
+                      No products found
+
+                    </h3>
+
+                    <p className="mt-2 max-w-[350px] text-[14px] leading-relaxed text-[#888888]">
+
+                      We couldn't find any products matching
+                      your selection. Try another search or
+                      clear your filters.
+
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={reset}
+                      className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#20252b] px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-[#0040a1]"
+                    >
+
+                      <RotateCcw size={15} />
+
+                      Reset Filters
+
+                    </button>
+
+                  </div>
+                )}
+
+                {/* =================================
+                    LOAD MORE AND PROGRESS
+                ================================= */}
+
+                {filtered.length > 0 && (
+                  <div className="mt-9 flex flex-col items-center sm:mt-12">
+
+                    <p className="text-[13px] text-[#888888]">
+
+                      You've viewed{" "}
+
+                      <strong className="font-semibold text-[#333333]">
+
+                        {shown.length} of {filtered.length}
+
+                      </strong>
+
+                      {" "}products
+
+                    </p>
+
+                    {/* Progress Bar */}
+
+                    <div
+                      role="progressbar"
+                      aria-label="Products displayed"
+                      aria-valuemin={0}
+                      aria-valuemax={filtered.length}
+                      aria-valuenow={shown.length}
+                      className="mt-3 h-1 w-full max-w-[220px] overflow-hidden rounded-full bg-[#e5e5df]"
+                    >
+
+                      <div
+                        className="h-full rounded-full bg-[#c4a04e] transition-all duration-500"
+                        style={{
+                          width: `${progress}%`,
+                        }}
+                      />
+
+                    </div>
+
+                    {filtered.length > visible && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisible((v) => v + PAGE_SIZE)
+                        }
+                        className="group mt-6 inline-flex w-full border-2  border-[#DFB022] items-center justify-between gap-8 rounded-full border border-[#deded7] bg-white py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-[#333333] transition-all duration-300 hover:border-[#c4a04e] hover:shadow-md sm:w-auto"
+                      >
+
+                        Load More Products
+
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFCC2E] text-[#20252b] transition-transform duration-300 group-hover:rotate-90">
+
+                          <Plus size={20} strokeWidth={1.8} />
+
+                        </span>
+
+                      </button>
+                    )}
+
+                  </div>
                 )}
 
               </div>
-            )}
+
+              {/* Sticky Enquiry Form */}
+
+              <aside className="min-w-0 xl:sticky xl:top-28">
+
+                <ProductEnquiryForm />
+
+              </aside>
+
+            </div>
 
           </div>
 
