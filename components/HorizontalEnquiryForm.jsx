@@ -55,7 +55,7 @@ export default function HorizontalEnquiryForm() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="grid gap-5 rounded-[20px] border border-[#d6b65f]/60 bg-gradient-to-br from-[#0a2e6e] via-[#0e3a8a] to-[#06204d] p-5 shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)] sm:p-7 xl:grid-cols-[230px_minmax(0,1fr)] xl:items-center xl:gap-8 2xl:grid-cols-[300px_minmax(0,1fr)] 2xl:p-9"
+          className="grid gap-5 rounded-[20px] border border-[#d6b65f]/60 bg-gradient-to-br from-[#0a2e6e] via-[#0e3a8a] to-[#06204d] p-5 shadow-[0_16px_32px_-18px_rgba(30,80,180,0.55)] sm:p-7 xl:grid-cols-[230px_minmax(0,1fr)] xl:items-center xl:gap-8 2xl:grid-cols-[300px_minmax(0,1fr)] "
         >
           <div>
             <h2
@@ -65,7 +65,7 @@ export default function HorizontalEnquiryForm() {
               Get a <span className="text-[#e6c778]">Quick Quote</span>
             </h2>
 
-            <p className="mt-2 text-[13px] leading-relaxed text-blue-100/80">
+            <p className="mt-2 text-[13px] md:text-[15px] leading-relaxed text-blue-100/80">
               Tell us what you need and our team will call you back.
             </p>
           </div>
