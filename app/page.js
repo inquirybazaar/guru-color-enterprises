@@ -7,6 +7,7 @@ import VideoReveal from "@/components/VideoReveal";
 import Carousel from "@/components/Carousel";
 import FeaturedProduct from "@/components/FeaturedProduct";
 import CategoriesP from "@/components/CategoriesP";
+import HorizontalEnquiryForm from "@/components/HorizontalEnquiryForm";
 import CTA from "@/components/CTA";
 import Testimonials from "@/components/Testimonials";
 import HowWeWork from "@/components/HowWeWork";
@@ -22,6 +23,7 @@ export default function Home() {
       <Carousel/>
       <About />
       <CategoriesP />
+      <HorizontalEnquiryForm />
       <HowWeWork/>
       <CTA/>
       <WhyChoose />

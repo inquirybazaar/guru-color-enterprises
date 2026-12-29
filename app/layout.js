@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Barlow, Lora } from "next/font/google";
+import { Barlow, Lora, Outfit } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Providers from "@/components/Providers";
 import Footer from "@/components/Footer";
@@ -20,6 +20,12 @@ const lora = Lora({
   weight: ["500", "600", "700"],
   display: "swap",
   variable: "--font-lora",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-outfit",
 });
 
 export const metadata = {
@@ -44,12 +50,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${lora.variable}`}>
-      <head>
-        <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
-</style>
-      </head>
+    <html lang="en" className={`${barlow.variable} ${lora.variable} ${outfit.variable}`}>
       <body>
         <Providers>
           <SmoothScroll>

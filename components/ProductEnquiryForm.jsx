@@ -8,7 +8,7 @@ import { submitEnquiry } from "@/lib/submitEnquiry";
 
 const EMPTY = { name: "", phone: "", product: "", message: "" };
 
-const PRODUCT_GROUPS = categories
+export const PRODUCT_GROUPS = categories
   .map((c) => ({
     id: c.id,
     label: c.label,
@@ -22,7 +22,7 @@ const field =
   "mt-1.5 w-full rounded-xl border border-[#e8e8e3] bg-[#f8f8f6] px-3.5 text-[13px] text-[#20252b] outline-none transition-all placeholder:text-[#999999] focus:border-[#bba36a] focus:bg-white focus:ring-2 focus:ring-[#d6b65f]/15";
 
 // Digits only; a pasted +91 prefix is dropped so the number stays 10 digits.
-const cleanPhone = (value) => {
+export const cleanPhone = (value) => {
   let digits = value.replace(/\D/g, "");
   if (digits.length > 10) digits = digits.replace(/^(91|0)/, "");
   return digits.slice(0, 10);

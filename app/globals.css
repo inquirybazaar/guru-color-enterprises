@@ -29,13 +29,13 @@ body {
   h4,
   h5,
   h6 {
-    font-family: outfit
+    font-family: var(--font-outfit), sans-serif;
     
   }
 }
 
 p{
-  font-family: outfit;
+  font-family: var(--font-outfit), sans-serif;
 }
 
 ::-webkit-scrollbar {
@@ -171,7 +171,7 @@ p{
 
 
 .outfit{
-  font-family: "Outfit", sans-serif;
+  font-family: var(--font-outfit), sans-serif;
   font-optical-sizing: auto;
   font-weight: 600;
   font-style: normal;
