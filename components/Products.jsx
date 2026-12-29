@@ -36,7 +36,7 @@ import Img from "@/components/ui/Img";
 import ProductEnquiryForm from "@/components/ProductEnquiryForm";
 import { categories, products, formatPrice } from "@/lib/products";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 9;
 
 /* =========================================
    SORT OPTIONS
