@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/product/ProductDetail";
+import ProductsPage from "../page";
 import {
+  categories,
   products,
   getProductBySlug,
   getRelatedProducts,
@@ -12,8 +14,11 @@ export function generateStaticParams() {
 }
 
 export function generateMetadata({ params }) {
+  const category = categories.find((c) => c.id === params.slug);
+  if (category) return { title: category.label, description: category.blurb };
+
   const product = getProductBySlug(params.slug);
-  if (!product) return { title: "Product not found" };
+
   return {
     title: product.name,
     description: product.summary,
@@ -26,6 +31,9 @@ export function generateMetadata({ params }) {
 }
 
 export default function ProductPage({ params }) {
+  // if the URL is a category, show the products list
+  if (categories.some((c) => c.id === params.slug)) return <ProductsPage />;
+
   const product = getProductBySlug(params.slug);
   if (!product) notFound();
 

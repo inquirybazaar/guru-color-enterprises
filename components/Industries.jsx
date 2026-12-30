@@ -98,7 +98,7 @@ const industries = [
 });
 
 const hrefFor = (item) =>
-  item.chips[0] ? `/products?category=${item.chips[0].id}` : "/products";
+  item.chips[0] ? `/products/${item.chips[0].id}` : "/products";
 
 function Chips({ chips }) {
   return (
@@ -106,7 +106,7 @@ function Chips({ chips }) {
       {chips.map((chip) => (
         <Link
           key={chip.id}
-          href={`/products?category=${chip.id}`}
+          href={`/products/${chip.id}`}
           className="rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11.5px] font-medium text-black backdrop-blur-sm transition hover:border-[#d6b65f] hover:bg-[#d6b65f] hover:text-[#0a2e6e]"
         >
           {chip.label}

@@ -394,7 +394,7 @@ export default function FeaturedProduct() {
               {/* CTA Button */}
 
               <Link
-                href="/products?category=titanium-dioxide"
+                href="/products/titanium-dioxide"
                 className="group mt-7 inline-flex items-center gap-5 rounded-full bg-[#0040a1] py-1.5 pl-5 pr-1.5 text-[13px] font-medium text-white shadow-[0_12px_25px_-10px_rgba(0,64,161,0.5)] transition-all duration-300 hover:bg-[#003480] sm:text-[14px]"
               >
 

@@ -14,7 +14,7 @@ const featured = categories.map((c) => ({
   name: c.label,
   desc: c.tagline,
   img: categoryCoverImages(c.id),
-  href: `/products?category=${c.id}`,
+  href: `/products/${c.id}`,
 }));
 
 function Molecule({ className = "", delay = 0, blur = 0, opacity = 1, rotate = 0, flip = false }) {

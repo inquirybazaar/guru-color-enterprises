@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useDragControls } from "framer-motion";
 import { Check, ChevronDown, ListFilter, Search, X } from "lucide-react";
 import ProductCard from "./ProductCard";
@@ -138,10 +138,8 @@ function CategorySheet({ open, onClose, value, onSelect, options }) {
 
 export default function ProductCatalogue() {
   const router = useRouter();
-  const pathname = usePathname();
-  const params = useSearchParams();
-
-  const requested = params.get("category");
+  // category comes from the URL: /products/<category>
+  const requested = useParams().slug;
   const active = categories.some((c) => c.id === requested) ? requested : "all";
 
   const [query, setQuery] = useState("");
@@ -175,7 +173,7 @@ export default function ProductCatalogue() {
 
   const setCategory = (id) => {
     setLimit(PAGE_SIZE);
-    router.replace(id === "all" ? pathname : `${pathname}?category=${id}`, { scroll: false });
+    router.replace(id === "all" ? "/products" : `/products/${id}`, { scroll: false });
   };
 
   const closeSheet = useCallback(() => setSheetOpen(false), []);

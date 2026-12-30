@@ -263,7 +263,7 @@ export default function ProductDetail({ product, related = [] }) {
           </Link>
           <ChevronRight size={14} />
           <Link
-            href={`/products?category=${product.category}`}
+            href={`/products/${product.category}`}
             className="hover:text-[#0040a1]"
           >
             {product.categoryLabel}

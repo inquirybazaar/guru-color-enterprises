@@ -22,7 +22,7 @@ export default function Products() {
           {categories.map((c) => (
             <li key={c.id} className="flex">
               <Link
-                href={`/products?category=${c.id}`}
+                href={`/products/${c.id}`}
                 className="group flex w-full flex-col overflow-hidden rounded-2xl border border-[#dbe6f5] bg-white transition hover:border-[#0040a1] hover:shadow-soft"
               >
                 <div className="relative aspect-square w-full bg-[#0a2a63]">

@@ -26,7 +26,7 @@ const WhatsApp = () => (
 );
 const productLinks = categories.map((c) => ({
   label: c.label,
-  href: `/products?category=${c.id}`,
+  href: `/products/${c.id}`,
 }));
 
 const socials = [
