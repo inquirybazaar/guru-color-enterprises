@@ -35,7 +35,7 @@ export const metadata = {
     template: "%s | Guruji Colours Enterprises",
   },
   description:
-    "Guruji Colours Enterprises – ISO-certified supplier since 2004 of rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road marking paint, road marking machines and 280+ industrial raw materials. New Delhi, India.",
+    "Guruji Colours Enterprises – ISO-certified supplier since 1980 of rutile titanium dioxide, hydrocarbon resins, stearates, glass beads, thermoplastic road marking paint, road marking machines and 280+ industrial raw materials. New Delhi, India.",
   openGraph: {
     siteName: "Guruji Colours Enterprises",
     type: "website",

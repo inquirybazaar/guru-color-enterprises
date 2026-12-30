@@ -29,10 +29,10 @@ const categoryList = categories.map((c) => {
 
 const links = [
   { label: "Home", id: "home", link: "/" },
-  { label: "Products", id: "products", link: "/products", dropdown: true },
   { label: "About Us", id: "about", link: "/about" },
-  { label: "Contact", id: "contact", link: "/contact" },
+  { label: "Products", id: "products", link: "/products", dropdown: true },
   { label: "Blogs", id: "blog", link: "/blogs" },
+  { label: "Contact", id: "contact", link: "/contact" },
 ];
 
 const categoryHref = (category) =>
@@ -119,19 +119,17 @@ export default function Navbar() {
                 aria-current={current ? "page" : undefined}
                 aria-haspopup={l.dropdown ? "true" : undefined}
                 aria-expanded={l.dropdown ? mega : undefined}
-                className={`relative flex items-center gap-1 py-1 text-[18px] xl:text-[18px] font-semibold transition-colors ${
-                  highlighted
-                    ? "text-[#0866f5]"
-                    : "text-[#0f2a44] hover:text-[#0866f5]"
-                }`}
+                className={`relative flex items-center gap-1 py-1 text-[18px] xl:text-[18px] font-semibold transition-colors ${highlighted
+                  ? "text-[#0866f5]"
+                  : "text-[#0f2a44] hover:text-[#0866f5]"
+                  }`}
               >
                 {l.label}
 
                 {l.dropdown && (
                   <ChevronDown
-                    className={`h-4 w-4 transition-transform ${
-                      mega ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 transition-transform ${mega ? "rotate-180" : ""
+                      }`}
                   />
                 )}
 
@@ -157,7 +155,7 @@ export default function Navbar() {
             }}
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.96 }}
-            className="hidden items-center gap-2  border-2  border-[#dfb022] !rounded-full bg-[#0040a1] px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] sm:inline-flex"
+            className="items-center gap-2  border-2  border-[#dfb022] !rounded-full bg-[#0040a1] px-6 py-3 text-[14px] font-semibold text-white shadow-lg transition-colors hover:bg-[#0653c7] inline-flex"
           >
             Get a Quote
             <ArrowRight className="h-4 w-4" />
@@ -168,7 +166,7 @@ export default function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="rounded-lg p-2 text-[#0f2a44] lg:hidden"
+            className="rounded-lg p-2 text-[#0f2a44] lg:hidden bg-[#dfb022] text-white"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -210,11 +208,10 @@ export default function Navbar() {
                             onClick={() => setMega(false)}
                             onMouseEnter={() => setActiveCat(category.slug)}
                             onFocus={() => setActiveCat(category.slug)}
-                            className={`flex items-center gap-3 rounded-xl p-2.5 transition ${
-                              active
-                                ? "bg-white text-[#0040a1] shadow-md ring-2 ring-[#8fd0f7]"
-                                : "bg-white text-[#0040a1] hover:bg-[#e8f2fb]"
-                            }`}
+                            className={`flex items-center gap-3 rounded-xl p-2.5 transition ${active
+                              ? "bg-white text-[#0040a1] shadow-md ring-2 ring-[#8fd0f7]"
+                              : "bg-white text-[#0040a1] hover:bg-[#e8f2fb]"
+                              }`}
                           >
                             <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-white text-[16px] font-extrabold text-[#0040a1]/40">
                               {category.image ? (
@@ -239,9 +236,8 @@ export default function Navbar() {
                             </span>
 
                             <ArrowRight
-                              className={`h-4 w-4 shrink-0 ${
-                                active ? "text-[#0866f5]" : "text-[#0040a1]/40"
-                              }`}
+                              className={`h-4 w-4 shrink-0 ${active ? "text-[#0866f5]" : "text-[#0040a1]/40"
+                                }`}
                             />
                           </Link>
                         </li>
@@ -354,11 +350,10 @@ export default function Navbar() {
                         href={l.link}
                         onClick={() => setOpen(false)}
                         aria-current={current ? "page" : undefined}
-                        className={`flex flex-1 items-center justify-between rounded-lg px-3 py-3 text-base font-semibold ${
-                          current
-                            ? "bg-[#e8f2fb] text-[#0866f5]"
-                            : "text-[#0f2a44] hover:bg-[#f3f8fd] hover:text-[#0866f5]"
-                        }`}
+                        className={`flex flex-1 items-center justify-between rounded-lg px-3 py-3 text-base font-semibold ${current
+                          ? "bg-[#e8f2fb] text-[#0866f5]"
+                          : "text-[#0f2a44] hover:bg-[#f3f8fd] hover:text-[#0866f5]"
+                          }`}
                       >
                         {l.label}
                         {current && (
@@ -375,9 +370,8 @@ export default function Navbar() {
                           className="p-3 text-[#0f2a44]"
                         >
                           <ChevronDown
-                            className={`h-5 w-5 transition-transform ${
-                              mobileProducts ? "rotate-180" : ""
-                            }`}
+                            className={`h-5 w-5 transition-transform ${mobileProducts ? "rotate-180" : ""
+                              }`}
                           />
                         </button>
                       )}
@@ -404,7 +398,7 @@ export default function Navbar() {
                 );
               })}
 
-              <button
+              {/* <button
                 type="button"
                 onClick={() => {
                   setOpen(false);
@@ -414,7 +408,7 @@ export default function Navbar() {
               >
                 Get a Quote
                 <ArrowRight className="h-5 w-5" />
-              </button>
+              </button> */}
             </div>
           </motion.div>
         )}

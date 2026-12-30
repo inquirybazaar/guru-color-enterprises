@@ -60,9 +60,9 @@ function CategoryCard({ c, index }) {
             className="absolute inset-0 h-full w-full object-contain transition duration-700 group-hover:scale-[1.03]"
           />
 
-          <span className="absolute left-2.5 top-2.5 rounded-full border border-white/30 bg-brand-600 px-2 py-0.5 text-[10px] font-semibold tracking-[0.15em] text-white backdrop-blur-md sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
+          {/* <span className="absolute left-2.5 top-2.5 rounded-full border border-white/30 bg-brand-600 px-2 py-0.5 text-[10px] font-semibold tracking-[0.15em] text-white backdrop-blur-md sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
             {String(index + 1).padStart(2, "0")}
-          </span>
+          </span> */}
 
           <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-brand-900 text-white backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-[#0a2e6e] sm:right-3 sm:top-3 sm:h-9 sm:w-9">
             <ArrowRight className="h-4 w-4" />
@@ -153,7 +153,7 @@ export default function CategoriesP() {
       <Molecule className="-left-10 top-[52%] hidden w-[130px] lg:block" delay={1} rotate={-20} blur={1.5} opacity={0.85} flip />
       <Molecule className="-bottom-8 -right-6 hidden w-[200px] lg:block" delay={2} rotate={160} blur={1} opacity={0.8} />
 
-      <div className="relative mx-auto max-w-[1840px] px-5 pb-12 pt-8 sm:px-[5%] sm:pb-14 sm:pt-10 lg:px-[5.5%] lg:pt-[3%]">
+      <div className="relative mx-auto max-w-[1840px] px-4 pb-12 pt-8 sm:px-[5%] sm:pb-14 sm:pt-10 lg:px-[5.5%] lg:pt-[3%]">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}

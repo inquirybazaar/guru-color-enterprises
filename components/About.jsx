@@ -9,8 +9,8 @@ import { company, yearsInBusiness } from "@/lib/company";
 
 const features = [
   { icon: ShieldCheck, title: "200+", text: "TiO₂ grades with listed prices" },
-  { icon: Leaf, title: "4.2★", text: "from Google reviews" },
-  { icon: UserCheck, title: "8", text: "states our reviewers buy from" },
+  { icon: Leaf, title: "4.2★", text: "From Google reviews" },
+  { icon: UserCheck, title: "8", text: "States our reviewers buy from" },
 ];
 
 const IMG_MAIN = "/base_hero_banner_.webp";
@@ -62,7 +62,7 @@ const float = (distance, duration, delay = 0, rotate) => ({
 export default function About() {
   return (
     <section id="about" className="relative bg-white py-10 lg:py-10 bg-[#ecf7fc] ">
-            <Molecule className="-left-8 -top-6 w-[120px] sm:w-[230px] lg:w-[300px]" delay={0} rotate={8} />
+      <Molecule className="-left-8 -top-6 w-[120px] sm:w-[230px] lg:w-[300px]" delay={0} rotate={8} />
       <Molecule className="-bottom-8 -right-6 hidden w-[200px] lg:block" delay={2} rotate={160} blur={1} opacity={0.8} />
 
       <svg width="0" height="0" className="absolute" aria-hidden="true">
@@ -80,7 +80,7 @@ export default function About() {
       </svg>
 
       <div className="grid items-center gap-10 lg:grid-cols-[54%_1fr] lg:gap-0">
-        <Reveal direction="left" duration={1} className="relative pl-[5%] pr-[5%] lg:pl-[2%] lg:pr-0">
+        <Reveal direction="left" duration={1} className="relative px-4">
           <div className="relative h-[300px] sm:h-[400px] lg:h-[440px]">
             {/* left image */}
             <motion.div
@@ -161,50 +161,50 @@ export default function About() {
           </div>
         </Reveal>
 
-        <Reveal direction="up" delay={0.15} className="px-[5%] lg:px-0 lg:pl-[3%] lg:pr-[4%]">
+        <Reveal direction="up" delay={0.15} className="px-4">
           <span className="block h-[3px] w-10 rounded-full bg-brand-600" />
           <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight text-black md:text-6xl mb-8">
             About <span className="text-[#dfb022]">Guruji Colours Enterprises</span>
           </h2>
           <p className="mt-5 max-w-full font-medium leading-[1.7]  mb-8 text-black/90">
-            <strong className="font-bold">{company.name}</strong> is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state. Established in {company.founded}, we have been delivering quality, driving innovation and building trust for over {yearsInBusiness()} years. 
+            <strong className="font-bold">{company.name}</strong> is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state. Established in {company.founded}, we have been delivering quality, driving innovation and building trust for over {yearsInBusiness()} years.
           </p>
-<p className="outfit leading-[1.7] text-black/90">
+          <p className="outfit leading-[1.7] text-black/90">
             Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 5000 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates
           </p>
-          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+          <div className="mt-7 grid gap-3 grid-cols-3">
             {features.map((f, i) => {
               const Icon = f.icon;
               return (
                 <Reveal key={f.title} direction="up" delay={0.25 + i * 0.12} className="h-full">
-<div className="group relative h-full overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-brand-900/10 transition duration-300 hover:-translate-y-1.5 ">
-  <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-200 transition-transform duration-500 group-hover:scale-x-100" />
+                  <div className="group relative h-full overflow-hidden rounded-2xl bg-white p-2 sm:p-4 ring-1 ring-brand-900/10 transition duration-300 hover:-translate-y-1.5 ">
+                    <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand-200 transition-transform duration-500 group-hover:scale-x-100" />
 
-  <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-100 blur-xl transition duration-500 group-hover:scale-150" />
+                    <span className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-100 blur-xl transition duration-500 group-hover:scale-150" />
 
-  {/* icon + number side by side */}
-  <div className="relative flex items-center gap-3">
-    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8921f] text-white  transition duration-300 group-hover:rotate-6 group-hover:scale-110">
-      <Icon className="h-6 w-6" strokeWidth={2} />
-    </span>
+                    {/* icon + number side by side */}
+                    <div className="relative flex flex-col sm:flex-row items-center gap-3">
+                      <span className="flex w-10 h-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[#c8921f] text-white  transition duration-300 group-hover:rotate-6 group-hover:scale-110">
+                        <Icon className="h-6 w-6" strokeWidth={2} />
+                      </span>
 
-    <h3 className="font-serif text-[30px] font-bold leading-none text-brand-900">
-      {f.title}
-    </h3>
-  </div>
+                      <h3 className="font-serif text-[20px] sm:text-[30px] font-bold leading-none text-brand-900">
+                        {f.title}
+                      </h3>
+                    </div>
 
-  <p className="relative mt-3 text-[13px] leading-[1.5] text-black">
-    {f.text}
-  </p>
-</div>
+                    <p className="relative mt-1 sm:mt-3 text-[10px] sm:text-[13px] leading-[1.5] text-black">
+                      {f.text}
+                    </p>
+                  </div>
                 </Reveal>
               );
             })}
           </div>
 
-<Link href="/about" className="btn-primary mt-8  border-4  border-[#DFB022] !gap-3 !rounded-full !bg-[#0040a1] !px-9 !py-4 !text-[16px]">
-  Know More About Us <ArrowRight className="h-5 w-5" />
-</Link>
+          <Link href="/about" className="btn-primary mt-5 sm:mt-8  border-4  border-[#DFB022] !gap-3 !rounded-full !bg-[#0040a1] !px-9 !py-4 !text-[16px]">
+            Know More About Us <ArrowRight className="h-5 w-5" />
+          </Link>
         </Reveal>
       </div>
     </section>

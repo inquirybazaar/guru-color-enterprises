@@ -9,7 +9,7 @@ const FALLBACK_IMG = "/images/hero.webp";
 
 const timeline = [
   {
-    year: "2004",
+    year: "1980",
     title: "The Beginning",
     text: "Began operating in New Delhi (as Surya Min Chem), supplying industrial chemicals and minerals to Indian industry.",
     icon: Rocket,
@@ -56,7 +56,7 @@ function TimelineCard({ t, from }) {
       className="relative"
     >
       {/* slanted shell (skew only from lg up) */}
-      <div className="relative flex min-h-[170px] overflow-hidden rounded-[26px] bg-white/80 shadow-[0_24px_50px_-26px_rgba(37,99,235,0.5)] ring-1 ring-white backdrop-blur lg:min-h-[210px] lg:-skew-x-[12deg] lg:rounded-[38px] xl:min-h-[240px]">
+      <div className="relative flex flex-col md:flex-row overflow-hidden rounded-[26px] bg-white/80 shadow-[0_24px_50px_-26px_rgba(37,99,235,0.5)] ring-1 ring-white backdrop-blur lg:min-h-[210px] lg:-skew-x-[12deg] lg:rounded-[38px] xl:min-h-[240px]">
         {/* content, counter-skewed back to upright */}
         <div className="relative z-10 flex flex-1 items-center gap-4 px-5 py-6 lg:skew-x-[12deg] lg:gap-5 lg:pl-14 lg:pr-6 xl:gap-6">
           <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#e6efff] text-ink xl:h-[68px] xl:w-[68px]">
@@ -576,7 +576,7 @@ export default function Story() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand/60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
               </span>
-              Our Story · Since 2004
+              Our Story · Since 1980
             </motion.span>
 
             <h1 className="mt-5 text-[42px] font-extrabold leading-[1.02] tracking-tight text-ink sm:text-[54px] lg:text-[58px] xl:text-[72px]">
@@ -618,7 +618,7 @@ export default function Story() {
               transition={{ delay: 0.25 }}
               className="mt-4 max-w-[400px] text-[15px] leading-relaxed text-ink/70"
             >
-              Operating since 2004, Guruji Colours Enterprises has grown into an ISO-certified supplier of 280+ raw
+              Operating since 1980, Guruji Colours Enterprises has grown into an ISO-certified supplier of 280+ raw
               materials, driven by quality, reliability and customer success.
             </motion.p>
             <Magnetic className="mt-6">
@@ -635,7 +635,7 @@ export default function Story() {
 
         <div className="mt-12 flex flex-col gap-12 lg:mt-32 lg:gap-32">
           {rest.map((t, i) => {
-            const onLeft = i % 2 === 0; 
+            const onLeft = i % 2 === 0;
             return (
               <div
                 key={t.year}

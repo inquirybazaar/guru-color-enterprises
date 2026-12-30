@@ -60,11 +60,11 @@ function Typewriter({ title, subtitle, active, disabled }) {
     <span>
       <span>{text.slice(0, typed)}</span>
       {/* Zero-width cursor, so it doesn't shift the text */}
-      {showCursor && (
-        <span aria-hidden="true" className="relative">
+      {/* {showCursor && (
+        <div aria-hidden="true" className="relative">
           <span className="absolute bottom-[0.1em] left-0 h-[0.9em] w-[3px] animate-pulse bg-brand-800" />
-        </span>
-      )}
+        </div>
+      )} */}
       <span className="opacity-0">{text.slice(typed)}</span>
     </span>
   );
@@ -168,9 +168,8 @@ export default function Hero() {
                       x: active || reduceMotion ? 0 : 40,
                     }}
                     transition={{ duration: 0.5, ease: "easeOut" }}
-                    className={`col-start-1 row-start-1 flex flex-col items-center justify-center ${
-                      active ? "" : "pointer-events-none"
-                    }`}
+                    className={`col-start-1 row-start-1 flex flex-col items-center justify-center ${active ? "" : "pointer-events-none"
+                      }`}
                   >
                     <Heading className="outfit text-[34px] font-semibold leading-[1.15] text-brand-600 sm:text-[48px] lg:text-[clamp(40px,3.9vw,58px)]">
                       <Typewriter

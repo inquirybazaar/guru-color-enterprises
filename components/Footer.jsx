@@ -89,7 +89,7 @@ export default function Footer() {
                 <img src="/gt.webp" alt="Guruji Colours Enterprises" width={200} height={120} />
               </div>
               <p className="mt-4 max-w-[280px] text-[14px] leading-relaxed text-slate-600 font-bold leading-none text-brand-900">
-                Since 1980, Guruji Colours Enterprises has been an ISO-certified manufacturer delivering reliable, high-quality chemical solutions with a focus on innovation and customer value.
+                Since 1980, Guruji Colours Enterprises has been an Trusted supplier of high-quality titanium dioxide, pigments and industrial chemical raw materials.
               </p>
 
               <div className="mt-6 flex gap-3">
@@ -157,7 +157,8 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {company.name} All Rights Reserved. · GST: {company.gst}
           </p>
-          <div className="flex items-center gap-2">
+
+          <div className="flex text-xs sm:text-sm items-center gap-1">
             Website Designed By Inquiry Bazaar Pvt. Ltd.
             <a href="https://inquirybazaar.com/" className="font-medium text-[#0a2e6e] transition-colors hover:text-[#b8891f]">
               B2B Marketplace

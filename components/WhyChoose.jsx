@@ -16,7 +16,7 @@ import Reveal from "@/components/ui/Reveal";
 import Molecule from "@/components/ui/Molecule";
 import Link from "next/link";
 import { yearsInBusiness, industries } from "@/lib/company";
-import {  categories } from "@/lib/products";
+import { categories } from "@/lib/products";
 
 const features = [
   {
@@ -140,7 +140,7 @@ export default function WhyChoose() {
 
               <p className="mt-7 max-w-[440px] text-[15px] leading-[1.8] text-[#5b6b85] sm:text-[17px]">
                 Quality-checked titanium dioxide, resins, stearates and road-marking materials,
-                backed by a team that has been supplying industry since 2004.
+                backed by a team that has been supplying industry since 1980.
               </p>
 
               <div className="mt-8 flex items-center gap-5">
@@ -255,8 +255,8 @@ export default function WhyChoose() {
                     damping: 22,
                   }}
                   className={`group relative flex min-h-[100px] cursor-pointer items-center gap-4 overflow-hidden rounded-[23px] border p-4 sm:gap-5 sm:px-5 sm:py-4 ${isActive
-                      ? "border-[#d6b65f] bg-gradient-to-r from-[#0a2a63] via-[#0f3d92] to-[#1a56c2] text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
-                      : "border-[#dbe6f5] bg-white text-[#12295a] shadow-[0_8px_24px_rgba(40,90,180,0.14)] hover:border-[#aac3e6] hover:shadow-[0_12px_28px_rgba(40,90,180,0.22)]"
+                    ? "border-[#d6b65f] bg-gradient-to-r from-[#0a2a63] via-[#0f3d92] to-[#1a56c2] text-white shadow-[0_15px_35px_rgba(30,80,180,0.3)]"
+                    : "border-[#dbe6f5] bg-white text-[#12295a] shadow-[0_8px_24px_rgba(40,90,180,0.14)] hover:border-[#aac3e6] hover:shadow-[0_12px_28px_rgba(40,90,180,0.22)]"
                     }`}
                 >
                   {isActive && (
@@ -271,8 +271,8 @@ export default function WhyChoose() {
 
                   <div
                     className={`relative z-10 flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full transition-colors ${isActive
-                        ? "border border-white/20 bg-white/10 text-white"
-                        : "bg-[#e3ecf9] text-[#1b4fb0]"
+                      ? "border border-white/20 bg-white/10 text-white"
+                      : "bg-[#e3ecf9] text-[#1b4fb0]"
                       }`}
                   >
                     <Icon size={34} strokeWidth={1.6} />
@@ -298,8 +298,8 @@ export default function WhyChoose() {
 
                   <div
                     className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isActive
-                        ? "border-white/70 bg-white text-[#0a2e6e]"
-                        : "border-[#bcd0ec] bg-white text-[#1b4fb0] group-hover:border-[#1b4fb0] group-hover:bg-[#1b4fb0] group-hover:text-white"
+                      ? "border-white/70 bg-white text-[#0a2e6e]"
+                      : "border-[#bcd0ec] bg-white text-[#1b4fb0] group-hover:border-[#1b4fb0] group-hover:bg-[#1b4fb0] group-hover:text-white"
                       }`}
                   >
                     <ArrowRight

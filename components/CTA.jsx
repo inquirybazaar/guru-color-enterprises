@@ -175,7 +175,7 @@ export default function CTA({
               MAIN CONTENT
           ================================= */}
 
-          <div className="relative grid items-center gap-8 px-5 py-8 sm:gap-5 sm:px-10 sm:pt-12  md:grid-cols-[1.2fr_0.8fr] ">
+          <div className="relative grid items-center gap-8 px-4 py-8 sm:gap-5 sm:px-10 sm:pt-12  md:grid-cols-[1.2fr_0.8fr] ">
 
             {/* =================================
                 LEFT CONTENT
@@ -463,7 +463,7 @@ export default function CTA({
               BOTTOM INFORMATION BAR
           ================================= */}
 
-          <div className="relative flex flex-col items-start justify-between gap-3 border-t border-white/10 bg-black/[0.08] px-5 py-4 sm:flex-row sm:items-center sm:px-10 lg:px-14 xl:px-20">
+          <div className="relative flex flex-col items-start justify-between gap-3 border-t border-white/10 bg-black/[0.08] px-4 py-4 sm:flex-row sm:items-center sm:px-10 lg:px-14 xl:px-20">
 
             <div className="flex items-center gap-2.5">
 

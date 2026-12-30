@@ -156,7 +156,7 @@ export default function QuoteModal({ open, onClose, product }) {
               </div>
 
               {/* FORM COLUMN */}
-              <div className="relative z-10 m-4 max-h-[calc(90vh-2rem)] overflow-y-auto rounded-2xl bg-transparent p-5 sm:p-6 lg:m-0 lg:max-h-[90vh] lg:rounded-none lg:bg-white lg:p-10 lg:backdrop-blur-none">
+              <div className="relative z-10 m-4 max-h-[calc(90vh-2rem)] overflow-y-auto rounded-2xl bg-transparent p-4 sm:p-6 lg:m-0 lg:max-h-[90vh] lg:rounded-none lg:bg-white lg:p-10 lg:backdrop-blur-none">
                 {sent ? (
                   <div className="flex h-full flex-col items-center justify-center py-10 text-center">
                     <CheckCircle2 size={56} className="text-brand" />
@@ -196,7 +196,8 @@ export default function QuoteModal({ open, onClose, product }) {
                         placeholder="Company name"
                         className={field}
                       />
-                      <div className="grid gap-4 sm:grid-cols-2">
+
+                      <div className="grid gap-4 grid-cols-2">
                         <input
                           name="phone"
                           type="tel"
@@ -212,6 +213,7 @@ export default function QuoteModal({ open, onClose, product }) {
                           className={field}
                         />
                       </div>
+
                       <select
                         key={product || "none"}
                         name="product"
@@ -228,11 +230,7 @@ export default function QuoteModal({ open, onClose, product }) {
                           </option>
                         ))}
                       </select>
-                      <input
-                        name="quantity"
-                        placeholder="Required quantity (e.g. 500 kg, 10 MT)"
-                        className={field}
-                      />
+
                       <textarea
                         name="message"
                         rows={4}
