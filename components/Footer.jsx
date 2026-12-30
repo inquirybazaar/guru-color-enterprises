@@ -92,7 +92,7 @@ export default function Footer() {
                 Since 1980, Guruji Colours Enterprises has been an Trusted supplier of high-quality titanium dioxide, pigments and industrial chemical raw materials.
               </p>
 
-              <div className="mt-6 flex gap-3">
+              {/* <div className="mt-6 flex gap-3">
                 {socials.map(({ icon: Icon, label, href }) => (
                   <a
                     key={label}
@@ -105,7 +105,7 @@ export default function Footer() {
                     <Icon className="h-4 w-4" />
                   </a>
                 ))}
-              </div>
+              </div> */}
             </div>
 
             <Col title="Quick Links">
