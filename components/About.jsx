@@ -8,7 +8,7 @@ import Img from "@/components/ui/Img";
 import { company, yearsInBusiness } from "@/lib/company";
 
 const features = [
-  { icon: ShieldCheck, title: "50+", text: "TiO₂ grades with listed prices" },
+  { icon: ShieldCheck, title: "200+", text: "TiO₂ grades with listed prices" },
   { icon: Leaf, title: "4.2★", text: "from Google reviews" },
   { icon: UserCheck, title: "8", text: "states our reviewers buy from" },
 ];
@@ -170,7 +170,7 @@ export default function About() {
             <strong className="font-bold">{company.name}</strong> is a titanium dioxide supplier for paint, plastic, ink, paper and rubber manufacturers across India. From our base in Adarsh Nagar, New Delhi, we stock more than 50 rutile and anatase TiO₂ grades from global, Indian and Chinese producers, and ship them by road to every state. Established in {company.founded}, we have been delivering quality, driving innovation and building trust for over {yearsInBusiness()} years. 
           </p>
 <p className="outfit leading-[1.7] text-black/90">
-            Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 500 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates
+            Our team matches a grade to your formulation, sends the TDS before you order and quotes your delivered price [the same working day]. You might need 5000 kg of KMML RC808 for a trial batch, or a monthly contract for Ti-Pure R-902+. Either way, every order gets [original manufacturer packing], batch documents and dispatch updates
           </p>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {features.map((f, i) => {
