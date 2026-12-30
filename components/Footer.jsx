@@ -89,7 +89,7 @@ export default function Footer() {
                 <img src="/gt.webp" alt="Guruji Colours Enterprises" width={200} height={120} />
               </div>
               <p className="mt-4 max-w-[280px] text-[14px] leading-relaxed text-slate-600 font-bold leading-none text-brand-900">
-                Since 2004, Guruji Colours Enterprises has been an ISO-certified manufacturer delivering reliable, high-quality chemical solutions with a focus on innovation and customer value.
+                Since 1980, Guruji Colours Enterprises has been an ISO-certified manufacturer delivering reliable, high-quality chemical solutions with a focus on innovation and customer value.
               </p>
 
               <div className="mt-6 flex gap-3">
@@ -121,7 +121,7 @@ export default function Footer() {
             <Col title="Our Products">
               <ul className="space-y-2.5">
                 {productLinks.slice(0, 5).map(({ label, href }) => (
-                 <li key={label} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
+                  <li key={label} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
                     <FooterLink href={href}>{label}</FooterLink>
                   </li>
                 ))}
@@ -131,7 +131,7 @@ export default function Footer() {
             <Col title="Contact Us">
               <ul className="space-y-3">
                 {contacts.map(({ icon: Icon, text, href, external, onClick }) => (
-                 <li key={text} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
+                  <li key={text} className="font-medium text-[18px] text-slate-600 transition-colors duration-300 hover:text-[#0a2e6e]">
                     <a
                       href={href}
                       onClick={onClick}

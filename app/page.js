@@ -17,23 +17,23 @@ import Certificates from "@/components/Certificates";
 
 export default function Home() {
   return (
-   <main className="relative overflow-x-clip">
+    <main className="relative overflow-x-clip">
       <Hero />
-      <FeaturedProduct/>
-      <Carousel/>
+      <FeaturedProduct />
+      <Carousel />
       <About />
       <CategoriesP />
       <HorizontalEnquiryForm />
-      <HowWeWork/>
-      <CTA/>
+      <HowWeWork />
+      <CTA />
       <WhyChoose />
-      <Products/>
+      <Products />
       <Industries />
-      <Certificates/>
+      {/* <Certificates/> */}
       <VideoReveal />
       <Testimonials />
       <Faq />
-      <ContactUs/>
+      <ContactUs />
     </main>
   );
 }
