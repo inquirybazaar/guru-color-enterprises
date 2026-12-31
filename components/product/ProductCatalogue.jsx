@@ -136,12 +136,12 @@ function CategorySheet({ open, onClose, value, onSelect, options }) {
   );
 }
 
-export default function ProductCatalogue() {
+export default function ProductCatalogue({ initialCategory = null }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
 
-  const requested = params.get("category");
+  const requested = initialCategory || params.get("category");
   const active = categories.some((c) => c.id === requested) ? requested : "all";
 
   const [query, setQuery] = useState("");
@@ -175,6 +175,10 @@ export default function ProductCatalogue() {
 
   const setCategory = (id) => {
     setLimit(PAGE_SIZE);
+    if (initialCategory) {
+      router.push(id === "all" ? "/products" : `/products/${id}`, { scroll: false });
+      return;
+    }
     router.replace(id === "all" ? pathname : `${pathname}?category=${id}`, { scroll: false });
   };
 

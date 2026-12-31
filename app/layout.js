@@ -29,7 +29,10 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  metadataBase: new URL(company.website),
+  metadataBase: new URL("https://titaniumdioxidesupplier.co"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Guruji Colours Enterprises | Titanium Dioxide, Resins, Stearates & Road Marking Materials",
     template: "%s | Guruji Colours Enterprises",

@@ -15,6 +15,9 @@ export async function generateMetadata({ params }) {
   return {
     title: blog.metaTitle || blog.title, // layout template appends the company name
     description: blog.metaDescription || plainText(blog.content).slice(0, 160),
+    alternates: {
+      canonical: `/blogs/${encodeURIComponent(blog.permalink || slug)}`,
+    },
     openGraph: { title: blog.metaTitle || blog.title, siteName: company.name, images: [blog.image] },
   }
 }

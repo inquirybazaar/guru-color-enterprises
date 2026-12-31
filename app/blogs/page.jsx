@@ -9,6 +9,9 @@ export const metadata = {
   title: "Blogs",
   description:
     "Articles, guides and updates on titanium dioxide, resins, stearates, road marking materials and industrial chemicals from Guruji Colours Enterprises.",
+  alternates: {
+    canonical: "/blogs",
+  },
 }
 
 export default function Blogs() {

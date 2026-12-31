@@ -15,6 +15,12 @@ import Products from "@/components/Products";
 import ContactUs from "@/components/ContatUs";
 import Certificates from "@/components/Certificates";
 
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function Home() {
   return (
     <main className="relative overflow-x-clip">

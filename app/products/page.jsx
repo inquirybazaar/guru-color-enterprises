@@ -7,6 +7,9 @@ export const metadata = {
   title: "Our Products",
   description:
     "Rutile titanium dioxide, thermoplastic road marking paint, glass beads, hydrocarbon resins, stearates, starch, industrial chemicals and road marking machines from Guruji Colours Enterprises.",
+  alternates: {
+    canonical: "/products",
+  },
 };
 
 export default function ProductsPage() {

@@ -23,6 +23,9 @@ import Story from "@/components/Story";
 export const metadata = {
   title: "About Us",
   description: `${company.name} is an ISO-certified chemical solutions supplier operating since ${company.founded} – titanium dioxide, resins, stearates, glass beads, road marking materials and 280+ raw materials.`,
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const stats = [
@@ -275,7 +278,7 @@ export default function AboutPage() {
                   className={`relative min-h-[110px] sm:min-h-[150px] ${isLonelyLast ? "sm:col-span-2" : ""}`}
                 >
                   <Link
-                    href={`/products?category=${category.id}`}
+                    href={`/products/${category.id}`}
                     style={{
                       background: "linear-gradient(145deg, #ffffff 0%, #f1f3f6 50%, #dde1e8 100%)",
                     }}
